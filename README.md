@@ -3,8 +3,8 @@
 MedUI is a deterministic, build-time UI description language for medical-device-oriented user
 interfaces. This repository owns the implementation-neutral language contract, shared decisions,
 diagnostic identities, authoring guidance, and conformance cases used by the independent
-[TrustSC](https://github.com/ambroise-leclerc/TrustSC) and
-[MduX](https://github.com/ambroise-leclerc/MduX) implementations.
+[TrustSC](https://github.com/Compliatory/TrustSC) and
+[MduX](https://github.com/Compliatory/MduX) implementations.
 
 Parsers, compilers, generated-language bindings, renderers, runtimes, and interactive tooling stay
 in their implementation repositories. Passing this repository's tests is engineering evidence; it
