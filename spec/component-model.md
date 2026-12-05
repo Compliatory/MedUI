@@ -177,7 +177,7 @@ Static text that a product's text recipe declares as wrapping is broken at build
   scalar starts a word (an ASCII letter or digit, or a scalar at or above U+00C0 other than U+00D7
   and U+00F7);
 - lines are filled greedily; spaces ending a line are dropped and not measured; spaces starting
-  the text are kept;
+  the text are kept unless they also end the line (a text of spaces only is one empty line);
 - a piece between opportunities wider than the line is a build error, never broken inside. It
   fails baking the text package, before any screen compiles, so it has no `.medui` position and no
   `MEDUI-E` code; the vectors pin it as `word-too-wide`.

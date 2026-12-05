@@ -27,7 +27,8 @@ same budget, and `MEDUI-E050` has never had a case because the contract had no m
      start of the text or of a word) and the next scalar starts a word: an ASCII letter or digit,
      or a scalar at or above U+00C0 other than U+00D7 and U+00F7;
    - lines are filled greedily; spaces at the end of a line are dropped and not measured; spaces
-     at the start of the text are kept;
+     at the start of the text are kept unless they also end the line, so a text of spaces only is
+     one empty line;
    - a piece between opportunities wider than the line is a build error, never broken inside.
      It is a failure of baking the text package, which happens per key from the product's text
      recipe before any screen compiles, so it has no `.medui` position and no `MEDUI-E` code;

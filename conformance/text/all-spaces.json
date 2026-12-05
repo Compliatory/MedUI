@@ -1,0 +1,13 @@
+{
+  "id": "MEDUI-TEXT-CASE-ALL-SPACES",
+  "description": "spaces that start the text and also end the line are dropped: one empty line",
+  "inputs": {
+    "text": "   ",
+    "width": 1
+  },
+  "expected": {
+    "lines": [
+      ""
+    ]
+  }
+}
