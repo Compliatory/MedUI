@@ -168,6 +168,7 @@ def main() -> None:
     )
     if decision_numbers != list(range(1, len(decision_numbers) + 1)):
         fail(f"decision identifiers are not contiguous from 001: {decision_numbers}")
+    decision_ids = {f"MEDUI-DEC-{number:03d}" for number in decision_numbers}
 
     # Every schema's $id names the contract minor it belongs to (governance/versioning.md).
     minor = ".".join(version.split(".")[:2])
@@ -398,6 +399,11 @@ def main() -> None:
                             for entry in entries if entry in defined_entries]
                 if len(entries) != len(set(entries)):
                     problems.append("a local extension entry is declared twice")
+                problems += [f"local extension proposal {extension['proposal']} is not a decision "
+                             "of this commit"
+                             for extension in case["document"].get("local_extensions", [])
+                             if extension["proposal"].startswith("MEDUI-DEC-")
+                             and extension["proposal"] not in decision_ids]
             if (not problems) != case["valid"]:
                 detail = "; ".join(problems) if problems else "document was accepted"
                 fail(f"{case['id']} schema outcome differs: {detail}")
