@@ -11,11 +11,11 @@ it as far as its declared `positions` precision goes (`spec/diagnostics.md`).
 ## Compiled observables
 
 An accepted case may pin `expected.compiled` (MEDUI-DEC-009): the resolved `surface`, the
-compiled `nodes` and the selected `goldens`. `nodes` appears in `layout` and `safety` cases and is
-asserted for every consumer claiming `layout`; `goldens` appears in `safety` cases and is asserted
-for every consumer claiming `safety`. Nodes are listed in an order a conforming consumer may
-produce; only the relative order of overlapping nodes is compared. A case that pins neither member
-still asserts acceptance only. The validator checks that pinned observables are internally
+compiled `nodes` and the selected `goldens`. `surface` and `nodes` appear in `layout` and `safety`
+cases and are asserted for every consumer claiming `layout`; `goldens` appears in `safety` cases
+and is asserted for every consumer claiming `safety`. Nodes are listed in an order a conforming consumer may
+produce; only the relative order of overlapping nodes is compared. A case with no `compiled` member
+asserts acceptance only. The validator checks that pinned observables are internally
 consistent — known kinds, unique ids, rectangles inside the pinned surface, backgrounds under what
 they overlap, goldens naming listed nodes with canonical checks — not that any consumer produces them.
 

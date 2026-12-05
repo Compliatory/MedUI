@@ -82,6 +82,11 @@ class RepositoryValidationTests(unittest.TestCase):
                      case["expected"]["compiled"]["nodes"][1].update(kind="Paragraph"))
         self.assert_rejected("unknown kind 'Paragraph'")
 
+    def test_compiled_container_kind(self):
+        self.rewrite("conformance/layout/row-background/case.json", lambda case:
+                     case["expected"]["compiled"]["nodes"][1].update(kind="Row"))
+        self.assert_rejected("unknown kind 'Row'")
+
     def test_compiled_background_after_overlapping_node(self):
         def swap(case):
             nodes = case["expected"]["compiled"]["nodes"]

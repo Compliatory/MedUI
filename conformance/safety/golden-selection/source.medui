@@ -42,6 +42,14 @@ Screen GoldenSelection {
         source: "ACK";
         requirement: "REQ-GS-004";
     }
+    Label {
+        id: note;
+        width: 120px;
+        height: 40px;
+        position: 260px, 10px;
+        text: t("STR-NOTE");
+        color: Theme.Colors.Title;
+    }
     VulkanViewport {
         id: scene;
         width: 200px;

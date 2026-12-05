@@ -23,7 +23,8 @@ rectangles, and both pass `safety` while selecting different goldens.
    - `goldens`: every node that receives a golden reference, as `{node, checks}`.
 
    An authored id may end in `-background`; only a `Panel` is required to.
-2. **Kinds.** A node's `kind` is its component name from `spec/component-model.md`. A container's
+2. **Kinds.** A node's `kind` is its component name from `spec/component-model.md`. A container
+   is flattened and is never a compiled node. A container's
    synthesized background is a node of kind `Panel` with id `<container id>-background` and the
    container's rectangle. `Panel` names this compiled kind only; it is not authorable.
 3. **Node set.** A consumer claiming `layout` produces exactly the listed nodes: the same ids,
@@ -40,7 +41,7 @@ rectangles, and both pass `safety` while selecting different goldens.
    not compared, since node order itself is compared only between overlapping nodes. A positioned
    node's automatic `Bounds` merges with its annotation's checks into one entry (MEDUI-DEC-004).
 6. `surface` is both an input — pinned by the source with `surface:` — and an expected value: when
-   present, the consumer's resolved surface must equal it.
+   present, a consumer claiming `layout` must resolve exactly that surface.
 7. Kind-specific payload (text key, colour token, template, source) is a `semantics` observable and
    is not pinned by this record.
 
@@ -50,5 +51,5 @@ Compiled observables change what a `layout` or `safety` claim must match, so the
 release: 0.4.0, not 0.3.0. The first accepted cases cover a vertical flow with `Fill` and an unused
 remainder, a `Row` with spacing and a background, a positioned node over a later row's background,
 and golden selection across several kinds, including a positioned node whose annotation repeats
-its automatic `Bounds`. These observables state meaning, not an encoding:
+its automatic `Bounds` and an unannotated positioned node. These observables state meaning, not an encoding:
 MEDUI-DEC-003 still leaves artifact layout and bytes to each implementation.

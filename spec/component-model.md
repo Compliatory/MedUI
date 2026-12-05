@@ -120,6 +120,6 @@ MEDUI-DEC-009 makes the compiled screen observable in conformance cases through
 - **Goldens.** Each golden names a node and its checks, de-duplicated in the order `Bounds`,
   `ColorHash`. Goldens are compared as a set keyed by node.
 
-A consumer claiming `layout` reproduces `nodes` exactly (ids, kinds, rectangles and the relative
-order of overlapping nodes); a consumer claiming `safety` reproduces `goldens` exactly. Both hold
+A container itself is never a compiled node. A consumer claiming `layout` reproduces `surface` and
+`nodes` exactly (ids, kinds, rectangles and the relative order of overlapping nodes); a consumer claiming `safety` reproduces `goldens` exactly. Both hold
 wherever the member appears.

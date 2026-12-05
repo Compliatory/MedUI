@@ -24,6 +24,8 @@ VERSION_SHAPE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\Z")
 CONSTRUCT_ROW = re.compile(r"^\|\s*`([A-Z][A-Za-z]*)`\s*\|", re.MULTILINE)
 # The compiled kind of a synthesized container background (MEDUI-DEC-009). It is not authorable.
 BACKGROUND_KIND = "Panel"
+# Containers are flattened during compilation: they are never compiled nodes themselves.
+CONTAINERS = {"Row"}
 # Golden checks are reported de-duplicated, in this canonical order (MEDUI-DEC-009).
 CHECK_ORDER = ["Bounds", "ColorHash"]
 REGISTRY_ROW = re.compile(r"\|\s*`(MEDUI-E[0-9]{3})`\s*\|\s*([a-z]+)\s*\|")
@@ -75,8 +77,8 @@ def check_compiled(case: dict, kinds: set[str]) -> None:
         fail(f"{name} pins compiled observables for a source it does not accept")
     if not compiled:
         fail(f"{name} has an empty compiled member")
-    if "nodes" in compiled and case["phase"] not in ("layout", "safety"):
-        fail(f"{name} pins compiled nodes outside the layout or safety phase")
+    if set(compiled) & {"surface", "nodes"} and case["phase"] not in ("layout", "safety"):
+        fail(f"{name} pins a compiled surface or nodes outside the layout or safety phase")
     if "goldens" in compiled and case["phase"] != "safety":
         fail(f"{name} pins goldens outside the safety phase")
     surface = compiled.get("surface")
@@ -181,9 +183,10 @@ def main() -> None:
     model_text = (ROOT / "spec/component-model.md").read_text(encoding="utf-8")
     dictionary_table = model_text.split("| Construct |", 1)[1].split("\n\n", 1)[0]
     components = set(CONSTRUCT_ROW.findall(dictionary_table))
-    if not components or BACKGROUND_KIND in components:
-        fail("spec/component-model.md has no construct table, or authors the background kind")
-    compiled_kinds = components | {BACKGROUND_KIND}
+    if not components or BACKGROUND_KIND in components or not CONTAINERS <= components:
+        fail("spec/component-model.md construct table is missing, authors the background kind, "
+             "or lacks a container")
+    compiled_kinds = (components - CONTAINERS) | {BACKGROUND_KIND}
 
     aliases = load_json(ROOT / "compat/mdx-e-aliases-v0.1.json")["aliases"]
     if not set(aliases.values()) <= known_codes:

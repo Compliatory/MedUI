@@ -3,10 +3,10 @@
   "phase": "safety",
   "source": "source.medui",
   "inputs": {
-    "themeTokens": ["Theme.Colors.ScoreDigits", "Theme.Colors.Fault", "Theme.Colors.PrimaryAction"],
+    "themeTokens": ["Theme.Colors.ScoreDigits", "Theme.Colors.Fault", "Theme.Colors.PrimaryAction", "Theme.Colors.Title"],
     "templates": ["TPL-READING"],
     "textPackages": [
-      { "locale": "en-US", "keys": ["STR-OK", "STR-FAULT", "STR-HALT", "STR-ACK"] }
+      { "locale": "en-US", "keys": ["STR-OK", "STR-FAULT", "STR-HALT", "STR-ACK", "STR-NOTE"] }
     ]
   },
   "expected": {
@@ -19,13 +19,15 @@
         { "id": "status", "kind": "StatusIndicator", "rect": [0, 100, 200, 40] },
         { "id": "halt", "kind": "CriticalButton", "rect": [260, 220, 120, 60] },
         { "id": "ack", "kind": "Button", "rect": [260, 140, 120, 60] },
+        { "id": "note", "kind": "Label", "rect": [260, 10, 120, 40] },
         { "id": "scene", "kind": "VulkanViewport", "rect": [0, 140, 200, 160] }
       ],
       "goldens": [
         { "node": "reading", "checks": ["Bounds", "ColorHash"] },
         { "node": "status", "checks": ["Bounds"] },
         { "node": "halt", "checks": ["Bounds", "ColorHash"] },
-        { "node": "ack", "checks": ["Bounds"] }
+        { "node": "ack", "checks": ["Bounds"] },
+        { "node": "note", "checks": ["Bounds"] }
       ]
     }
   }
