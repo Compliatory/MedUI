@@ -176,8 +176,9 @@ because a case cannot yet declare which character sets exist. An unknown screen 
 likewise fatal and unassigned; whether it is a closed named value (`Vertical`, `Horizontal`) or a
 grammar production is still open.
 
-Node IDs are unique after synthetic row-background nodes are included: an authored id equal to a
-synthesized `<row id>-background` reports `MEDUI-E014` at the authored `id` value. `position` requires fixed
+Node IDs are unique after synthetic container-background nodes are included: an authored id equal
+to a synthesized `<container id>-background` reports `MEDUI-E014` at the authored `id` value.
+`position` requires fixed
 dimensions and removes the node from flow; a positioned node whose `width` or `height` is `Fill`
 reports `MEDUI-E054`, which is distinct from layout overflow (`MEDUI-E051`) because nothing has
 overflowed — the node's geometry simply cannot be resolved. Positioned nodes must remain in their
@@ -206,7 +207,7 @@ throughout:
   would receive nothing, is `MEDUI-E051` at the screen's `layout` keyword.
 - **Width.** A `Fill` width is the content width. A fixed width is placed at the content box's
   leading edge; wider than the content box is `MEDUI-E052` at the width value.
-- **Row.** A `Row` is as wide as the content box and as tall as its `height` (`Fill` taking part in
+- **Row.** A top-level `Row` is as wide as the content box and as tall as its `height` (`Fill` taking part in
   the flow above). Its children are placed left to right from its leading edge with its `spacing`,
   `Fill` widths dividing the remaining width by the same formula, and at its top. A child's `Fill`
   height is the row's height; a fixed height must not exceed it (`MEDUI-E051`). A `background`
