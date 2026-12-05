@@ -99,6 +99,7 @@
     "screen": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
   },
   "expected": {
-    "valid": false
+    "valid": false,
+    "reason": "invalid-package"
   }
 }

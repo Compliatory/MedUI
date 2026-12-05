@@ -322,11 +322,13 @@ package (`schemas/theme.schema.json`); no package bytes or device API are involv
 - **T01 — load.** `load-theme` accepts a package only if it is a valid logical view, satisfies the
   rules of `spec/themes.md`, names a theme the product ships, records exactly the product's stroke
   ceiling, and lists the digest of the screen being loaded. Otherwise it returns `valid:false`
-  and nothing of the package is used.
+  and nothing of the package is used, with one `reason`, checked in this order: `invalid-package`
+  (the view or a rule of `spec/themes.md` fails), `not-shipped`, `ceiling-mismatch`,
+  `screen-not-listed`.
 - **T02 — selection.** `select-theme` takes the shipped names, the current theme, a requested
-  index and the frame during which the request arrives. An index outside the closed set, or naming
-  a theme the product does not ship, is `refused:true` and the current theme stays; it never falls
-  back to `Default`. A valid request returns the requested theme with `refused:false` and
+  index and the frame during which the request arrives. An index outside the closed set
+  (`reason: outside-set`), or naming a theme the product does not ship (`reason: not-shipped`), is
+  `refused:true` and the current theme stays; it never falls back to `Default`. A valid request returns the requested theme with `refused:false` and
   `fromFrame` equal to the next frame, including a request for the current one: the frame during
   which it arrives is drawn entirely with the previous theme.
 
