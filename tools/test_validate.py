@@ -124,6 +124,13 @@ class RepositoryValidationTests(unittest.TestCase):
                      case["expected"]["compiled"]["nodes"][1].update(kind="Row"))
         self.assert_rejected("unknown kind 'Row'")
 
+    def test_compiled_background_after_overlapping_node(self):
+        def swap(case):
+            nodes = case["expected"]["compiled"]["nodes"]
+            nodes[0], nodes[1] = nodes[1], nodes[0]
+        self.rewrite("conformance/layout/positioned-over-row-background/case.json", swap)
+        self.assert_rejected("in an order the contract does not allow")
+
     def test_compiled_golden_checks_out_of_order(self):
         self.rewrite("conformance/safety/golden-selection/case.json", lambda case:
                      case["expected"]["compiled"]["goldens"][0].update(checks=["ColorHash", "Bounds"]))

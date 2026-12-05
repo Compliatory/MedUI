@@ -127,6 +127,11 @@ def token_at(source: Path, line: int, column: int) -> str:
     return match.group().decode("ascii")
 
 
+def overlaps(a: list[int], b: list[int]) -> bool:
+    """Half-open rectangles [x, y, width, height] share at least one pixel."""
+    return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+
+
 def check_compiled(case: dict, kinds: set[str], source: Path) -> None:
     """Checks the internal consistency of a case's compiled observables (MEDUI-DEC-009)."""
     name = case["id"]
@@ -157,6 +162,17 @@ def check_compiled(case: dict, kinds: set[str], source: Path) -> None:
             fail(f"{name} node {node['id']!r} has an empty rectangle")
         if surface and (x + width > surface[0] or y + height > surface[1]):
             fail(f"{name} node {node['id']!r} lies outside the pinned surface")
+    nodes = compiled.get("nodes", [])
+    if not re.search(r"\bOverlay\b", source.read_text(encoding="utf-8")):
+        # Without an Overlay the only legal overlap is a background under what it covers, so the
+        # listed order of every overlapping pair is fixed (MEDUI-DEC-009, MEDUI-DEC-011).
+        for first, a in enumerate(nodes):
+            for b in nodes[first + 1:]:
+                if overlaps(a["rect"], b["rect"]) and (
+                        b["kind"] == BACKGROUND_KIND and a["kind"] != BACKGROUND_KIND
+                        or BACKGROUND_KIND not in (a["kind"], b["kind"])):
+                    fail(f"{name} lists {a['id']!r} and {b['id']!r} overlapping in an order the "
+                         "contract does not allow")
     for golden in compiled.get("goldens", []):
         if golden["checks"] != [check for check in CHECK_ORDER if check in golden["checks"]]:
             fail(f"{name} golden {golden['node']!r} checks are not in canonical order")

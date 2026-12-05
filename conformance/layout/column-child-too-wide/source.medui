@@ -1,0 +1,15 @@
+Screen ColumnChildTooWide {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 200px;
+    Column {
+        id: stack;
+        width: 100px;
+        height: Fill;
+        VulkanViewport {
+            id: wide;
+            width: 120px;
+            height: 10px;
+            stream_source: "WIDE";
+        }
+    }
+}

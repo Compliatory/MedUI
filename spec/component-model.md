@@ -31,7 +31,8 @@ that syntactically valid value.
 | Field | Accepted value domain |
 |---|---|
 | `id` | identifier |
-| `width`, `height`, `spacing` | pixel size or `Fill` |
+| `width`, `height` | pixel size or `Fill` |
+| `spacing` | pixel size, `0px` allowed; `0px` when omitted |
 | `position` | pixel coordinate pair |
 | `requirement`, `template`, `stream_source` | quoted string |
 | `source` | `img("ID")` for `Image`; quoted string for every other component |
@@ -94,7 +95,8 @@ container itself is never a compiled node.
 - **Nesting.** A container holds leaves and containers. At most four containers enclose one
   another, `Row` included and the screen's `layout:` not counted; a fifth is `MEDUI-E010` at its
   component name. A `Row` with a `Row` ancestor at any distance is `MEDUI-E015`. Containers need
-  a `Vertical` screen.
+  a `Vertical` screen; under `Horizontal` the screen fails compilation with no code assigned yet,
+  as for an unknown screen `layout` kind.
 - **No position.** A container has no `position` field. Its children may be positioned, in
   absolute surface coordinates, and must lie inside the container's box (`MEDUI-E051`).
 - **Sizes.** A top-level container takes `width: Fill` as the padded content width and is placed at
@@ -112,6 +114,7 @@ with no child in flow has no spacing and its whole extent is free.
   the space, if a fixed size exceeds what is left, or if `Fill` would receive nothing.
   `Fill = (space − spacing × gaps − fixed) / fillCount`.
 - **Cross axis**: `Fill` is the whole extent; a fixed size must not exceed it.
+- **Spacing** of a container is `0px` when omitted; `spacing: Fill` is `MEDUI-E033`.
 - **Placement** in a free extent: `Start` and `Top` give `0`, `Center` gives
   `(extent − size) / 2`, `End` and `Bottom` give `extent − size`.
 - **`Row`**: children start to end, at the row's top.
@@ -124,8 +127,11 @@ with no child in flow has no spacing and its whole extent is free.
   `(height − spacing × (rows − 1)) / rows`; a cell without area is refused. Children fill cells row
   by row in source order, placed across the cell by `align` and at its top; `Fill` takes the cell.
 - **`Overlay`**: each child is placed in the whole box by `align` and `valign`; `Fill` takes the box.
+- A fixed size larger than its `Grid` cell or than the `Overlay` box is refused, like one larger
+  than a `Row` or `Column` cross axis.
 
-Every such refusal is `MEDUI-E051`. Under `Vertical { spacing: s; padding: p; }`, the same children
+Every such refusal is `MEDUI-E051`, reported at the component name of the container whose
+arithmetic fails. Under `Vertical { spacing: s; padding: p; }`, the same children
 give the same rectangles listed directly or inside one
 `Column { width: Fill; height: Fill; spacing: s; }` with default `align` and `distribute`: no root
 container is implied, and a wrapper adds only a nesting level, an id and, with a `background`, a node.

@@ -1,0 +1,21 @@
+Screen ColumnFillStarved {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 200px;
+    Column {
+        id: stack;
+        width: Fill;
+        height: 100px;
+        VulkanViewport {
+            id: full;
+            width: 10px;
+            height: 100px;
+            stream_source: "FULL";
+        }
+        VulkanViewport {
+            id: starved;
+            width: 10px;
+            height: Fill;
+            stream_source: "STARVED";
+        }
+    }
+}
