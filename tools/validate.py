@@ -319,7 +319,8 @@ def main() -> None:
             asserted_codes.add(diagnostic["code"])
             if diagnostic["code"] in UNKNOWN_NAME_CODES:
                 token = token_at(source, diagnostic["line"], diagnostic["column"])
-                if not token.startswith(RESERVED_PREFIXES) and token != BACKGROUND_KIND:
+                reserved_kind = diagnostic["code"] == "MEDUI-E011" and token == BACKGROUND_KIND
+                if not token.startswith(RESERVED_PREFIXES) and not reserved_kind:
                     fail(f"{case['id']} expects {diagnostic['code']} for {token!r}, which is not a "
                          "reserved unknown name (MEDUI-DEC-010)")
         if "compiled" in expected:
