@@ -47,6 +47,10 @@ def check_schema(schema, root=None):
         check_schema(child, root)
 
 
+def ecma_pattern(pattern):
+    return re.sub(r"(?<!\\)\$", r"\\Z", pattern)
+
+
 def equal(left, right):
     # JSON booleans are not numbers; Python's True == 1 is not schema equality.
     if isinstance(left, bool) != isinstance(right, bool):
@@ -110,7 +114,9 @@ def errors(value, schema, root=None, path="$"):
         if len(value) < schema.get("minLength", 0):
             result.append(f"{path}: string too short")
         # JSON Schema patterns match anywhere; schemas use anchors when the whole string matters.
-        if "pattern" in schema and not re.search(schema["pattern"], value):
+        # ECMA-262 `$` matches only at the end of input, never before a final newline as Python's
+        # does, so an unescaped `$` is read as `\Z`.
+        if "pattern" in schema and not re.search(ecma_pattern(schema["pattern"]), value):
             result.append(f"{path}: pattern mismatch")
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in schema and value < schema["minimum"]:

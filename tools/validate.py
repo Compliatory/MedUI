@@ -80,7 +80,7 @@ def dictionary_entries(model_text: str) -> set[str]:
         entries.add(component)
         for cell in cells[1:]:
             entries.update(f"{component}.{field}"
-                           for field in re.findall(r"`([A-Za-z][A-Za-z0-9_-]*)`", cell))
+                           for field in re.findall(r"`([A-Za-z0-9_-]+)`", cell))
     closed = model_text.split("### Closed named values", 1)[1].split("| Field |", 1)[1]
     closed = closed.split("\n\n", 1)[0]
     field = component = None
