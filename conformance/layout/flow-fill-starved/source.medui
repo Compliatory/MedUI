@@ -1,0 +1,16 @@
+Screen FlowFillStarved {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    VulkanViewport {
+        id: full;
+        width: Fill;
+        height: 100px;
+        stream_source: "FULL";
+    }
+    VulkanViewport {
+        id: starved;
+        width: Fill;
+        height: Fill;
+        stream_source: "STARVED";
+    }
+}

@@ -103,7 +103,7 @@ throughout:
   `fillCount` the number of `Fill` heights, each `Fill` height is
   `(contentHeight − spacing × (n − 1) − fixed) / fillCount`; the remainder of that division is left
   unused below the last child. A spacing total or fixed sum that does not fit, or a `Fill` that
-  would receive nothing, is `MEDUI-E051`.
+  would receive nothing, is `MEDUI-E051` at the screen's `layout` keyword.
 - **Width.** A `Fill` width is the content width. A fixed width is placed at the content box's
   leading edge; wider than the content box is `MEDUI-E052` at the width value.
 - **Row.** A `Row` is as wide as the content box and as tall as its `height` (`Fill` taking part in
