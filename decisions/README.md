@@ -17,3 +17,4 @@
 - [MEDUI-DEC-015](MEDUI-DEC-015-diagnostic-codes-and-domains.md)
 - [MEDUI-DEC-016](MEDUI-DEC-016-legibility.md)
 - [MEDUI-DEC-017](MEDUI-DEC-017-keyboard-activation.md)
+- [MEDUI-DEC-018](MEDUI-DEC-018-contract-scope-and-charsets.md)
