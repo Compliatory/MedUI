@@ -9,7 +9,7 @@ Screen VerticalFillFlow {
         color: Theme.Colors.Title;
     }
     VulkanViewport {
-        id: view;
+        id: sky-background;
         width: 200px;
         height: Fill;
         stream_source: "VIEW";

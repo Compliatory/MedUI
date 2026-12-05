@@ -15,7 +15,7 @@
       "surface": [400, 300],
       "nodes": [
         { "id": "title", "kind": "Label", "rect": [16, 16, 368, 41] },
-        { "id": "view", "kind": "VulkanViewport", "rect": [16, 65, 200, 105] },
+        { "id": "sky-background", "kind": "VulkanViewport", "rect": [16, 65, 200, 105] },
         { "id": "trace", "kind": "SignalTrace", "rect": [16, 178, 368, 105] }
       ]
     }

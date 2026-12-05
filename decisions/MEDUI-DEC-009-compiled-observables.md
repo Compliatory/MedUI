@@ -22,7 +22,8 @@ rectangles, and both pass `safety` while selecting different goldens.
      `[x, y, width, height]` in authored surface pixels;
    - `goldens`: every node that receives a golden reference, as `{node, checks}`.
 
-   An authored id may end in `-background`; only a `Panel` is required to.
+   An authored id may end in `-background` (`layout/vertical-fill-flow` pins one); only a `Panel`
+   is required to.
 2. **Kinds.** A node's `kind` is its component name from `spec/component-model.md`. A container
    is flattened and is never a compiled node. A container's
    synthesized background is a node of kind `Panel` with id `<container id>-background` and the
