@@ -9,7 +9,7 @@ import re
 
 KEYWORDS = {
     "$schema", "$id", "$defs", "$ref", "title", "description", "type", "properties",
-    "additionalProperties", "required", "items", "minItems", "maxItems", "uniqueItems",
+    "additionalProperties", "required", "items", "minItems", "maxItems", "uniqueItems", "contains",
     "minLength", "pattern", "minimum", "maximum", "enum", "const", "anyOf",
 }
 
@@ -41,8 +41,9 @@ def check_schema(schema, root=None):
     for key in ("properties", "$defs"):
         for child in schema.get(key, {}).values():
             check_schema(child, root)
-    if "items" in schema:
-        check_schema(schema["items"], root)
+    for key in ("items", "contains"):
+        if key in schema:
+            check_schema(schema[key], root)
     if isinstance(schema.get("additionalProperties"), dict):
         check_schema(schema["additionalProperties"], root)
     for child in schema.get("anyOf", []):
@@ -127,6 +128,9 @@ def errors(value, schema, root=None, path="$"):
             equal(item, earlier) for index, item in enumerate(value) for earlier in value[:index]
         ):
             result.append(f"{path}: duplicate item")
+        if "contains" in schema and all(errors(item, schema["contains"], root, path)
+                                        for item in value):
+            result.append(f"{path}: no item matches contains")
         if "items" in schema:
             for index, item in enumerate(value):
                 result.extend(errors(item, schema["items"], root, f"{path}[{index}]"))
