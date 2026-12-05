@@ -1,0 +1,9 @@
+Screen EmptyStream {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    VulkanViewport {
+        id: scene;
+        width: 120px;
+        height: 40px;
+        stream_source: "";
+    }
+}

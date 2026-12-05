@@ -1,0 +1,20 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-MAX-LENGTH-ABOVE-LIMIT",
+  "phase": "semantics",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.Title"
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E033",
+        "line": 8,
+        "column": 21
+      }
+    ]
+  }
+}

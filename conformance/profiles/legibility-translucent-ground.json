@@ -1,0 +1,38 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-TRANSLUCENT-GROUND",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L02"
+  ],
+  "description": "a translucent layer is composited over the frame",
+  "inputs": {
+    "operation": "contrast",
+    "foreground": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "layers": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0.9
+      ]
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "pass": false
+  }
+}

@@ -1,0 +1,12 @@
+Screen QuotedCharset {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    TextInput {
+        id: name;
+        width: 200px;
+        height: 40px;
+        source: "NAME";
+        max_length: 16;
+        charset: "PATIENT-ID";
+        color: Theme.Colors.Title;
+    }
+}

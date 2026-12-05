@@ -1,0 +1,16 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-EMPTY-SCREEN",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [
+        200,
+        100
+      ],
+      "nodes": []
+    }
+  }
+}

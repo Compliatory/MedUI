@@ -1,0 +1,64 @@
+{
+  "id": "MEDUI-CASE-SAFETY-ANNOTATION-WITHOUT-CHECK",
+  "phase": "safety",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.Fault"
+    ],
+    "textPackages": [
+      {
+        "locale": "en-US",
+        "keys": [
+          "STR-HALT"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [
+        200,
+        100
+      ],
+      "nodes": [
+        {
+          "id": "bare",
+          "kind": "CriticalButton",
+          "rect": [
+            0,
+            0,
+            120,
+            40
+          ]
+        },
+        {
+          "id": "listed",
+          "kind": "CriticalButton",
+          "rect": [
+            0,
+            40,
+            120,
+            40
+          ]
+        }
+      ],
+      "goldens": [
+        {
+          "node": "bare",
+          "checks": [
+            "Bounds"
+          ]
+        },
+        {
+          "node": "listed",
+          "checks": [
+            "Bounds"
+          ]
+        }
+      ]
+    }
+  }
+}

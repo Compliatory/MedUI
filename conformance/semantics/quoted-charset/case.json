@@ -1,0 +1,23 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-QUOTED-CHARSET",
+  "phase": "semantics",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.Title"
+    ],
+    "charsets": [
+      "PATIENT-ID"
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E033",
+        "line": 9,
+        "column": 18
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-INTEGER-LIMITS",
+  "phase": "semantics",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.Title"
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "diagnostics": []
+  }
+}

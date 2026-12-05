@@ -1,0 +1,2 @@
+# Third-party resources of the reference screen are byte-exact: no end-of-line conversion.
+reference/common-screen/resources/** -text

@@ -63,7 +63,9 @@
               "MEDUI-PROFILE-BINDING",
               "MEDUI-PROFILE-PRESENTATION",
               "MEDUI-PROFILE-PIXELS",
-              "MEDUI-PROFILE-THEMES"
+              "MEDUI-PROFILE-THEMES",
+              "MEDUI-PROFILE-LEGIBILITY",
+              "MEDUI-PROFILE-KEYBOARD"
             ]
           },
           "version": {
@@ -72,7 +74,40 @@
         }
       },
       "minItems": 1,
-      "uniqueItems": true
+      "uniqueItems": true,
+      "description": "KEYBOARD is claimed only together with INTERACTION.",
+      "anyOf": [
+        {
+          "items": {
+            "properties": {
+              "id": {
+                "enum": [
+                  "MEDUI-PROFILE-RENDERED",
+                  "MEDUI-PROFILE-EVIDENCE",
+                  "MEDUI-PROFILE-INTERACTION",
+                  "MEDUI-PROFILE-BINDING",
+                  "MEDUI-PROFILE-PRESENTATION",
+                  "MEDUI-PROFILE-PIXELS",
+                  "MEDUI-PROFILE-THEMES",
+                  "MEDUI-PROFILE-LEGIBILITY"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "const": "MEDUI-PROFILE-INTERACTION"
+              }
+            }
+          }
+        }
+      ]
     },
     "local_extensions": {
       "description": "Dictionary entries the consumer accepts beyond its pinned commit (MEDUI-DEC-010). They are no part of any capability or profile claim.",

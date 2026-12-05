@@ -1,0 +1,56 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-BUTTON-INVALID-FACE",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L03"
+  ],
+  "description": "a face colour with three channels",
+  "inputs": {
+    "operation": "button-legibility",
+    "layers": [
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "states": [
+      {
+        "state": "resting",
+        "face": [
+          0,
+          0,
+          0
+        ],
+        "label": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "state": "pressed",
+        "face": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "label": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false
+  }
+}

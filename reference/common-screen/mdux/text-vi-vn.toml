@@ -1,0 +1,10 @@
+[package]
+id = "reference-vi-vn"
+atlas = "reference-font"
+locale = "vi-VN"
+font = "generated/font/reference-font/package.json"
+sidecar = "runs.bin"
+
+[strings]
+keys = ["STR-NS-TITLE", "STR-NS-NOMINAL", "STR-NS-ALERT", "STR-NS-FAULT", "STR-NS-PATIENT-ID", "STR-NS-ACK"]
+values = ["NeuroSense 500 - Độ sâu gây mê", "BÌNH THƯỜNG", "CẢNH BÁO", "SỰ CỐ", "MÃ BỆNH NHÂN", "XÁC NHẬN"]

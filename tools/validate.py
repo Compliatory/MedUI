@@ -33,6 +33,9 @@ GRAMMAR_ENTRIES = {
 # Unknown-name rejections use names no release defines and no manifest may declare (MEDUI-DEC-010).
 UNKNOWN_NAME_CODES = {"MEDUI-E011", "MEDUI-E013", "MEDUI-E034"}
 RESERVED_PREFIXES = ("Zz", "zz")
+# Real field names a pinned case refuses on one component (MEDUI-DEC-015). No manifest may declare
+# them, so a declaration never conflicts with a pinned rejection.
+REFUSED_ENTRIES = {"Button.on_press", "CriticalButton.source", "Row.requirement"}
 # Containers are flattened during compilation: they are never compiled nodes themselves.
 CONTAINERS = {"Row", "Column", "Grid", "Overlay"}
 # Golden checks are reported de-duplicated, in this canonical order (MEDUI-DEC-009).
@@ -105,7 +108,9 @@ def extension_problems(entries: list[str], defined: set[str]) -> list[str]:
     declared = set(entries)
     for entry in entries:
         component = entry.split(".", 1)[0]
-        if entry in defined:
+        if entry in REFUSED_ENTRIES:
+            problems.append(f"local extension {entry!r} is refused by a pinned case")
+        elif entry in defined:
             problems.append(f"local extension {entry!r} is defined by the contract")
         elif "." in entry and component in (BACKGROUND_KIND, "Screen", "Vertical", "Horizontal"):
             problems.append(f"local extension {entry!r} extends a reserved or grammar name")
@@ -149,6 +154,26 @@ def token_at(source: Path, line: int, column: int) -> str:
         return ""
     match = re.match(rb"[A-Za-z0-9_-]*", lines[line - 1][column - 1:] if column >= 1 else b"")
     return match.group().decode("ascii")
+
+
+def component_at(source: Path, line: int, column: int) -> str:
+    """The component or container whose block encloses a position (1-based, columns in bytes)."""
+    lines = source.read_bytes().split(b"\n")
+    before = b"\n".join(lines[:line - 1] + [lines[line - 1][:column - 1]]).decode("utf-8")
+    code = re.sub(r'"[^"\n]*"|//[^\n]*', "", before)
+    enclosing = []
+    for name, close in re.findall(r"([A-Za-z][A-Za-z0-9_-]*)?\s*\{|(\})", code):
+        if close:
+            del enclosing[-1:]
+        else:
+            enclosing.append(name)
+    return enclosing[-1] if enclosing else ""
+
+
+def image_references(text: str) -> list[str]:
+    """Identifiers of the img() values of a fixture, ignoring comments and whitespace."""
+    code = re.sub(r'("[^"\n]*")|//[^\n]*', lambda match: match.group(1) or "", text)
+    return re.findall(r'\bimg\s*\(\s*"([^"]*)"\s*\)', code)
 
 
 def overlaps(a: list[int], b: list[int]) -> bool:
@@ -324,7 +349,7 @@ def main() -> None:
         inputs = case.get("inputs", {})
         if not isinstance(inputs, dict) or set(inputs) - inputs_keys:
             fail(f"{case['id']} has invalid semantic inputs")
-        for collection in ("themeTokens", "imageIds", "templates"):
+        for collection in ("themeTokens", "imageIds", "templates", "charsets"):
             if collection not in inputs_keys:
                 continue
             values = inputs.get(collection, [])
@@ -332,6 +357,15 @@ def main() -> None:
                     or any(not isinstance(value, str) or not value for value in values)
                     or len(values) != len(set(values))):
                 fail(f"{case['id']} has invalid or duplicate {collection}")
+        sized = [image["id"] for image in inputs.get("imageSizes", [])]
+        if len(sized) != len(set(sized)) or not set(sized) <= set(inputs.get("imageIds", [])):
+            fail(f"{case['id']} sizes an image twice or one outside its imageIds")
+        # A layout is solved with image sizes, so a case that compiles one supplies them.
+        solved = case["phase"] == "layout" or "compiled" in case.get("expected", {})
+        if solved:
+            used = image_references(source.read_text(encoding="utf-8"))
+            if set(used) & set(inputs.get("imageIds", [])) - set(sized):
+                fail(f"{case['id']} solves a layout without the size of an image it names")
         text_packages = inputs.get("textPackages", [])
         if not isinstance(text_packages, list):
             fail(f"{case['id']} has invalid text packages")
@@ -388,7 +422,10 @@ def main() -> None:
             if diagnostic["code"] in UNKNOWN_NAME_CODES:
                 token = token_at(source, diagnostic["line"], diagnostic["column"])
                 reserved_kind = diagnostic["code"] == "MEDUI-E011" and token == BACKGROUND_KIND
-                if not token.startswith(RESERVED_PREFIXES) and not reserved_kind:
+                misplaced = (diagnostic["code"] == "MEDUI-E013"
+                             and f"{component_at(source, diagnostic['line'], diagnostic['column'])}.{token}"
+                             in REFUSED_ENTRIES)
+                if not token.startswith(RESERVED_PREFIXES) and not reserved_kind and not misplaced:
                     fail(f"{case['id']} expects {diagnostic['code']} for {token!r}, which is not a "
                          "reserved unknown name (MEDUI-DEC-010)")
         if "compiled" in expected:
@@ -402,7 +439,7 @@ def main() -> None:
     registry = load_json(ROOT / "profiles/registry.json")
     declared = {}
     profile_text = (ROOT / "spec/profiles.md").read_text(encoding="utf-8")
-    documented_rules = set(re.findall(r"\*\*([REIBPT][0-9]{2}) —", profile_text))
+    documented_rules = set(re.findall(r"\*\*([REIBPTLK][0-9]{2}) —", profile_text))
     if set(registry) != {"profiles"}:
         fail("profiles/registry.json has unknown top-level members")
     for profile in registry["profiles"]:

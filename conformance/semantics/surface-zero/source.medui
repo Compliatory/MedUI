@@ -1,0 +1,11 @@
+Screen SurfaceZero {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 0px, 600px;
+    Label {
+        id: title;
+        width: 120px;
+        height: 24px;
+        text: t("STR-TITLE");
+        color: Theme.Colors.Title;
+    }
+}

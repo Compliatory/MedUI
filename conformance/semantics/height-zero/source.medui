@@ -1,0 +1,9 @@
+Screen HeightZero {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    VulkanViewport {
+        id: scene;
+        width: 20px;
+        height: 0px;
+        stream_source: "SCENE";
+    }
+}

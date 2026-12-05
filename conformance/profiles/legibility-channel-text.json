@@ -1,0 +1,31 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-CHANNEL-TEXT",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L01"
+  ],
+  "description": "a nonnumeric channel",
+  "inputs": {
+    "operation": "contrast",
+    "foreground": [
+      1,
+      "1",
+      1,
+      1
+    ],
+    "layers": [
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "expected": {
+    "valid": false
+  }
+}

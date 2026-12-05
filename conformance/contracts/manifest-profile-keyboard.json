@@ -1,0 +1,24 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-PROFILE-KEYBOARD",
+  "schema": "consumer-manifest",
+  "description": "manifest keyboard",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax"
+    ],
+    "positions": "full",
+    "profiles": [
+      {
+        "id": "MEDUI-PROFILE-INTERACTION",
+        "version": 1
+      },
+      {
+        "id": "MEDUI-PROFILE-KEYBOARD",
+        "version": 1
+      }
+    ]
+  },
+  "valid": true
+}

@@ -70,6 +70,26 @@
         "T01",
         "T02"
       ]
+    },
+    {
+      "id": "MEDUI-PROFILE-LEGIBILITY",
+      "version": 1,
+      "status": "candidate",
+      "rules": [
+        "L01",
+        "L02",
+        "L03"
+      ]
+    },
+    {
+      "id": "MEDUI-PROFILE-KEYBOARD",
+      "version": 1,
+      "status": "candidate",
+      "rules": [
+        "K01",
+        "K02",
+        "K03"
+      ]
     }
   ]
 }

@@ -32,6 +32,12 @@ class SchemaCheckTests(unittest.TestCase):
         self.assertFalse(validate({"a": 1, "b": "x"}, schema))
         self.assertTrue(validate({"a": 1, "b": 2}, schema))
 
+    def test_contains(self):
+        schema = {"type": "array", "contains": {"const": "a"}}
+        self.assertFalse(validate(["b", "a"], schema))
+        self.assertTrue(validate(["b"], schema))
+        self.assertTrue(validate([], schema))
+
     def test_numbers(self):
         schema = {"type": "number", "minimum": 0, "maximum": 1}
         self.assertFalse(validate(0.5, schema))

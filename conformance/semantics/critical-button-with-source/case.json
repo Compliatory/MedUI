@@ -1,0 +1,33 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-CRITICAL-BUTTON-WITH-SOURCE",
+  "phase": "semantics",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.Fault"
+    ],
+    "textPackages": [
+      {
+        "locale": "en-US",
+        "keys": [
+          "STR-HALT"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E012",
+        "line": 3,
+        "column": 5
+      },
+      {
+        "code": "MEDUI-E013",
+        "line": 10,
+        "column": 9
+      }
+    ]
+  }
+}

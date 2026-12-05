@@ -1,0 +1,32 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-JUST-ABOVE",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L01"
+  ],
+  "description": "a grey just above the minimum passes",
+  "inputs": {
+    "operation": "contrast",
+    "foreground": [
+      0.463,
+      0.463,
+      0.463,
+      1
+    ],
+    "layers": [
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "pass": true
+  }
+}

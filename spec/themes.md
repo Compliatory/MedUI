@@ -70,8 +70,9 @@ language is unchanged: screens use colour tokens as before and literal pixel val
 a later language change. The `themeTokens` input of a semantic case still lists the colour tokens a
 product knows.
 
-`Default` keeps each implementation's existing colour values, so existing screens render
-unchanged; the contract does not yet fix shared default values (MedUI #46). Honouring `color:` on
+`Default` keeps each implementation's existing colour values. The contract fixes no shared
+default values (MEDUI-DEC-016): token values are product data, and a screen that must look the same
+in two implementations is given the same theme values by its product. Honouring `color:` on
 text that is drawn in a fixed colour today is a visible change that lands as its own reviewed step.
 
 ## Refusal rules
@@ -93,9 +94,9 @@ All fail closed, with a typed error and no substitution:
 Names starting `theme-load-` and `theme-select-` are vectors of the optional candidate
 `MEDUI-PROFILE-THEMES/1` (`spec/profiles.md`); the others are contract cases on the logical view.
 Rows marked "—" depend on package bytes that a portable case cannot supply.
-Text contrast is not a contract rule yet: its computation, the colour pairs it applies to and its
-figure are for domain review (MedUI #46). A product may refuse low-contrast themes in its own bake;
-that refusal is implementation-local until the contract defines it.
+Contrast is not a condition for loading or selecting a theme. The minimum contrast of text and
+button states is the optional candidate `MEDUI-PROFILE-LEGIBILITY/1` (`spec/profiles.md`,
+MEDUI-DEC-016), which a product claims for the pairs its screens use.
 
 The logical view records the stroke ceiling the package was baked against; a loader compares it
 with the product's own declaration, never trusting the package alone. Every shipped theme is

@@ -1,0 +1,12 @@
+Screen EmptyRequirement {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    CriticalButton {
+        id: halt;
+        requirement: "";
+        width: 120px;
+        height: 40px;
+        label: t("STR-HALT");
+        color: Theme.Colors.Fault;
+        on_press: TriggerHalt;
+    }
+}

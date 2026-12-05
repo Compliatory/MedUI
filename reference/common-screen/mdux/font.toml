@@ -1,0 +1,13 @@
+[package]
+id = "reference-font"
+source = "resources/roboto/Roboto-Regular.ttf"
+sidecar = "atlas.bin"
+pixelSize = 16
+
+[locales]
+ids = ["en-US", "fr-FR", "vi-VN", "ru-RU"]
+
+[charset]
+names = ["basic-latin-printable", "latin1-accented", "latin-extended-a", "latin-extended-b-o-horn", "latin-extended-b-u-horn", "latin-extended-b-comma-below", "latin-extended-additional", "greek-alpha-tonos", "greek-epsilon-to-iota-tonos", "greek-omicron-tonos", "greek-upsilon-tonos-to-rho", "greek-sigma-to-omega-tonos", "cyrillic-core", "cyrillic-ghe-upturn"]
+firstCodePoints = [32, 171, 256, 416, 431, 536, 7840, 902, 904, 908, 910, 931, 1024, 1168]
+lastCodePoints = [126, 255, 383, 417, 432, 539, 7929, 902, 906, 908, 929, 974, 1119, 1169]

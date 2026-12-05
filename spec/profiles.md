@@ -22,6 +22,9 @@ are optional, independent of compiler phases, and require every case for the cla
 An absent array claims nothing. An unknown ID/version or unknown manifest key is rejected.
 Presentation and binding claims do not imply interaction or exact-pixel equivalence.
 `MEDUI-PROFILE-THEMES/1` (candidate) covers theme loading and selection.
+`MEDUI-PROFILE-LEGIBILITY/1` (candidate) covers minimum text and button contrast.
+`MEDUI-PROFILE-KEYBOARD/1` (candidate) covers keyboard operation and is claimed only together with
+INTERACTION.
 `MEDUI-PROFILE-PRESENTATION/1` covers P01/P02 only. Exact-pixel support is a separate optional
 `MEDUI-PROFILE-PIXELS/1` claim covering P03; a presentation-only consumer need not claim it.
 
@@ -40,7 +43,8 @@ cases nor change their outcomes.
 ### Vector protocol
 
 `inputs.operation` selects `rendered-check`, `aggregate-evidence`, `normalize`, `hit`, `events`,
-`edit`, `boundary`, `bind`, `present`, `pixels`, `load-theme` or `select-theme`. Each operates on the supplied public data and
+`edit`, `boundary`, `bind`, `present`, `pixels`, `load-theme`, `select-theme`, `contrast` or
+`button-legibility`. Each operates on the supplied public data and
 returns the members asserted in `expected`; omitted expected members impose no assertion.
 Malformed scenario inputs return `valid:false` (or the specified operation's failure outcome),
 without partial publication. The following fixture defaults are part of vector interpretation:
@@ -233,6 +237,40 @@ not a platform input API or device-runtime policy.
   implied. Navigation and deletion at an edge do nothing. Repeats apply only to navigation and
   deletion; repeated insert/paste is rejected. Editing without focus has no effect.
 
+## MEDUI-PROFILE-KEYBOARD, version 1
+
+Keyboard operation for devices that have one (MEDUI-DEC-017). It builds on
+`MEDUI-PROFILE-INTERACTION/1`; a manifest claiming it claims both. Nothing may depend on a
+keyboard being present, and pointer behaviour is unchanged. Vectors use the `events` operation with
+`key-down` and `key-up` events carrying a `key`, an optional `repeat` and optional `modifiers`. Such a
+vector may supply `text`, `caret` and `selection` of the focused TextInput, as `edit` does, and
+assert them in `expected`.
+
+- **K01 — traversal.** Nothing is focused at start. `focus-next` visits, in the order of `nodes`,
+  every eligible Button, CriticalButton and TextInput that the pointer can reach: at least one
+  pixel of its rectangle, within surface and clip, is not occluded under I02. `nodes` is in the
+  one compiled node order of `spec/component-model.md`, which is also paint order, whatever the
+  nodes' positions. Traversal starts at the first, wraps and clears the arm. With no such node it
+  leaves nothing focused, and still clears the arm. This order replaces the TextInput-only order of I06, and
+  `focusOrder` is not an input. A primary press moves focus as I06 says. Removal or loss of
+  eligibility of the focused node, like losing focus, clears focus.
+- **K02 — activation.** An unmodified, non-repeat `Enter` going down on a focused eligible Button
+  or CriticalButton arms it, replacing any arm. `Enter` going up activates it, with the I03
+  output, only if that key press armed it and it is still the focused eligible node; it clears the
+  arm. Repeats and a modified `Enter` going down do nothing, and `Space` activates nothing. A
+  modified `Enter` going up never activates and clears a key arm: modifiers held at either end of
+  the press withhold activation. Everything that
+  clears a pointer arm under I03 clears a key arm, as does a focus change. A pointer release never
+  activates a key arm, though it clears it as any release does (I03); a key release neither
+  activates nor clears a pointer arm. I04 suppression applies.
+- **K03 — commit.** An unmodified, non-repeat `Enter` going down on a focused eligible TextInput
+  emits `{kind:"commit",node,source}` once. Text, caret, selection and focus are unchanged; the release does
+  nothing. Under I04 suppression no commit is emitted.
+
+An output never executes an action. Whether a critical button needs a confirmation step, and how
+focus is shown, are product decisions; a visible focus appearance belongs to the declared
+presentation.
+
 ## MEDUI-PROFILE-BINDING, version 1
 
 Each snapshot supplies screen, frame, snapshot ID and an array keyed by node and declared source.
@@ -340,6 +378,35 @@ logical view of a package (`schemas/theme.schema.json`); no package bytes or dev
   returns the requested theme with `refused:false` and
   `fromFrame` equal to the next frame, including a request for the current one: the frame during
   which it arrives is drawn entirely with the previous theme.
+
+## MEDUI-PROFILE-LEGIBILITY, version 1
+
+The minimum contrast a claiming product meets (MEDUI-DEC-016). Colours are logical theme values:
+straight-alpha RGBA, each channel in `[0, 1]`, in the sRGB encoding. Token values and appearance
+stay product data. `layers` lists what lies behind the text, bottom first. A colour, in any member,
+that is not exactly four numbers each within `[0, 1]` makes the whole operation `valid:false`;
+nothing is clamped.
+
+- **L01 — contrast.** Composite the layers in order, each over the result below, as
+  `alpha*top + (1 − alpha)*below` per encoded channel; composite the foreground over that ground
+  the same way. Linearize each channel `c` of both colours as `c/12.92` when `c ≤ 0.04045`,
+  otherwise `((c + 0.055)/1.055)^2.4`; luminance is `0.2126 R + 0.7152 G + 0.0722 B`. The ratio is
+  `(lighter + 0.05)/(darker + 0.05)`. `pass` means the ratio is at least 4.5. No text size relaxes
+  it. Vectors stay at least 0.01 from the minimum, so no arithmetic precision is prescribed.
+- **L02 — ground.** The first layer is the theme's `Background` and is opaque; otherwise
+  `valid:false`. The following layers are every surface painted under the text, in paint order:
+  container backgrounds and, for a labelled control, its face. A claiming product evaluates, in
+  every shipped theme and for every approved screen, each text it draws: `Label`, `Clock`,
+  `NumericDisplay`, `TextInput` content, each `StatusIndicator` state in its own colour, and each
+  button label.
+- **L03 — button states.** `button-legibility` takes one `face` and `label` colour per state the
+  presentation draws; the face is the last layer under its label. `resting` and `pressed` are
+  required, `focused` and any further state are listed when drawn, and no state repeats; otherwise
+  `valid:false`. `failing` lists, in input order, the states below the L01 minimum; `pass` means
+  none. A `CriticalButton` is a button here.
+
+The profile fixes no label placement, shape or colour pairing, and does not measure rendered
+pixels; text over live content such as a `VulkanViewport` has no fixed ground and is outside it.
 
 ## Adoption
 

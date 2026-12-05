@@ -121,7 +121,8 @@ local_extensions = [
 
 An entry is `Component`, `Component.field`, `Component.field=Member`, or a local diagnostic code
 in a consumer-owned namespace; each segment is a language identifier and no entry begins with
-`MEDUI-`. An entry the pinned commit defines, the
+`MEDUI-`. An entry the pinned commit defines or refuses
+by name (`Button.on_press`, `CriticalButton.source`, `Row.requirement`, MEDUI-DEC-015), the
 reserved compiled kind `Panel`, a grammar name such as `Screen` or `Vertical`, a field of either,
 or a member added to a field that is not a closed set, is an error, so the re-pin that defines
 an extension removes its row. Declared extensions are no part of any capability or profile claim: a harness runs every

@@ -1,0 +1,12 @@
+Screen UnknownCharset {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    TextInput {
+        id: name;
+        width: 200px;
+        height: 40px;
+        source: "NAME";
+        max_length: 16;
+        charset: ZzCharset;
+        color: Theme.Colors.Title;
+    }
+}

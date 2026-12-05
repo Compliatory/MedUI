@@ -53,6 +53,11 @@ class RepositoryValidationTests(unittest.TestCase):
                      lambda case: case.update(valid=True))
         self.assert_rejected("schema outcome differs")
 
+    def test_keyboard_claim_needs_interaction(self):
+        self.rewrite("conformance/contracts/manifest-profile-keyboard-alone.json",
+                     lambda case: case.update(valid=True))
+        self.assert_rejected("schema outcome differs")
+
     def test_local_extension_defined_by_the_pin(self):
         self.rewrite("conformance/contracts/manifest-local-extensions-defined-field.json",
                      lambda case: case.update(valid=True))
@@ -89,6 +94,56 @@ class RepositoryValidationTests(unittest.TestCase):
         model.write_text(text.replace("| `Clock` | `TimeSeconds` |", "| `Clock` | `ZzTime` |"),
                          encoding="utf-8")
         self.assert_rejected("the dictionary defines reserved unknown names")
+
+    def test_layout_case_without_image_size(self):
+        self.rewrite("conformance/layout/image-size-mismatch/case.json",
+                     lambda case: case["inputs"].pop("imageSizes"))
+        self.assert_rejected("without the size of an image")
+
+    def test_image_reference_spelling(self):
+        case = "conformance/layout/image-size-mismatch"
+        source = self.root / case / "source.medui"
+        original = source.read_text(encoding="utf-8")
+        source.write_text(original.replace('img("MARK")', 'img ( // mark\n "MARK" )'), encoding="utf-8")
+        self.rewrite(case + "/case.json", lambda value: value["inputs"].pop("imageSizes"))
+        self.assert_rejected("without the size of an image")
+
+    def test_refused_field_on_another_component(self):
+        source = self.root / "conformance/semantics/button-with-on-press/source.medui"
+        source.write_text(source.read_text(encoding="utf-8").replace("Button {", "Clock  {"),
+                          encoding="utf-8")
+        self.assert_rejected("is not a reserved unknown name")
+
+    def test_refused_field_on_the_opening_line(self):
+        case = "conformance/semantics/button-with-on-press"
+        source = self.root / case / "source.medui"
+        lines = source.read_text(encoding="utf-8").split("\n")
+        start = next(i for i, row in enumerate(lines) if row.strip() == "Button {")
+        field = next(i for i, row in enumerate(lines) if "on_press" in row)
+        lines.pop(field)
+        lines[start] += " on_press: NoOp;"
+        source.write_text("\n".join(lines), encoding="utf-8")
+        self.rewrite(case + "/case.json", lambda value: value["expected"]["diagnostics"][1].update(
+            line=start + 1, column=lines[start].index("on_press") + 1))
+        result = subprocess.run([sys.executable, str(self.root / "tools/validate.py")],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_refused_field_after_a_nested_block(self):
+        case = "conformance/semantics/annotated-row-requirement"
+        source = self.root / case / "source.medui"
+        text = source.read_text(encoding="utf-8").replace("Row {", "Column {").replace(
+            '        requirement:', '        Row { id: inner; height: 1px; }\n        requirement:')
+        source.write_text(text, encoding="utf-8")
+        line = next(number for number, row in enumerate(text.split("\n"), 1) if "requirement:" in row)
+        self.rewrite(case + "/case.json",
+                     lambda value: value["expected"]["diagnostics"][1].update(line=line))
+        self.assert_rejected("is not a reserved unknown name")
+
+    def test_image_size_without_identifier(self):
+        self.rewrite("conformance/layout/image-size-mismatch/case.json", lambda case:
+                     case["inputs"].update(imageIds=[]))
+        self.assert_rejected("outside its imageIds")
 
     def test_incomplete_text_measurements(self):
         self.rewrite("conformance/layout/text-budget-two-lines/case.json", lambda case:

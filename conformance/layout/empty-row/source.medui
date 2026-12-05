@@ -1,0 +1,20 @@
+Screen EmptyRow {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Row {
+        id: bar;
+        height: 20px;
+        spacing: 10px;
+        background: Theme.Colors.Neutral;
+    }
+    Row {
+        id: gap;
+        height: 10px;
+    }
+    VulkanViewport {
+        id: scene;
+        width: Fill;
+        height: Fill;
+        stream_source: "SCENE";
+    }
+}

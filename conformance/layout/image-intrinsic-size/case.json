@@ -1,0 +1,39 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-IMAGE-INTRINSIC-SIZE",
+  "phase": "layout",
+  "source": "source.medui",
+  "inputs": {
+    "imageIds": [
+      "MARK"
+    ],
+    "imageSizes": [
+      {
+        "id": "MARK",
+        "width": 64,
+        "height": 32
+      }
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [
+        64,
+        100
+      ],
+      "nodes": [
+        {
+          "id": "mark",
+          "kind": "Image",
+          "rect": [
+            0,
+            0,
+            64,
+            32
+          ]
+        }
+      ]
+    }
+  }
+}

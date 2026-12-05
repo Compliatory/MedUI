@@ -1,0 +1,85 @@
+{
+  "id": "MEDUI-PROFILE-CASE-KEYBOARD-LIST-ORDER",
+  "profile": {
+    "id": "MEDUI-PROFILE-KEYBOARD",
+    "version": 1
+  },
+  "rules": [
+    "K01"
+  ],
+  "description": "traversal follows node order, not position",
+  "inputs": {
+    "operation": "events",
+    "surface": [
+      40,
+      20
+    ],
+    "nodes": [
+      {
+        "id": "name",
+        "component": "TextInput",
+        "rect": [
+          20,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "source": "name"
+      },
+      {
+        "id": "halt",
+        "component": "CriticalButton",
+        "rect": [
+          10,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "action": "TriggerHalt",
+        "requirement": "REQ-1"
+      },
+      {
+        "id": "ok",
+        "component": "Button",
+        "rect": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "source": "ok"
+      }
+    ],
+    "events": [
+      {
+        "type": "focus-next"
+      }
+    ]
+  },
+  "expected": {
+    "outputs": [],
+    "focused": "name",
+    "armed": null
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-BUTTON-TINTED-FACE",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L03"
+  ],
+  "description": "label in the face tint over a pale face",
+  "inputs": {
+    "operation": "button-legibility",
+    "layers": [
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "states": [
+      {
+        "state": "resting",
+        "face": [
+          0.16,
+          0.44,
+          0.86,
+          0.25
+        ],
+        "label": [
+          0.16,
+          0.44,
+          0.86,
+          0.5
+        ]
+      },
+      {
+        "state": "pressed",
+        "face": [
+          0.16,
+          0.44,
+          0.86,
+          0.5
+        ],
+        "label": [
+          0.16,
+          0.44,
+          0.86,
+          1
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "pass": false,
+    "failing": [
+      "resting",
+      "pressed"
+    ]
+  }
+}
