@@ -246,13 +246,12 @@ keyboard being present, and pointer behaviour is unchanged. Vectors use the `eve
 vector may supply `text`, `caret` and `selection` of the focused TextInput, as `edit` does, and
 assert them in `expected`.
 
-- **K01 — traversal.** Nothing is focused at start. `focus-next` visits, in the order of `nodes` —
-  the one compiled node order of `spec/component-model.md`, which is also paint order, whatever
-  the nodes' positions —
+- **K01 — traversal.** Nothing is focused at start. `focus-next` visits, in the order of `nodes`,
   every eligible Button, CriticalButton and TextInput that the pointer can reach: at least one
-  pixel of its rectangle, within surface and clip, is not occluded under I02. It starts at the
-  first, wraps and clears the arm. With no such node it leaves nothing focused, and still clears
-  the arm. This order replaces the TextInput-only order of I06, and
+  pixel of its rectangle, within surface and clip, is not occluded under I02. `nodes` is in the
+  one compiled node order of `spec/component-model.md`, which is also paint order, whatever the
+  nodes' positions. Traversal starts at the first, wraps and clears the arm. With no such node it
+  leaves nothing focused, and still clears the arm. This order replaces the TextInput-only order of I06, and
   `focusOrder` is not an input. A primary press moves focus as I06 says. Removal or loss of
   eligibility of the focused node, like losing focus, clears focus.
 - **K02 — activation.** An unmodified, non-repeat `Enter` going down on a focused eligible Button
