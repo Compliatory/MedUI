@@ -1,7 +1,7 @@
 {
   "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS",
   "schema": "consumer-manifest",
-  "description": "manifest with declared local extensions",
+  "description": "manifest with declared local extensions, including identifiers with digits, _ and -",
   "document": {
     "repository": "https://github.com/Compliatory/MedUI",
     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -25,6 +25,10 @@
       },
       {
         "entry": "Column.align=Top-Left",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      },
+      {
+        "entry": "Column.align=3-Up",
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       },
       {
