@@ -30,8 +30,9 @@ extension from drift.
    no `entry` appears twice:
    - `entry` is `Component`, `Component.field`, `Component.field=Member`, or an
      implementation-local diagnostic code in a consumer-owned namespace (`MDUX-X001`,
-     `TRUSTSC-X008`). Each segment is a language identifier. A local code never uses the
-     `MEDUI-` namespace.
+     `TRUSTSC-X008`). Each segment is a language identifier. No entry of any form begins with
+     `MEDUI-`, the contract's own namespace, so a local code can never be read as a `MEDUI-E` code
+     and a local name never as a contract identifier.
    - `proposal` is the issue, pull request (`https://github.com/Compliatory/MedUI/issues/N` or
      `/pull/N`) or `MEDUI-DEC-NNN` record in this repository that proposes the entry. A decision
      must exist at the pinned commit; an issue or pull request is checked for shape only, because
