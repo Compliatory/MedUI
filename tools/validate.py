@@ -369,9 +369,12 @@ def main() -> None:
             problems = validate(case["document"], schemas[case["schema"]])
             if case["schema"] == "consumer-manifest" and not problems:
                 # Not expressible in the schema: an extension must not shadow a pinned entry.
-                problems = [f"local extension {extension['entry']!r} is defined by the contract"
-                            for extension in case["document"].get("local_extensions", [])
-                            if extension["entry"] in defined_entries]
+                entries = [extension["entry"]
+                           for extension in case["document"].get("local_extensions", [])]
+                problems = [f"local extension {entry!r} is defined by the contract"
+                            for entry in entries if entry in defined_entries]
+                if len(entries) != len(set(entries)):
+                    problems.append("a local extension entry is declared twice")
             if (not problems) != case["valid"]:
                 detail = "; ".join(problems) if problems else "document was accepted"
                 fail(f"{case['id']} schema outcome differs: {detail}")

@@ -1,0 +1,15 @@
+Screen UndeclaredRowAlign {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    Row {
+        id: band;
+        height: 40px;
+        align: Center;
+        Label {
+            id: caption;
+            width: 100px;
+            height: 40px;
+            text: t("STR-CAPTION");
+            color: Theme.Colors.Title;
+        }
+    }
+}

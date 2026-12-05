@@ -25,8 +25,10 @@ extension from drift.
    declared, is refused with the code an unknown name of its kind already gets: `MEDUI-E011`
    (component), `MEDUI-E013` (field), `MEDUI-E034` (closed-set member). There is no "newer
    contract" code, no acceptance because a newer release defines it, and no downgrade to a warning.
-3. **`local_extensions`** is an optional, non-empty, duplicate-free manifest array of
-   `{entry, proposal}`:
+   `semantics/undeclared-row-align` and `semantics/undeclared-clock-format` pin two such names a
+   consumer might accept locally; `semantics/authored-panel` pins the reserved kind.
+3. **`local_extensions`** is an optional, non-empty manifest array of `{entry, proposal}` in which
+   no `entry` appears twice:
    - `entry` is `Component`, `Component.field`, `Component.field=Member`, or an
      implementation-local diagnostic code in a consumer-owned namespace (`MDUX-X001`,
      `TRUSTSC-X008`). A local code never uses the `MEDUI-` namespace.
