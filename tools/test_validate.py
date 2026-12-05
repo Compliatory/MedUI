@@ -97,7 +97,12 @@ class RepositoryValidationTests(unittest.TestCase):
     def test_compiled_golden_for_unknown_node(self):
         self.rewrite("conformance/safety/golden-selection/case.json", lambda case:
                      case["expected"]["compiled"]["goldens"][0].update(node="missing"))
-        self.assert_rejected("unknown or out of node order")
+        self.assert_rejected("names no compiled node")
+
+    def test_compiled_panel_name(self):
+        self.rewrite("conformance/layout/row-background/case.json", lambda case:
+                     case["expected"]["compiled"]["nodes"][0].update(id="topbar-panel"))
+        self.assert_rejected("a background is named <container id>-background")
 
     def test_compiled_goldens_outside_safety(self):
         self.rewrite("conformance/layout/vertical-fill-flow/case.json", lambda case:

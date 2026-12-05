@@ -117,8 +117,8 @@ MEDUI-DEC-009 makes the compiled screen observable in conformance cases through
 - **Order.** Node order is paint order and reverse node order is hit order. It is compared only
   between nodes whose rectangles share a pixel. A background precedes every node it overlaps, even a
   positioned node written before its container; no other overlap is accepted.
-- **Goldens.** Each golden lists a node, in node order, and its checks de-duplicated in the order
-  `Bounds`, `ColorHash`.
+- **Goldens.** Each golden names a node and its checks, de-duplicated in the order `Bounds`,
+  `ColorHash`. Goldens are compared as a set keyed by node.
 
 A consumer claiming `layout` reproduces `nodes` exactly (ids, kinds, rectangles and the relative
 order of overlapping nodes); a consumer claiming `safety` reproduces `goldens` exactly. Both hold

@@ -17,7 +17,7 @@ for every consumer claiming `safety`. Nodes are listed in an order a conforming 
 produce; only the relative order of overlapping nodes is compared. A case that pins neither member
 still asserts acceptance only. The validator checks that pinned observables are internally
 consistent — known kinds, unique ids, rectangles inside the pinned surface, backgrounds under what
-they overlap, goldens in node order with canonical checks — not that any consumer produces them.
+they overlap, goldens naming listed nodes with canonical checks — not that any consumer produces them.
 
 ## Registered-code coverage
 

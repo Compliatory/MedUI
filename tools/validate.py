@@ -87,8 +87,8 @@ def check_compiled(case: dict, kinds: set[str]) -> None:
         order[node["id"]] = len(order)
         if node["kind"] not in kinds:
             fail(f"{name} node {node['id']!r} has an unknown kind {node['kind']!r}")
-        if (node["kind"] == BACKGROUND_KIND) != node["id"].endswith("-background"):
-            fail(f"{name} node {node['id']!r}: only a background is named <id>-background")
+        if node["kind"] == BACKGROUND_KIND and not node["id"].endswith("-background"):
+            fail(f"{name} node {node['id']!r}: a background is named <container id>-background")
         x, y, width, height = node["rect"]
         if width == 0 or height == 0:
             fail(f"{name} node {node['id']!r} has an empty rectangle")
@@ -104,14 +104,11 @@ def check_compiled(case: dict, kinds: set[str]) -> None:
             if b["kind"] == BACKGROUND_KIND or a["kind"] != BACKGROUND_KIND:
                 fail(f"{name} lists {a['id']!r} and {b['id']!r} overlapping in an order the "
                      "contract does not allow")
-    previous = -1
     for golden in compiled.get("goldens", []):
         if golden["checks"] != [check for check in CHECK_ORDER if check in golden["checks"]]:
             fail(f"{name} golden {golden['node']!r} checks are not in canonical order")
-        if "nodes" in compiled:
-            if golden["node"] not in order or order[golden["node"]] <= previous:
-                fail(f"{name} golden {golden['node']!r} is unknown or out of node order")
-            previous = order[golden["node"]]
+        if "nodes" in compiled and golden["node"] not in order:
+            fail(f"{name} golden {golden['node']!r} names no compiled node")
     goldens = [golden["node"] for golden in compiled.get("goldens", [])]
     if len(goldens) != len(set(goldens)):
         fail(f"{name} lists a golden node twice")

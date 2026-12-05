@@ -21,6 +21,8 @@ rectangles, and both pass `safety` while selecting different goldens.
    - `nodes`: every compiled node as `{id, kind, rect}`, `rect` being an integer half-open
      `[x, y, width, height]` in authored surface pixels;
    - `goldens`: every node that receives a golden reference, as `{node, checks}`.
+
+   An authored id may end in `-background`; only a `Panel` is required to.
 2. **Kinds.** A node's `kind` is its component name from `spec/component-model.md`. A container's
    synthesized background is a node of kind `Panel` with id `<container id>-background` and the
    container's rectangle. `Panel` names this compiled kind only; it is not authorable.
@@ -32,10 +34,11 @@ rectangles, and both pass `safety` while selecting different goldens.
    order of nodes that do not overlap is not compared, so a consumer may keep its own order there.
    A background is ordered before every node it overlaps, including a positioned node written
    before its container; no other overlap is accepted in the 0.4.0 dictionary.
-5. **Goldens.** A consumer claiming `safety` produces exactly the listed golden nodes, in node
-   order, each with its checks de-duplicated and in the canonical order `Bounds`, `ColorHash`,
-   whatever order the annotation wrote them in. A positioned node's automatic `Bounds` merges with
-   its annotation's checks into one entry (MEDUI-DEC-004).
+5. **Goldens.** A consumer claiming `safety` produces exactly the listed golden nodes, each with
+   its checks de-duplicated and in the canonical order `Bounds`, `ColorHash`, whatever order the
+   annotation wrote them in. Goldens are compared as a set keyed by node; their listed order is
+   not compared, since node order itself is compared only between overlapping nodes. A positioned
+   node's automatic `Bounds` merges with its annotation's checks into one entry (MEDUI-DEC-004).
 6. `surface` is both an input — pinned by the source with `surface:` — and an expected value: when
    present, the consumer's resolved surface must equal it.
 7. Kind-specific payload (text key, colour token, template, source) is a `semantics` observable and
