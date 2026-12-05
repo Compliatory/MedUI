@@ -1,0 +1,11 @@
+Screen ButtonAction {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    Button {
+        id: action;
+        width: 120px;
+        height: 40px;
+        label: t("STR-ACTION");
+        color: Theme.Colors.PrimaryAction;
+        on_press: NoOp;
+    }
+}

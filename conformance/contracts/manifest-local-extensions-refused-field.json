@@ -1,0 +1,21 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-REFUSED-FIELD",
+  "schema": "consumer-manifest",
+  "description": "an extension declaring a field a pinned case refuses",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics"
+    ],
+    "positions": "full",
+    "local_extensions": [
+      {
+        "entry": "Button.on_press",
+        "proposal": "MEDUI-DEC-015"
+      }
+    ]
+  },
+  "valid": false
+}

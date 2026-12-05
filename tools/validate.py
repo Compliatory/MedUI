@@ -33,6 +33,9 @@ GRAMMAR_ENTRIES = {
 # Unknown-name rejections use names no release defines and no manifest may declare (MEDUI-DEC-010).
 UNKNOWN_NAME_CODES = {"MEDUI-E011", "MEDUI-E013", "MEDUI-E034"}
 RESERVED_PREFIXES = ("Zz", "zz")
+# Real field names a pinned case refuses on one component (MEDUI-DEC-015). No manifest may declare
+# them, so a declaration never conflicts with a pinned rejection.
+REFUSED_ENTRIES = {"Button.on_press", "CriticalButton.source", "Row.requirement"}
 # Containers are flattened during compilation: they are never compiled nodes themselves.
 CONTAINERS = {"Row", "Column", "Grid", "Overlay"}
 # Golden checks are reported de-duplicated, in this canonical order (MEDUI-DEC-009).
@@ -105,7 +108,9 @@ def extension_problems(entries: list[str], defined: set[str]) -> list[str]:
     declared = set(entries)
     for entry in entries:
         component = entry.split(".", 1)[0]
-        if entry in defined:
+        if entry in REFUSED_ENTRIES:
+            problems.append(f"local extension {entry!r} is refused by a pinned case")
+        elif entry in defined:
             problems.append(f"local extension {entry!r} is defined by the contract")
         elif "." in entry and component in (BACKGROUND_KIND, "Screen", "Vertical", "Horizontal"):
             problems.append(f"local extension {entry!r} extends a reserved or grammar name")
@@ -332,6 +337,9 @@ def main() -> None:
                     or any(not isinstance(value, str) or not value for value in values)
                     or len(values) != len(set(values))):
                 fail(f"{case['id']} has invalid or duplicate {collection}")
+        sized = [image["id"] for image in inputs.get("imageSizes", [])]
+        if len(sized) != len(set(sized)) or not set(sized) <= set(inputs.get("imageIds", [])):
+            fail(f"{case['id']} sizes an image twice or one outside its imageIds")
         text_packages = inputs.get("textPackages", [])
         if not isinstance(text_packages, list):
             fail(f"{case['id']} has invalid text packages")
@@ -388,7 +396,9 @@ def main() -> None:
             if diagnostic["code"] in UNKNOWN_NAME_CODES:
                 token = token_at(source, diagnostic["line"], diagnostic["column"])
                 reserved_kind = diagnostic["code"] == "MEDUI-E011" and token == BACKGROUND_KIND
-                if not token.startswith(RESERVED_PREFIXES) and not reserved_kind:
+                misplaced = (diagnostic["code"] == "MEDUI-E013"
+                             and any(entry.endswith("." + token) for entry in REFUSED_ENTRIES))
+                if not token.startswith(RESERVED_PREFIXES) and not reserved_kind and not misplaced:
                     fail(f"{case['id']} expects {diagnostic['code']} for {token!r}, which is not a "
                          "reserved unknown name (MEDUI-DEC-010)")
         if "compiled" in expected:

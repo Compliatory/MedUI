@@ -1,0 +1,12 @@
+Screen CriticalSource {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    CriticalButton {
+        id: halt;
+        requirement: "REQ-CS-001";
+        width: 120px;
+        height: 40px;
+        label: t("STR-HALT");
+        color: Theme.Colors.Fault;
+        source: "HALT";
+    }
+}

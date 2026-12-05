@@ -25,6 +25,14 @@ implementation cannot quietly gain precision without amending its manifest — a
 lose it either. An implementation reporting a *different* non-zero position from the one pinned
 fails at every precision.
 
+## One violation, one finding
+
+Each violation is reported once, with one code (MEDUI-DEC-015). A field that is written but whose
+value is refused is present, so no missing-field finding is added and no later check reads the
+value. A field the component does not define is `MEDUI-E013` and does not stand for the field the
+author may have meant: if a required field is then absent, that is a second violation and
+`MEDUI-E012` is reported too. Findings of one case are compared as a set.
+
 | Code | Phase | Meaning |
 |---|---|---|
 | `MEDUI-E000` | support | recipe unreadable |
@@ -46,11 +54,13 @@ fails at every precision.
 | `MEDUI-E033` | semantics | field value has the wrong semantic kind |
 | `MEDUI-E034` | semantics | named value outside its closed set |
 | `MEDUI-E035` | semantics | unknown resource identifier |
+| `MEDUI-E036` | semantics | per-state colour count differs from the state count |
 | `MEDUI-E050` | layout | text budget exceeded |
 | `MEDUI-E051` | layout | layout overflow |
 | `MEDUI-E052` | layout | surface exceeded |
 | `MEDUI-E053` | semantics | dynamic text escapes its charset |
 | `MEDUI-E054` | layout | positioned node without fixed dimensions |
+| `MEDUI-E055` | layout | image size differs from its intrinsic size |
 | `MEDUI-E070` | safety | safety-critical node has no requirement |
 | `MEDUI-E071` | safety | unknown CV check |
 | `MEDUI-E072` | safety | node with a golden reference, or a critical button, covered by a later node |

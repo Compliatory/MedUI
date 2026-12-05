@@ -31,7 +31,7 @@ that syntactically valid value.
 | Field | Accepted value domain |
 |---|---|
 | `id` | identifier |
-| `width`, `height` | pixel size or `Fill` |
+| `width`, `height` | positive pixel size or `Fill` |
 | `spacing` | pixel size, `0px` allowed; `0px` when omitted |
 | `position` | pixel coordinate pair |
 | `requirement`, `template`, `stream_source` | quoted string |
@@ -39,7 +39,7 @@ that syntactically valid value.
 | `label`, `text` | `t("KEY")` |
 | `states` | non-empty list of `t("KEY")` values |
 | `color`, `background` | `Theme.Colors.<Token>` |
-| `colors` | non-empty list of `Theme.Colors.<Token>` values |
+| `colors` | non-empty list of `Theme.Colors.<Token>` values, one per state |
 | `on_press`, `format`, `align`, `distribute`, `valign` | member of the field's closed set (below) |
 | `columns` | positive integer |
 | `charset` | named value, resolved against the implementation's baked charsets |
@@ -48,6 +48,20 @@ that syntactically valid value.
 A quoted string holds at least one character other than U+0009 to U+000D and U+0020; an empty or
 blank one is `MEDUI-E033` at the value (MEDUI-DEC-014). The field counts as present, so neither
 `MEDUI-E012` nor `MEDUI-E070` is also reported for it.
+
+### Numeric limits
+
+Every integer written in a source is at most 65535 (MEDUI-DEC-015): pixel sizes, spacing, padding,
+coordinates, surface dimensions, `columns` and `max_length`. `width`, `height`, surface
+dimensions, `columns` and `max_length` are at least 1; spacing, padding and coordinates may be 0.
+A value outside its range is `MEDUI-E033` at that value, before any layout arithmetic.
+
+### State colours and intrinsic image size
+
+When `colors` is written, it lists one colour per entry of `states`; otherwise `MEDUI-E036` at the
+`colors` value. An `Image` resolves to exactly the intrinsic width and height of the image it
+names, `Fill` included; otherwise `MEDUI-E055` at the `img` value. A layout case supplies the
+sizes with the `imageSizes` input.
 
 ### Closed named values
 
@@ -99,8 +113,7 @@ container itself is never a compiled node.
 - **Nesting.** A container holds leaves and containers. At most four containers enclose one
   another, `Row` included and the screen's `layout:` not counted; a fifth is `MEDUI-E010` at its
   component name. A `Row` with a `Row` ancestor at any distance is `MEDUI-E015`. Containers need
-  a `Vertical` screen; under `Horizontal` the screen fails compilation with no code assigned yet,
-  as for an unknown screen `layout` kind.
+  a `Vertical` screen; under `Horizontal` the screen fails compilation with no code assigned yet.
 - **No position.** A container has no `position` field. Its children may be positioned, in
   absolute surface coordinates, and must lie inside the container's box (`MEDUI-E051`).
 - **Sizes.** A top-level container takes `width: Fill` as the padded content width and is placed at
@@ -201,9 +214,9 @@ named in the message. A semantic case declares the resolvable identifiers with t
 
 `charset` also names an implementation resource rather than a member of a fixed vocabulary, but it
 stays **outside** `MEDUI-E035`: an unresolved `charset` fails compilation with no code assigned,
-because a case cannot yet declare which character sets exist. An unknown screen `layout` kind is
-likewise fatal and unassigned; whether it is a closed named value (`Vertical`, `Horizontal`) or a
-grammar production is still open.
+because a case cannot yet declare which character sets exist. The screen `layout` kind is a
+closed named value, `Vertical` or `Horizontal`: another identifier is `MEDUI-E034` at the kind
+(MEDUI-DEC-015).
 
 Node IDs are unique after synthetic container-background nodes are included: an authored id equal
 to a synthesized `<container id>-background` reports `MEDUI-E014` at the authored `id` value.
@@ -218,8 +231,8 @@ dimensions. Text keys must
 exist for every approved locale, and every static or bounded-dynamic text value must fit its box in
 the worst approved case. Unknown theme tokens (`MEDUI-E030`), text keys (`MEDUI-E031`), CV
 checks (`MEDUI-E071`), members outside a closed set (`MEDUI-E034`), and unknown image or template
-identifiers (`MEDUI-E035`) fail compilation. An unknown `charset` or screen `layout` kind is also
-fatal and has no code assigned yet.
+identifiers (`MEDUI-E035`) fail compilation. An unknown `charset` is also fatal and has no code assigned
+yet.
 
 ## Vertical screen layout
 
@@ -252,6 +265,10 @@ must carry one once annotated, and its absence reports `MEDUI-E070`.
 The check list may be empty or omitted: `@safety_critical` alone and
 `@safety_critical(cv_check: [])` select the node with a golden reference whose only check is
 `Bounds`, and promote `requirement` as any annotation does (MEDUI-DEC-014).
+
+A `Row` takes no `requirement`, so it cannot be annotated: an annotated `Row` is `MEDUI-E070` at
+the annotation, and a `requirement` written on a `Row` is the unknown field `MEDUI-E013`, which is
+then the only finding.
 
 `MEDUI-E070` is only ever the promotion failure. A component whose own row already requires
 `requirement` — `CriticalButton`, `NumericDisplay`, `StatusIndicator` — that omits it reports the

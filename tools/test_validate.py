@@ -90,6 +90,11 @@ class RepositoryValidationTests(unittest.TestCase):
                          encoding="utf-8")
         self.assert_rejected("the dictionary defines reserved unknown names")
 
+    def test_image_size_without_identifier(self):
+        self.rewrite("conformance/layout/image-size-mismatch/case.json", lambda case:
+                     case["inputs"].update(imageIds=[]))
+        self.assert_rejected("outside its imageIds")
+
     def test_incomplete_text_measurements(self):
         self.rewrite("conformance/layout/text-budget-two-lines/case.json", lambda case:
                      case["inputs"]["textMeasurements"].pop())
