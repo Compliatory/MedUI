@@ -1,0 +1,26 @@
+{
+  "id": "MEDUI-PROFILE-CASE-CONTAINMENT-EMPTY-EXPECTED",
+  "profile": {
+    "id": "MEDUI-PROFILE-RENDERED",
+    "version": 1
+  },
+  "rules": [
+    "R02"
+  ],
+  "description": "empty ink passes R02 whatever the golden rectangle and margin",
+  "inputs": {
+    "operation": "rendered-check",
+    "check": "ink-containment",
+    "golden": [
+      10,
+      10,
+      20,
+      8
+    ],
+    "margin": 0,
+    "ink": null
+  },
+  "expected": {
+    "outcome": "pass"
+  }
+}
