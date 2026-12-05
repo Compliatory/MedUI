@@ -1,0 +1,10 @@
+Screen ImageFill {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 100px, 100px;
+    Image {
+        id: mark;
+        width: Fill;
+        height: 32px;
+        source: img("MARK");
+    }
+}

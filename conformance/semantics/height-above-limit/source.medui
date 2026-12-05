@@ -1,0 +1,9 @@
+Screen HeightLimit {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    VulkanViewport {
+        id: scene;
+        width: 20px;
+        height: 65536px;
+        stream_source: "SCENE";
+    }
+}

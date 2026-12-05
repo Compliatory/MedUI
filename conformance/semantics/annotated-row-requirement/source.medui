@@ -1,0 +1,9 @@
+Screen RowRequirement {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    @safety_critical(cv_check: [Bounds])
+    Row {
+        id: bar;
+        height: 40px;
+        requirement: "REQ-AR-001";
+    }
+}

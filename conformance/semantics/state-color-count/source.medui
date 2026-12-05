@@ -1,0 +1,12 @@
+Screen ColorCount {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    StatusIndicator {
+        id: status;
+        width: 200px;
+        height: 40px;
+        requirement: "REQ-SC-001";
+        source: "STATUS";
+        states: [t("STR-OK"), t("STR-FAULT")];
+        colors: [Theme.Colors.Alert];
+    }
+}

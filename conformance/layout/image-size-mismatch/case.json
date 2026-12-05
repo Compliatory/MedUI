@@ -1,0 +1,27 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-IMAGE-SIZE-MISMATCH",
+  "phase": "layout",
+  "source": "source.medui",
+  "inputs": {
+    "imageIds": [
+      "MARK"
+    ],
+    "imageSizes": [
+      {
+        "id": "MARK",
+        "width": 64,
+        "height": 32
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E055",
+        "line": 7,
+        "column": 17
+      }
+    ]
+  }
+}

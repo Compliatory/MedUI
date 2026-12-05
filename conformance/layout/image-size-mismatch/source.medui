@@ -1,0 +1,9 @@
+Screen ImageSize {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    Image {
+        id: mark;
+        width: 64px;
+        height: 64px;
+        source: img("MARK");
+    }
+}

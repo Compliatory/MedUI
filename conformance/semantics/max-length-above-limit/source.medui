@@ -1,0 +1,11 @@
+Screen LengthLimit {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    TextInput {
+        id: name;
+        width: 200px;
+        height: 40px;
+        source: "NAME";
+        max_length: 65536;
+        color: Theme.Colors.Title;
+    }
+}

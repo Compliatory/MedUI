@@ -1,0 +1,20 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-ANNOTATED-ROW-REQUIREMENT",
+  "phase": "semantics",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E037",
+        "line": 3,
+        "column": 5
+      },
+      {
+        "code": "MEDUI-E013",
+        "line": 7,
+        "column": 9
+      }
+    ]
+  }
+}

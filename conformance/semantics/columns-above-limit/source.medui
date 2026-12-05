@@ -1,0 +1,9 @@
+Screen ColumnsLimit {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    Grid {
+        id: tiles;
+        width: Fill;
+        height: Fill;
+        columns: 65536;
+    }
+}

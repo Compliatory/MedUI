@@ -1,0 +1,15 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-LAYOUT-SPACING-ABOVE-LIMIT",
+  "phase": "semantics",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E033",
+        "line": 2,
+        "column": 33
+      }
+    ]
+  }
+}

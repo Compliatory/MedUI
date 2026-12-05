@@ -1,0 +1,30 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-STATE-COLOR-COUNT",
+  "phase": "semantics",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.Alert",
+      "Theme.Colors.Nominal"
+    ],
+    "textPackages": [
+      {
+        "locale": "en-US",
+        "keys": [
+          "STR-OK",
+          "STR-FAULT"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E036",
+        "line": 10,
+        "column": 17
+      }
+    ]
+  }
+}

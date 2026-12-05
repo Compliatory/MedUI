@@ -1,0 +1,9 @@
+Screen SpacingLimit {
+    layout: Vertical { spacing: 65536px; padding: 0px; }
+    VulkanViewport {
+        id: scene;
+        width: 20px;
+        height: 20px;
+        stream_source: "SCENE";
+    }
+}

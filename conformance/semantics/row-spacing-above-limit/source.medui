@@ -1,0 +1,8 @@
+Screen RowSpacing {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    Row {
+        id: bar;
+        height: 40px;
+        spacing: 65536px;
+    }
+}
