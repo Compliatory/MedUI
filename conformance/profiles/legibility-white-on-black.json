@@ -1,0 +1,32 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-WHITE-ON-BLACK",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L01"
+  ],
+  "description": "maximum contrast passes",
+  "inputs": {
+    "operation": "contrast",
+    "foreground": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "layers": [
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "pass": true
+  }
+}

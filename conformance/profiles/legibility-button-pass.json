@@ -1,0 +1,74 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-BUTTON-PASS",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L03"
+  ],
+  "description": "every state legible",
+  "inputs": {
+    "operation": "button-legibility",
+    "layers": [
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "states": [
+      {
+        "state": "resting",
+        "face": [
+          0.14,
+          0.4,
+          0.8,
+          1
+        ],
+        "label": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "state": "pressed",
+        "face": [
+          0.08,
+          0.24,
+          0.5,
+          1
+        ],
+        "label": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "state": "focused",
+        "face": [
+          0.14,
+          0.4,
+          0.8,
+          1
+        ],
+        "label": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "pass": true,
+    "failing": []
+  }
+}

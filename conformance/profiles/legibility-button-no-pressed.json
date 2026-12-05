@@ -1,0 +1,42 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-BUTTON-NO-PRESSED",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L03"
+  ],
+  "description": "a missing pressed state is not legibility evidence",
+  "inputs": {
+    "operation": "button-legibility",
+    "layers": [
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "states": [
+      {
+        "state": "resting",
+        "face": [
+          0.14,
+          0.4,
+          0.8,
+          1
+        ],
+        "label": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false
+  }
+}

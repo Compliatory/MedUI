@@ -15,3 +15,4 @@
 - [MEDUI-DEC-013](MEDUI-DEC-013-themes-and-token-families.md)
 - [MEDUI-DEC-014](MEDUI-DEC-014-source-validity.md)
 - [MEDUI-DEC-015](MEDUI-DEC-015-diagnostic-codes-and-domains.md)
+- [MEDUI-DEC-016](MEDUI-DEC-016-legibility.md)
