@@ -41,7 +41,7 @@ Codes still without one, and why:
 |---|---|---|
 | `MEDUI-E000`–`MEDUI-E003` | recipe / source I/O failures | a fixture convention for a broken or missing recipe file alongside the `.medui` source |
 | `MEDUI-E016` | forbidden construct | a grammar-level statement of what a "forbidden construct" is versus an unexpected token (`MEDUI-E010`) |
-| `MEDUI-E053` | dynamic text escapes its charset | a charset model and charset-package `inputs`, the same gap that leaves `charset` resolution uncoded |
+| `MEDUI-E053` | dynamic text escapes its charset | a case input for the scalars a character set and a template hold; `charsets` names identifiers only |
 
 Adding any of these is a contract change (a case defines an outcome), not a drop-in fixture.
 

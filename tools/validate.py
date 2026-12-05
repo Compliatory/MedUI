@@ -349,7 +349,7 @@ def main() -> None:
         inputs = case.get("inputs", {})
         if not isinstance(inputs, dict) or set(inputs) - inputs_keys:
             fail(f"{case['id']} has invalid semantic inputs")
-        for collection in ("themeTokens", "imageIds", "templates"):
+        for collection in ("themeTokens", "imageIds", "templates", "charsets"):
             if collection not in inputs_keys:
                 continue
             values = inputs.get(collection, [])

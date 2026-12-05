@@ -37,6 +37,12 @@
             }
           }
         },
+        "charsets": {
+          "description": "Identifiers of the character sets the product declares (MEDUI-DEC-018).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
         "templates": {
           "type": "array",
           "uniqueItems": true,

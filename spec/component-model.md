@@ -206,17 +206,19 @@ inputs in place of a font.
 
 ## Resource identifiers
 
-`img("ID")` names a baked image and `template` names a baked display template. Neither is a member
-of a closed set — the identifiers a screen may use are whichever ones the product baked — so an
-identifier that does not resolve reports `MEDUI-E035` (unknown resource identifier), with the kind
-named in the message. A semantic case declares the resolvable identifiers with the `imageIds` and
-`templates` `inputs` collections, the same way `themeTokens` declares the known colour tokens.
+`img("ID")` names a baked image, `template` a baked display template and `charset` a character set.
+None is a member of a closed set — the identifiers a screen may use are whichever ones the product
+declares — so an identifier that does not resolve reports `MEDUI-E035` (unknown resource
+identifier) at the value, with the kind named in the message (MEDUI-DEC-018). A semantic case
+declares the resolvable identifiers with the `imageIds`, `templates` and `charsets` `inputs`
+collections, the same way `themeTokens` declares the known colour tokens.
 
-`charset` also names an implementation resource rather than a member of a fixed vocabulary, but it
-stays **outside** `MEDUI-E035`: an unresolved `charset` fails compilation with no code assigned,
-because a case cannot yet declare which character sets exist. The screen `layout` kind is a
-closed named value, `Vertical` or `Horizontal`: another identifier is `MEDUI-E034` at the kind
-(MEDUI-DEC-015).
+How a product declares these resources, what a template formats and which scalars a character set
+holds are product data in implementation-local form; the contract observes the identifiers. An
+omitted `charset` leaves the accepted set to the implementation.
+
+The screen `layout` kind is a closed named value, `Vertical` or `Horizontal`: another identifier is
+`MEDUI-E034` at the kind (MEDUI-DEC-015).
 
 Node IDs are unique after synthetic container-background nodes are included: an authored id equal
 to a synthesized `<container id>-background` reports `MEDUI-E014` at the authored `id` value.
@@ -231,8 +233,7 @@ dimensions. Text keys must
 exist for every approved locale, and every static or bounded-dynamic text value must fit its box in
 the worst approved case. Unknown theme tokens (`MEDUI-E030`), text keys (`MEDUI-E031`), CV
 checks (`MEDUI-E071`), members outside a closed set (`MEDUI-E034`), and unknown image or template
-identifiers (`MEDUI-E035`) fail compilation. An unknown `charset` is also fatal and has no code assigned
-yet.
+identifiers (`MEDUI-E035`) fail compilation.
 
 ## Vertical screen layout
 
