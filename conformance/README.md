@@ -55,9 +55,11 @@ specified in that contract. Expected members are assertions; unlisted output mem
 compared. A claiming consumer must execute every vector for that profile, including rejection
 vectors. This repository provides no runtime, renderer or native artifact oracle.
 
-`contracts/*.json` supplies valid and invalid parsed manifest/evidence documents. The repository
+`contracts/*.json` supplies valid and invalid parsed manifest, evidence, presentation, binding and
+theme documents. The repository
 validator executes these schema expectations using the dependency-free schema subset checker.
-For a consumer manifest, `valid` also covers the MEDUI-DEC-010 rules a schema cannot state: a
+For a theme, `valid` also covers the MEDUI-DEC-013 rules a schema cannot state: the index of the
+name, the stroke ceiling and distinct status colours. For a consumer manifest, `valid` also covers the MEDUI-DEC-010 rules a schema cannot state: a
 `local_extensions` entry must not be defined by the pinned dictionary, nor declared twice.
 Schema acceptance and profile execution are distinct: a well-formed evidence report can still
 fail its completeness or identity obligations.

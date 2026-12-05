@@ -93,6 +93,7 @@ def errors(value, schema, root=None, path="$"):
         "null": value is None,
         "integer": (isinstance(value, (int, float)) and not isinstance(value, bool)
                     and value == int(value)),
+        "number": isinstance(value, (int, float)) and not isinstance(value, bool),
     }
     if kind is not None and kind not in types:
         raise ValueError(f"unsupported schema type: {kind}")

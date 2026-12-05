@@ -95,6 +95,14 @@ class RepositoryValidationTests(unittest.TestCase):
                      case["inputs"]["textMeasurements"].pop())
         self.assert_rejected("does not measure every packaged key in every locale")
 
+    def test_theme_refusal_rules(self):
+        for name in ("index-mismatch", "stroke-over-ceiling", "status-not-distinct"):
+            with self.subTest(case=name):
+                path = f"conformance/contracts/theme-{name}.json"
+                self.rewrite(path, lambda case: case.update(valid=True))
+                self.assert_rejected("schema outcome differs")
+                self.rewrite(path, lambda case: case.update(valid=False))
+
     def test_undocumented_rule(self):
         self.rewrite("profiles/registry.json",
                      lambda registry: registry["profiles"][0]["rules"].append("R99"))

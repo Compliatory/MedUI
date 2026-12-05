@@ -13,7 +13,7 @@ does not establish certification, regulatory compliance, or suitability for a pa
 ## Repository map
 
 - `decisions/` — stable shared decisions (`MEDUI-DEC-*`).
-- `spec/` — grammar, semantic model, and diagnostic contract.
+- `spec/` — grammar, semantic model, themes, profiles and diagnostic contract.
 - `profiles/` — optional profile identities and their status; definitions in `spec/profiles.md`.
 - `schemas/` — machine-readable conformance and diagnostic schemas.
 - `conformance/` — portable cases grouped by compiler phase.

@@ -118,6 +118,22 @@ def extension_problems(entries: list[str], defined: set[str]) -> list[str]:
     return problems
 
 
+THEME_INDICES = {"Default": 0, "Light": 1, "Dark": 2, "HighContrast": 3, "Night": 4}
+
+
+def theme_problems(theme: dict) -> list[str]:
+    """Refusal rules of a theme package that its schema cannot state (MEDUI-DEC-013)."""
+    problems = []
+    if THEME_INDICES[theme["theme"]["name"]] != theme["theme"]["index"]:
+        problems.append("theme index does not belong to the theme name")
+    if any(value > theme["strokeCeiling"] for value in theme["stroke"].values()):
+        problems.append("a stroke value exceeds the product's stroke ceiling")
+    status = [tuple(theme["colors"][token]) for token in ("Nominal", "Alert", "Fault")]
+    if len(set(status)) != len(status):
+        problems.append("Nominal, Alert and Fault are not pairwise distinct")
+    return problems
+
+
 def token_at(source: Path, line: int, column: int) -> str:
     """The identifier starting at a 1-based line and UTF-8 byte column of a fixture."""
     lines = source.read_bytes().split(b"\n")
@@ -235,6 +251,9 @@ def main() -> None:
         fail(f"declared precisions changed: {properties['positions']['enum']}")
     if properties["capabilities"]["items"]["enum"] != CAPABILITIES:
         fail(f"capabilities changed: {properties['capabilities']['items']['enum']}")
+
+    if schemas["theme"]["properties"]["theme"]["properties"]["name"]["enum"] != list(THEME_INDICES):
+        fail("theme names in schemas/theme.schema.json differ from the closed set")
 
     # The case schema is the source of truth for member names; the checks below read it rather
     # than restating it, so a schema edit does not silently diverge from the validator.
@@ -433,6 +452,8 @@ def main() -> None:
                         fail(f"{case['id']} {field}: identity check differs from the rendered operation")
         else:
             problems = validate(case["document"], schemas[case["schema"]])
+            if case["schema"] == "theme" and not problems:
+                problems = theme_problems(case["document"])
             if case["schema"] == "consumer-manifest" and not problems:
                 # Not expressible in the schema: an extension must not shadow a pinned entry.
                 entries = [extension["entry"]

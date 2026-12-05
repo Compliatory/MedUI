@@ -20,7 +20,8 @@
         "consumer-manifest",
         "evidence",
         "presentation",
-        "binding"
+        "binding",
+        "theme"
       ]
     },
     "description": {

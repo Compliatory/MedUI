@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Compliatory/MedUI/schemas/0.4/theme.schema.json",
+  "title": "MedUI theme package, logical view",
+  "description": "The implementation-neutral content of one baked theme package (MEDUI-DEC-013). The package's encoding and file layout stay implementation-local; this is what a harness compares after reading it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "theme",
+    "product",
+    "colors",
+    "radius",
+    "stroke",
+    "strokeCeiling",
+    "screens"
+  ],
+  "properties": {
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "index"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "Default",
+            "Light",
+            "Dark",
+            "HighContrast",
+            "Night"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1
+    },
+    "colors": {
+      "description": "RGBA with straight alpha, each channel in [0, 1].",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "TopbarBackground",
+        "Title",
+        "ScoreDigits",
+        "Nominal",
+        "Alert",
+        "Fault",
+        "Neutral",
+        "PrimaryAction",
+        "Background",
+        "Text"
+      ],
+      "properties": {
+        "TopbarBackground": {
+          "$ref": "#/$defs/rgba"
+        },
+        "Title": {
+          "$ref": "#/$defs/rgba"
+        },
+        "ScoreDigits": {
+          "$ref": "#/$defs/rgba"
+        },
+        "Nominal": {
+          "$ref": "#/$defs/rgba"
+        },
+        "Alert": {
+          "$ref": "#/$defs/rgba"
+        },
+        "Fault": {
+          "$ref": "#/$defs/rgba"
+        },
+        "Neutral": {
+          "$ref": "#/$defs/rgba"
+        },
+        "PrimaryAction": {
+          "$ref": "#/$defs/rgba"
+        },
+        "Background": {
+          "$ref": "#/$defs/rgba"
+        },
+        "Text": {
+          "$ref": "#/$defs/rgba"
+        }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "None",
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "properties": {
+        "None": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Small": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Large": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "stroke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "None",
+        "Thin",
+        "Medium",
+        "Thick"
+      ],
+      "properties": {
+        "None": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Thin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "Thick": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "strokeCeiling": {
+      "description": "The product-wide, theme-invariant stroke reservation in pixels.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "screens": {
+      "description": "SHA-256 digests of every compiled screen the package was verified against.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    }
+  },
+  "$defs": {
+    "rgba": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

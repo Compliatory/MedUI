@@ -26,6 +26,14 @@ class SchemaCheckTests(unittest.TestCase):
         self.assertTrue(validate({"a": "ok", "typo": 1}, schema))
         self.assertTrue(validate([], schema))
 
+    def test_numbers(self):
+        schema = {"type": "number", "minimum": 0, "maximum": 1}
+        self.assertFalse(validate(0.5, schema))
+        self.assertFalse(validate(1, schema))
+        self.assertTrue(validate(1.5, schema))
+        self.assertTrue(validate(True, schema))
+        self.assertTrue(validate("0.5", schema))
+
     def test_end_anchor_rejects_a_final_newline(self):
         schema = {"type": "string", "pattern": "^[a-z]+$"}
         self.assertFalse(validate("abc", schema))
