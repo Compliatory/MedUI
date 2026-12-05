@@ -5,7 +5,7 @@ Screen UnknownField {
         width: 120px;
         height: 24px;
         text: t("STR-TITLE");
-        colour: Theme.Colors.Title;
+        zz_colour: Theme.Colors.Title;
         color: Theme.Colors.Title;
     }
 }

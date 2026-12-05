@@ -9,3 +9,4 @@
 - [MEDUI-DEC-007](MEDUI-DEC-007-rendered-check-profiles.md)
 - [MEDUI-DEC-008](MEDUI-DEC-008-interaction-profiles.md)
 - [MEDUI-DEC-009](MEDUI-DEC-009-compiled-observables.md)
+- [MEDUI-DEC-010](MEDUI-DEC-010-dictionary-versioning.md)

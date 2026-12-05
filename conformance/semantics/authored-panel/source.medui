@@ -1,0 +1,8 @@
+Screen AuthoredPanel {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    Panel {
+        id: backdrop;
+        width: 10px;
+        height: 10px;
+    }
+}

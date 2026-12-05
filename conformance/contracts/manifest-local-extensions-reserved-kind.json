@@ -1,0 +1,21 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-RESERVED-KIND",
+  "schema": "consumer-manifest",
+  "description": "the compiled background kind is reserved and cannot be declared",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics"
+    ],
+    "positions": "full",
+    "local_extensions": [
+      {
+        "entry": "Panel",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      }
+    ]
+  },
+  "valid": false
+}

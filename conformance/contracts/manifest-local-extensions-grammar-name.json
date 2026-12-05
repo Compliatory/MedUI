@@ -1,0 +1,21 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-GRAMMAR-NAME",
+  "schema": "consumer-manifest",
+  "description": "the screen and its layout are grammar names and cannot be extended",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics"
+    ],
+    "positions": "full",
+    "local_extensions": [
+      {
+        "entry": "Screen.margin",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      }
+    ]
+  },
+  "valid": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-DUPLICATE-ENTRY",
+  "schema": "consumer-manifest",
+  "description": "one entry declared twice with different proposals is rejected",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics"
+    ],
+    "positions": "full",
+    "local_extensions": [
+      {
+        "entry": "Column",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      },
+      {
+        "entry": "Column",
+        "proposal": "MEDUI-DEC-010"
+      }
+    ]
+  },
+  "valid": false
+}

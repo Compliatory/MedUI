@@ -47,6 +47,24 @@ def check_schema(schema, root=None):
         check_schema(child, root)
 
 
+def ecma_pattern(pattern):
+    """Rewrite each top-level unescaped `$` as `\\Z`, leaving escapes and classes intact."""
+    result, index, in_class = [], 0, False
+    while index < len(pattern):
+        char = pattern[index]
+        if char == "\\":
+            result.append(pattern[index:index + 2])
+            index += 2
+            continue
+        if char == "[" and not in_class:
+            in_class = True
+        elif char == "]" and in_class:
+            in_class = False
+        result.append("\\Z" if char == "$" and not in_class else char)
+        index += 1
+    return "".join(result)
+
+
 def equal(left, right):
     # JSON booleans are not numbers; Python's True == 1 is not schema equality.
     if isinstance(left, bool) != isinstance(right, bool):
@@ -110,7 +128,9 @@ def errors(value, schema, root=None, path="$"):
         if len(value) < schema.get("minLength", 0):
             result.append(f"{path}: string too short")
         # JSON Schema patterns match anywhere; schemas use anchors when the whole string matters.
-        if "pattern" in schema and not re.search(schema["pattern"], value):
+        # ECMA-262 `$` matches only at the end of input, never before a final newline as Python's
+        # does, so an unescaped `$` is read as `\Z`.
+        if "pattern" in schema and not re.search(ecma_pattern(schema["pattern"]), value):
             result.append(f"{path}: pattern mismatch")
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in schema and value < schema["minimum"]:
