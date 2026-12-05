@@ -253,7 +253,9 @@ keyboard being present, and pointer behaviour is unchanged. Vectors use the `eve
 - **K02 — activation.** An unmodified, non-repeat `Enter` going down on a focused eligible Button
   or CriticalButton arms it, replacing any arm. `Enter` going up activates it, with the I03
   output, only if that key press armed it and it is still the focused eligible node; it clears the
-  arm. Repeats and modified `Enter` do nothing, and `Space` activates nothing. Everything that
+  arm. Repeats and a modified `Enter` going down do nothing, and `Space` activates nothing. A
+  modified `Enter` going up never activates and clears a key arm: modifiers held at either end of
+  the press withhold activation. Everything that
   clears a pointer arm under I03 clears a key arm, as does a focus change. A pointer release never
   activates a key arm, though it clears it as any release does (I03); a key release neither
   activates nor clears a pointer arm. I04 suppression applies.
