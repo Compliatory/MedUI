@@ -21,7 +21,8 @@ same budget, and `MEDUI-E050` has never had a case because the contract had no m
    `(lines − 1) × lineAdvance + lineHeight`. Overflow in either direction is `MEDUI-E050`, at the
    text value. Nothing is truncated or ellipsised.
 2. **Break rule**, so one string breaks identically everywhere:
-   - a break opportunity follows a run of U+0020;
+   - a break opportunity follows a run of U+0020 that follows another scalar (spaces starting the
+     text are part of the first piece);
    - a break opportunity follows `-` when the `-` follows a scalar other than U+0020 (so not at the
      start of the text or of a word) and the next scalar starts a word: an ASCII letter or digit,
      or a scalar at or above U+00C0 other than U+00D7 and U+00F7;

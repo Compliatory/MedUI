@@ -21,7 +21,8 @@ def starts_word(scalar):
 def segments(text):
     pieces, start = [], 0
     for index in range(1, len(text)):
-        after_spaces = text[index - 1] == " " and text[index] != " "
+        after_spaces = (text[index - 1] == " " and text[index] != " "
+                        and text[:index].strip(" ") != "")
         after_hyphen = (text[index - 1] == "-" and index >= 2 and text[index - 2] != " "
                         and starts_word(text[index]))
         if after_spaces or after_hyphen:

@@ -171,7 +171,8 @@ Nothing is truncated or ellipsised, and lines are never reflowed on the device.
 
 Static text that a product's text recipe declares as wrapping is broken at build time by one rule:
 
-- a break opportunity follows a run of U+0020;
+- a break opportunity follows a run of U+0020 that follows another scalar (spaces starting the
+  text are part of the first piece);
 - a break opportunity follows `-` when the `-` follows a scalar other than U+0020 and the next
   scalar starts a word (an ASCII letter or digit, or a scalar at or above U+00C0 other than U+00D7
   and U+00F7);
