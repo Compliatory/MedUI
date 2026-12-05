@@ -1,0 +1,45 @@
+Screen EmptyContainers {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 330px, 100px;
+    Row {
+        id: shelf;
+        height: Fill;
+        spacing: 10px;
+        Column {
+            id: empty-column;
+            width: Fill;
+            height: Fill;
+            spacing: 10px;
+            distribute: SpaceBetween;
+            background: Theme.Colors.Neutral;
+        }
+        Grid {
+            id: empty-grid;
+            width: Fill;
+            height: Fill;
+            columns: 2;
+            spacing: 10px;
+            background: Theme.Colors.Neutral;
+        }
+        Overlay {
+            id: empty-overlay;
+            width: Fill;
+            height: Fill;
+            background: Theme.Colors.Neutral;
+        }
+        Column {
+            id: pinned-only;
+            width: Fill;
+            height: Fill;
+            spacing: 10px;
+            distribute: End;
+            VulkanViewport {
+                id: pin;
+                width: 20px;
+                height: 20px;
+                position: 260px, 40px;
+                stream_source: "PIN";
+            }
+        }
+    }
+}

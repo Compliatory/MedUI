@@ -105,17 +105,18 @@ container itself is never a compiled node.
 ### Layout arithmetic
 
 All arithmetic is integer and truncating; a remainder is left unused at the end. `n` counts the
-children in flow — a positioned child counts nowhere.
+children in flow — a positioned child counts nowhere — and `gaps = max(n − 1, 0)`, so a container
+with no child in flow has no spacing and its whole extent is free.
 
-- **Main axis** of a `Row` (widths) or `Column` (heights): refused if `spacing × (n − 1)` exceeds
+- **Main axis** of a `Row` (widths) or `Column` (heights): refused if `spacing × gaps` exceeds
   the space, if a fixed size exceeds what is left, or if `Fill` would receive nothing.
-  `Fill = (space − spacing × (n − 1) − fixed) / fillCount`.
+  `Fill = (space − spacing × gaps − fixed) / fillCount`.
 - **Cross axis**: `Fill` is the whole extent; a fixed size must not exceed it.
 - **Placement** in a free extent: `Start` and `Top` give `0`, `Center` gives
   `(extent − size) / 2`, `End` and `Bottom` give `extent − size`.
 - **`Row`**: children start to end, at the row's top.
 - **`Column`**: children top to bottom, each placed across by `align`. The free height is
-  `height − (sum of heights + spacing × (n − 1))`, or `0` when any child is `Fill`. The first child
+  `height − (sum of heights + spacing × gaps)`, or `0` when any child is `Fill`. The first child
   starts at `0` (`Start`), `free / 2` (`Center`) or `free` (`End`). `SpaceBetween` starts at `0` and
   adds `free / (n − 1)` after each child when `n > 1`.
 - **`Grid`**: `rows = ceil(n / columns)`, `1` when `n` is `0`. Cell width is
@@ -173,7 +174,8 @@ dimensions and removes the node from flow; a positioned node whose `width` or `h
 reports `MEDUI-E054`, which is distinct from layout overflow (`MEDUI-E051`) because nothing has
 overflowed — the node's geometry simply cannot be resolved. Positioned nodes must remain in their
 containing box and must not overlap other non-background nodes (`MEDUI-E051` at the positioned
-node's `position` field). Images render at intrinsic
+node's `position` field), except a node in a different child of a common `Overlay` (see "Overlap
+and paint order"). Images render at intrinsic
 dimensions. Text keys must
 exist for every approved locale, and every static or bounded-dynamic text value must fit its box in
 the worst approved case. Unknown theme tokens (`MEDUI-E030`), text keys (`MEDUI-E031`), CV

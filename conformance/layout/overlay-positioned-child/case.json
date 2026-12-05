@@ -1,0 +1,16 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-OVERLAY-POSITIONED-CHILD",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [200, 100],
+      "nodes": [
+        { "id": "base", "kind": "VulkanViewport", "rect": [0, 0, 200, 100] },
+        { "id": "marker", "kind": "VulkanViewport", "rect": [50, 30, 40, 20] }
+      ]
+    }
+  }
+}

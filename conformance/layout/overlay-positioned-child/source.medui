@@ -1,0 +1,22 @@
+Screen OverlayPositionedChild {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Overlay {
+        id: stage;
+        width: Fill;
+        height: Fill;
+        VulkanViewport {
+            id: base;
+            width: Fill;
+            height: Fill;
+            stream_source: "BASE";
+        }
+        VulkanViewport {
+            id: marker;
+            width: 40px;
+            height: 20px;
+            position: 50px, 30px;
+            stream_source: "MARKER";
+        }
+    }
+}
