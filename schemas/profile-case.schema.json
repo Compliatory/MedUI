@@ -33,7 +33,8 @@
             "MEDUI-PROFILE-PRESENTATION",
             "MEDUI-PROFILE-PIXELS",
             "MEDUI-PROFILE-THEMES",
-            "MEDUI-PROFILE-LEGIBILITY"
+            "MEDUI-PROFILE-LEGIBILITY",
+            "MEDUI-PROFILE-KEYBOARD"
           ]
         },
         "version": {
@@ -69,7 +70,10 @@
           "T02",
           "L01",
           "L02",
-          "L03"
+          "L03",
+          "K01",
+          "K02",
+          "K03"
         ]
       },
       "minItems": 1,

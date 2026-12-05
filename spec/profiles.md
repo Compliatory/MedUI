@@ -23,6 +23,8 @@ An absent array claims nothing. An unknown ID/version or unknown manifest key is
 Presentation and binding claims do not imply interaction or exact-pixel equivalence.
 `MEDUI-PROFILE-THEMES/1` (candidate) covers theme loading and selection.
 `MEDUI-PROFILE-LEGIBILITY/1` (candidate) covers minimum text and button contrast.
+`MEDUI-PROFILE-KEYBOARD/1` (candidate) covers keyboard operation and is claimed only together with
+INTERACTION.
 `MEDUI-PROFILE-PRESENTATION/1` covers P01/P02 only. Exact-pixel support is a separate optional
 `MEDUI-PROFILE-PIXELS/1` claim covering P03; a presentation-only consumer need not claim it.
 
@@ -234,6 +236,34 @@ not a platform input API or device-runtime policy.
   replacements without changing text/caret/selection. No normalization or grapheme shaping is
   implied. Navigation and deletion at an edge do nothing. Repeats apply only to navigation and
   deletion; repeated insert/paste is rejected. Editing without focus has no effect.
+
+## MEDUI-PROFILE-KEYBOARD, version 1
+
+Keyboard operation for devices that have one (MEDUI-DEC-017). It builds on
+`MEDUI-PROFILE-INTERACTION/1`; a manifest claiming it claims both. Nothing may depend on a
+keyboard being present, and pointer behaviour is unchanged. Vectors use the `events` operation with
+`key-down` and `key-up` events carrying a `key`, an optional `repeat` and optional `modifiers`.
+
+- **K01 — traversal.** Nothing is focused at start. `focus-next` visits, in compiled node order,
+  every eligible Button, CriticalButton and TextInput that the pointer can reach: at least one
+  pixel of its rectangle, within surface and clip, is not occluded under I02. It starts at the
+  first, wraps and clears the arm. This order replaces the TextInput-only order of I06, and
+  `focusOrder` is not an input. A primary press moves focus as I06 says. Removal or loss of
+  eligibility of the focused node, like losing focus, clears focus.
+- **K02 — activation.** An unmodified, non-repeat `Enter` going down on a focused eligible Button
+  or CriticalButton arms it, replacing any arm. `Enter` going up activates it, with the I03
+  output, only if that key press armed it and it is still the focused eligible node; it clears the
+  arm. Repeats and modified `Enter` do nothing, and `Space` activates nothing. Everything that
+  clears a pointer arm under I03 clears a key arm, as does a focus change. A pointer release never
+  activates a key arm, though it clears it as any release does (I03); a key release neither
+  activates nor clears a pointer arm. I04 suppression applies.
+- **K03 — commit.** An unmodified, non-repeat `Enter` going down on a focused eligible TextInput
+  emits `{kind:"commit",node,source}` once. Text, caret and focus are unchanged; the release does
+  nothing. Under I04 suppression no commit is emitted.
+
+An output never executes an action. Whether a critical button needs a confirmation step, and how
+focus is shown, are product decisions; a visible focus appearance belongs to the declared
+presentation.
 
 ## MEDUI-PROFILE-BINDING, version 1
 

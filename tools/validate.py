@@ -439,7 +439,7 @@ def main() -> None:
     registry = load_json(ROOT / "profiles/registry.json")
     declared = {}
     profile_text = (ROOT / "spec/profiles.md").read_text(encoding="utf-8")
-    documented_rules = set(re.findall(r"\*\*([REIBPTL][0-9]{2}) —", profile_text))
+    documented_rules = set(re.findall(r"\*\*([REIBPTLK][0-9]{2}) —", profile_text))
     if set(registry) != {"profiles"}:
         fail("profiles/registry.json has unknown top-level members")
     for profile in registry["profiles"]:
@@ -504,6 +504,9 @@ def main() -> None:
                 entries = [extension["entry"]
                            for extension in case["document"].get("local_extensions", [])]
                 problems = extension_problems(entries, defined_entries)
+                claimed = {claim["id"] for claim in case["document"].get("profiles", [])}
+                if "MEDUI-PROFILE-KEYBOARD" in claimed and "MEDUI-PROFILE-INTERACTION" not in claimed:
+                    problems.append("KEYBOARD is claimed without INTERACTION")
                 if len(entries) != len(set(entries)):
                     problems.append("a local extension entry is declared twice")
                 problems += [f"local extension proposal {extension['proposal']} is not a decision "

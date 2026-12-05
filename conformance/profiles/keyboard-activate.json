@@ -1,0 +1,97 @@
+{
+  "id": "MEDUI-PROFILE-CASE-KEYBOARD-ACTIVATE",
+  "profile": {
+    "id": "MEDUI-PROFILE-KEYBOARD",
+    "version": 1
+  },
+  "rules": [
+    "K02"
+  ],
+  "description": "Enter going up activates",
+  "inputs": {
+    "operation": "events",
+    "surface": [
+      40,
+      20
+    ],
+    "nodes": [
+      {
+        "id": "ok",
+        "component": "Button",
+        "rect": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "source": "ok"
+      },
+      {
+        "id": "halt",
+        "component": "CriticalButton",
+        "rect": [
+          10,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "action": "TriggerHalt",
+        "requirement": "REQ-1"
+      },
+      {
+        "id": "name",
+        "component": "TextInput",
+        "rect": [
+          20,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "source": "name"
+      }
+    ],
+    "focused": "ok",
+    "events": [
+      {
+        "type": "key-down",
+        "key": "Enter"
+      },
+      {
+        "type": "key-up",
+        "key": "Enter"
+      }
+    ]
+  },
+  "expected": {
+    "outputs": [
+      {
+        "kind": "source",
+        "node": "ok",
+        "source": "ok"
+      }
+    ],
+    "focused": "ok",
+    "armed": null
+  }
+}

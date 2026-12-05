@@ -64,7 +64,8 @@
               "MEDUI-PROFILE-PRESENTATION",
               "MEDUI-PROFILE-PIXELS",
               "MEDUI-PROFILE-THEMES",
-              "MEDUI-PROFILE-LEGIBILITY"
+              "MEDUI-PROFILE-LEGIBILITY",
+              "MEDUI-PROFILE-KEYBOARD"
             ]
           },
           "version": {
