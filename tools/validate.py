@@ -24,6 +24,12 @@ VERSION_SHAPE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\Z")
 CONSTRUCT_ROW = re.compile(r"^\|\s*`([A-Z][A-Za-z]*)`\s*\|", re.MULTILINE)
 # The compiled kind of a synthesized container background (MEDUI-DEC-009). It is not authorable.
 BACKGROUND_KIND = "Panel"
+# Names the grammar defines outside the dictionary tables (spec/language.md). They are not dictionary
+# entries, but no manifest may declare them as extensions (MEDUI-DEC-010).
+GRAMMAR_ENTRIES = {
+    "Screen", "Screen.layout", "Screen.surface", "Vertical", "Horizontal",
+    "Vertical.spacing", "Vertical.padding", "Horizontal.spacing", "Horizontal.padding",
+}
 # Unknown-name rejections use names no release defines and no manifest may declare (MEDUI-DEC-010).
 UNKNOWN_NAME_CODES = {"MEDUI-E011", "MEDUI-E013", "MEDUI-E034"}
 RESERVED_PREFIXES = ("Zz", "zz")
@@ -72,7 +78,7 @@ def dictionary_entries(model_text: str) -> set[str]:
     Components and their fields come from the construct table, members from the closed named
     values table. The compiled background kind is reserved, so it counts as defined.
     """
-    entries = {BACKGROUND_KIND}
+    entries = {BACKGROUND_KIND} | GRAMMAR_ENTRIES
     construct = model_text.split("| Construct |", 1)[1].split("\n\n", 1)[0]
     for row in construct.splitlines()[2:]:
         cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
@@ -90,6 +96,25 @@ def dictionary_entries(model_text: str) -> set[str]:
         component = cells[1] or component
         entries.add(f"{component}.{field}={cells[2]}")
     return entries
+
+
+def extension_problems(entries: list[str], defined: set[str]) -> list[str]:
+    """MEDUI-DEC-010 rules on declared extensions that a schema cannot state."""
+    problems = []
+    declared = set(entries)
+    for entry in entries:
+        component = entry.split(".", 1)[0]
+        if entry in defined:
+            problems.append(f"local extension {entry!r} is defined by the contract")
+        elif "." in entry and component in (BACKGROUND_KIND, "Screen", "Vertical", "Horizontal"):
+            problems.append(f"local extension {entry!r} extends a reserved or grammar name")
+        elif "=" in entry:
+            field = entry.split("=", 1)[0]
+            closed = any(name.startswith(field + "=") for name in defined)
+            if not (closed or field in declared or component in declared):
+                problems.append(f"local extension {entry!r} adds a member to a field that is not "
+                                "a closed set")
+    return problems
 
 
 def token_at(source: Path, line: int, column: int) -> str:
@@ -396,8 +421,7 @@ def main() -> None:
                 # Not expressible in the schema: an extension must not shadow a pinned entry.
                 entries = [extension["entry"]
                            for extension in case["document"].get("local_extensions", [])]
-                problems = [f"local extension {entry!r} is defined by the contract"
-                            for entry in entries if entry in defined_entries]
+                problems = extension_problems(entries, defined_entries)
                 if len(entries) != len(set(entries)):
                     problems.append("a local extension entry is declared twice")
                 problems += [f"local extension proposal {extension['proposal']} is not a decision "
