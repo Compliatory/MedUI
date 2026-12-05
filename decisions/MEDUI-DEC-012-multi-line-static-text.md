@@ -29,6 +29,10 @@ same budget, and `MEDUI-E050` has never had a case because the contract had no m
    - lines are filled greedily; spaces at the end of a line are dropped and not measured; spaces
      at the start of the text are kept;
    - a piece between opportunities wider than the line is a build error, never broken inside.
+     It is a failure of baking the text package, which happens per key from the product's text
+     recipe before any screen compiles, so it has no `.medui` position and no `MEDUI-E` code;
+     a case cannot yet supply a recipe, the same gap that leaves `MEDUI-E000`–`MEDUI-E003`
+     without cases. The vectors pin it as the outcome `word-too-wide`.
 
    U+00A0 is no break opportunity, and U+00AD is an ordinary scalar with no break meaning. Control
    characters have no break meaning either. This is deliberately not UAX #14: it is a closed rule

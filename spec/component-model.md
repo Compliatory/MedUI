@@ -178,7 +178,9 @@ Static text that a product's text recipe declares as wrapping is broken at build
   and U+00F7);
 - lines are filled greedily; spaces ending a line are dropped and not measured; spaces starting
   the text are kept;
-- a piece between opportunities wider than the line is a build error, never broken inside.
+- a piece between opportunities wider than the line is a build error, never broken inside. It
+  fails baking the text package, before any screen compiles, so it has no `.medui` position and no
+  `MEDUI-E` code; the vectors pin it as `word-too-wide`.
 
 U+00A0, U+00AD and control characters have no break meaning. `conformance/text/` pins the rule
 with per-scalar advances; layout cases supply `lineMetrics` and `textMeasurements` as logical
