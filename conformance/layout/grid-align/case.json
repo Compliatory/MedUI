@@ -1,0 +1,18 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-GRID-ALIGN",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [300, 100],
+      "nodes": [
+        { "id": "g1", "kind": "VulkanViewport", "rect": [25, 0, 20, 20] },
+        { "id": "g2", "kind": "VulkanViewport", "rect": [105, 0, 20, 20] },
+        { "id": "h1", "kind": "VulkanViewport", "rect": [200, 0, 20, 20] },
+        { "id": "h2", "kind": "VulkanViewport", "rect": [280, 0, 20, 20] }
+      ]
+    }
+  }
+}
