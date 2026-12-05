@@ -129,6 +129,8 @@ Every such refusal is `MEDUI-E051`. Under `Vertical { spacing: s; padding: p; }`
 give the same rectangles listed directly or inside one
 `Column { width: Fill; height: Fill; spacing: s; }` with default `align` and `distribute`: no root
 container is implied, and a wrapper adds only a nesting level, an id and, with a `background`, a node.
+A top-level node's containing box is the padded content box, which is also that column's box, so
+positioned children are accepted or refused alike in both forms.
 
 ### Overlap and paint order
 
@@ -137,7 +139,7 @@ container's background immediately before its descendants, adjusted so that ever
 pair is ordered as follows:
 
 1. Two nodes in different children of one `Overlay`, at any depth below them, may overlap; the node
-   in the later child is later, so it is painted over and hit first.
+   in the later child is later, so it is painted over and hit first — even when it is a background.
 2. Otherwise a background is earlier than every node it overlaps: under its own descendants, under
    a nested container's background, and under a positioned node written before its container.
 3. Any other overlap is `MEDUI-E051`.

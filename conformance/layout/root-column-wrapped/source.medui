@@ -18,5 +18,12 @@ Screen RootColumnWrapped {
             height: Fill;
             stream_source: "P2";
         }
+        VulkanViewport {
+            id: corner;
+            width: 84px;
+            height: 34px;
+            position: 200px, 150px;
+            stream_source: "CORNER";
+        }
     }
 }

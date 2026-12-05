@@ -14,9 +14,9 @@
         { "id": "o1-background", "kind": "Panel", "rect": [0, 0, 100, 200] },
         { "id": "x1", "kind": "VulkanViewport", "rect": [0, 0, 100, 200] },
         { "id": "x2", "kind": "VulkanViewport", "rect": [0, 0, 40, 40] },
+        { "id": "y2", "kind": "VulkanViewport", "rect": [135, 85, 30, 30] },
         { "id": "y1-background", "kind": "Panel", "rect": [120, 70, 60, 60] },
         { "id": "y1a", "kind": "VulkanViewport", "rect": [120, 70, 20, 20] },
-        { "id": "y2", "kind": "VulkanViewport", "rect": [135, 85, 30, 30] },
         { "id": "z1", "kind": "VulkanViewport", "rect": [270, 160, 30, 40] },
         { "id": "z2", "kind": "VulkanViewport", "rect": [200, 190, 100, 10] }
       ]

@@ -30,6 +30,12 @@ Screen OverlayBranches {
             height: Fill;
             align: Center;
             valign: Center;
+            VulkanViewport {
+                id: y2;
+                width: 30px;
+                height: 30px;
+                stream_source: "Y2";
+            }
             Column {
                 id: y1;
                 width: 60px;
@@ -41,12 +47,6 @@ Screen OverlayBranches {
                     height: 20px;
                     stream_source: "Y1A";
                 }
-            }
-            VulkanViewport {
-                id: y2;
-                width: 30px;
-                height: 30px;
-                stream_source: "Y2";
             }
         }
         Overlay {
