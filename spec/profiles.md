@@ -100,6 +100,10 @@ Concretely for R02: a glyph clipped at the golden rectangle's edge, whose measur
 the expanded rectangle, passes R02 even when a local predicate fails it; and empty ink passes R02
 even when a local predicate expected something to be painted. The `containment-empty-expected`
 and `containment-clipped` vectors pin both distinctions. The same rule applies to R01, R03 and R04.
+Those vectors test what the shared operation computes. Which identity a producer chooses for a
+local predicate's row is a property of its report mapping, which no synthetic vector can observe;
+a claiming consumer documents that mapping, and a row under a shared identity whose outcome differs
+from the shared rule on the row's own observations is a conformance defect, not a variant.
 
 The rules take their observations as inputs: R01/R02 take a measured ink rectangle, R03 sampled
 pixels and R04 a capture. How a producer measures ink — the ground it compares against and the
