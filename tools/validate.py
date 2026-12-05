@@ -24,6 +24,15 @@ VERSION_SHAPE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\Z")
 CONSTRUCT_ROW = re.compile(r"^\|\s*`([A-Z][A-Za-z]*)`\s*\|", re.MULTILINE)
 # The compiled kind of a synthesized container background (MEDUI-DEC-009). It is not authorable.
 BACKGROUND_KIND = "Panel"
+# Names the grammar defines outside the dictionary tables (spec/language.md). They are not dictionary
+# entries, but no manifest may declare them as extensions (MEDUI-DEC-010).
+GRAMMAR_ENTRIES = {
+    "Screen", "Screen.layout", "Screen.surface", "Vertical", "Horizontal",
+    "Vertical.spacing", "Vertical.padding", "Horizontal.spacing", "Horizontal.padding",
+}
+# Unknown-name rejections use names no release defines and no manifest may declare (MEDUI-DEC-010).
+UNKNOWN_NAME_CODES = {"MEDUI-E011", "MEDUI-E013", "MEDUI-E034"}
+RESERVED_PREFIXES = ("Zz", "zz")
 # Containers are flattened during compilation: they are never compiled nodes themselves.
 CONTAINERS = {"Row"}
 # Golden checks are reported de-duplicated, in this canonical order (MEDUI-DEC-009).
@@ -61,6 +70,60 @@ def load_json(path: Path):
 
 def is_int(value: object) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def dictionary_entries(model_text: str) -> set[str]:
+    """The entries spec/component-model.md defines, in local_extensions spelling (MEDUI-DEC-010).
+
+    Components and their fields come from the construct table, members from the closed named
+    values table. The compiled background kind is reserved, so it counts as defined.
+    """
+    entries = {BACKGROUND_KIND} | GRAMMAR_ENTRIES
+    construct = model_text.split("| Construct |", 1)[1].split("\n\n", 1)[0]
+    for row in construct.splitlines()[2:]:
+        cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+        component = cells[0].strip("`")
+        entries.add(component)
+        for cell in cells[1:]:
+            entries.update(f"{component}.{field}"
+                           for field in re.findall(r"`([A-Za-z0-9_-]+)`", cell))
+    closed = model_text.split("### Closed named values", 1)[1].split("| Field |", 1)[1]
+    closed = closed.split("\n\n", 1)[0]
+    field = component = None
+    for row in closed.splitlines()[2:]:
+        cells = [cell.strip().strip("`") for cell in row.strip().strip("|").split("|")]
+        field = cells[0] or field
+        component = cells[1] or component
+        entries.add(f"{component}.{field}={cells[2]}")
+    return entries
+
+
+def extension_problems(entries: list[str], defined: set[str]) -> list[str]:
+    """MEDUI-DEC-010 rules on declared extensions that a schema cannot state."""
+    problems = []
+    declared = set(entries)
+    for entry in entries:
+        component = entry.split(".", 1)[0]
+        if entry in defined:
+            problems.append(f"local extension {entry!r} is defined by the contract")
+        elif "." in entry and component in (BACKGROUND_KIND, "Screen", "Vertical", "Horizontal"):
+            problems.append(f"local extension {entry!r} extends a reserved or grammar name")
+        elif "=" in entry:
+            field = entry.split("=", 1)[0]
+            closed = any(name.startswith(field + "=") for name in defined)
+            if not (closed or field in declared or component in declared):
+                problems.append(f"local extension {entry!r} adds a member to a field that is not "
+                                "a closed set")
+    return problems
+
+
+def token_at(source: Path, line: int, column: int) -> str:
+    """The identifier starting at a 1-based line and UTF-8 byte column of a fixture."""
+    lines = source.read_bytes().split(b"\n")
+    if not 1 <= line <= len(lines):
+        return ""
+    match = re.match(rb"[A-Za-z0-9_-]*", lines[line - 1][column - 1:] if column >= 1 else b"")
+    return match.group().decode("ascii")
 
 
 def overlaps(a: list[int], b: list[int]) -> bool:
@@ -130,6 +193,7 @@ def main() -> None:
     )
     if decision_numbers != list(range(1, len(decision_numbers) + 1)):
         fail(f"decision identifiers are not contiguous from 001: {decision_numbers}")
+    decision_ids = {f"MEDUI-DEC-{number:03d}" for number in decision_numbers}
 
     # Every schema's $id names the contract minor it belongs to (governance/versioning.md).
     minor = ".".join(version.split(".")[:2])
@@ -189,6 +253,12 @@ def main() -> None:
         fail("spec/component-model.md construct table is missing, authors the background kind, "
              "or lacks a container")
     compiled_kinds = (components - CONTAINERS) | {BACKGROUND_KIND}
+    defined_entries = dictionary_entries(model_text)
+    reserved = sorted(entry for entry in defined_entries
+                      if any(part.startswith(RESERVED_PREFIXES)
+                             for part in re.split(r"[.=]", entry)))
+    if reserved:
+        fail(f"the dictionary defines reserved unknown names: {reserved}")
 
     aliases = load_json(ROOT / "compat/mdx-e-aliases-v0.1.json")["aliases"]
     if not set(aliases.values()) <= known_codes:
@@ -272,6 +342,12 @@ def main() -> None:
                     f"is registered under {registered_phase}"
                 )
             asserted_codes.add(diagnostic["code"])
+            if diagnostic["code"] in UNKNOWN_NAME_CODES:
+                token = token_at(source, diagnostic["line"], diagnostic["column"])
+                reserved_kind = diagnostic["code"] == "MEDUI-E011" and token == BACKGROUND_KIND
+                if not token.startswith(RESERVED_PREFIXES) and not reserved_kind:
+                    fail(f"{case['id']} expects {diagnostic['code']} for {token!r}, which is not a "
+                         "reserved unknown name (MEDUI-DEC-010)")
         if "compiled" in expected:
             check_compiled(case, compiled_kinds, source)
 
@@ -341,6 +417,18 @@ def main() -> None:
                         fail(f"{case['id']} {field}: identity check differs from the rendered operation")
         else:
             problems = validate(case["document"], schemas[case["schema"]])
+            if case["schema"] == "consumer-manifest" and not problems:
+                # Not expressible in the schema: an extension must not shadow a pinned entry.
+                entries = [extension["entry"]
+                           for extension in case["document"].get("local_extensions", [])]
+                problems = extension_problems(entries, defined_entries)
+                if len(entries) != len(set(entries)):
+                    problems.append("a local extension entry is declared twice")
+                problems += [f"local extension proposal {extension['proposal']} is not a decision "
+                             "of this commit"
+                             for extension in case["document"].get("local_extensions", [])
+                             if extension["proposal"].startswith("MEDUI-DEC-")
+                             and extension["proposal"] not in decision_ids]
             if (not problems) != case["valid"]:
                 detail = "; ".join(problems) if problems else "document was accepted"
                 fail(f"{case['id']} schema outcome differs: {detail}")

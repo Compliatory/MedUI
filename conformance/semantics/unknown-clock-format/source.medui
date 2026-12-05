@@ -4,6 +4,6 @@ Screen UnknownClockFormat {
         id: elapsed;
         width: 120px;
         height: 24px;
-        format: HH_MM;
+        format: ZzHHMM;
     }
 }

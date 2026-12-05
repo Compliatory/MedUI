@@ -1,5 +1,10 @@
 # Component and semantic model
 
+The construct table and the closed named values below, with the registry in
+[diagnostics](diagnostics.md), are the **dictionary** (MEDUI-DEC-010). A consumer accepts exactly
+the dictionary of the commit it pins plus the `local_extensions` its manifest declares; a name a
+later release defines is unknown to an older pin.
+
 | Construct | Required fields | Optional fields |
 |---|---|---|
 | `Row` | `id`, `height` | `spacing`, `background` |

@@ -53,6 +53,43 @@ class RepositoryValidationTests(unittest.TestCase):
                      lambda case: case.update(valid=True))
         self.assert_rejected("schema outcome differs")
 
+    def test_local_extension_defined_by_the_pin(self):
+        self.rewrite("conformance/contracts/manifest-local-extensions-defined-field.json",
+                     lambda case: case.update(valid=True))
+        self.assert_rejected("is defined by the contract")
+
+    def test_local_extension_not_yet_defined(self):
+        self.rewrite("conformance/contracts/manifest-local-extensions.json", lambda case:
+                     case["document"]["local_extensions"].append(
+                         {"entry": "Clock.format=TimeHours", "proposal": "MEDUI-DEC-010"}))
+        result = subprocess.run([sys.executable, str(self.root / "tools/validate.py")],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_unknown_name_case_without_reserved_prefix(self):
+        source = self.root / "conformance/semantics/unknown-component/source.medui"
+        source.write_text(source.read_text(encoding="utf-8").replace("ZzMystery", "Mystery"),
+                          encoding="utf-8")
+        self.assert_rejected("is not a reserved unknown name")
+
+    def test_promoted_field_with_any_identifier_shape(self):
+        model = self.root / "spec/component-model.md"
+        text = model.read_text(encoding="utf-8")
+        model.write_text(text.replace("| `Clock` | `id`, `width`, `height`, `format` | `position` |",
+                                      "| `Clock` | `id`, `width`, `height`, `format` | `position`, `_2d-mode` |"),
+                         encoding="utf-8")
+        self.rewrite("conformance/contracts/manifest-local-extensions.json", lambda case:
+                     case["document"]["local_extensions"].append(
+                         {"entry": "Clock._2d-mode", "proposal": "MEDUI-DEC-010"}))
+        self.assert_rejected("is defined by the contract")
+
+    def test_dictionary_defines_a_reserved_name(self):
+        model = self.root / "spec/component-model.md"
+        text = model.read_text(encoding="utf-8")
+        model.write_text(text.replace("| `Clock` | `TimeSeconds` |", "| `Clock` | `ZzTime` |"),
+                         encoding="utf-8")
+        self.assert_rejected("the dictionary defines reserved unknown names")
+
     def test_undocumented_rule(self):
         self.rewrite("profiles/registry.json",
                      lambda registry: registry["profiles"][0]["rules"].append("R99"))

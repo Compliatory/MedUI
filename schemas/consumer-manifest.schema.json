@@ -72,6 +72,30 @@
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "local_extensions": {
+      "description": "Dictionary entries the consumer accepts beyond its pinned commit (MEDUI-DEC-010). They are no part of any capability or profile claim.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "entry",
+          "proposal"
+        ],
+        "properties": {
+          "entry": {
+            "type": "string",
+            "pattern": "^(?!MEDUI-)(?!Zz|zz)[A-Za-z0-9_-]+(?:\\.(?!Zz|zz)[A-Za-z0-9_-]+(?:=(?!Zz|zz)[A-Za-z0-9_-]+)?)?$"
+          },
+          "proposal": {
+            "type": "string",
+            "pattern": "^(?:https://github\\.com/Compliatory/MedUI/(?:issues|pull)/[1-9][0-9]*|MEDUI-DEC-[0-9]{3})$"
+          }
+        }
+      }
     }
   }
 }

@@ -86,6 +86,7 @@ positions = "full"          # or "line-only", or "none"
 | `capabilities` | yes | a non-empty array drawn from `syntax`, `semantics`, `layout`, `safety`. |
 | `positions` | yes | exactly one of `full`, `line-only`, `none`. |
 | `profiles` | no | a non-empty, duplicate-free array of `{id, version}` claims from `profiles/registry.json`; omission claims no profiles. |
+| `local_extensions` | no | a non-empty array of `{entry, proposal}`, no `entry` repeated, declaring dictionary entries accepted beyond the pin (MEDUI-DEC-010); omission declares none. |
 | `version` | no | a human-readable label for the pinned revision. |
 
 `commit` alone identifies the contract. `version` is informational: it records which release a pin
@@ -101,6 +102,32 @@ reporting success.
 `schemas/consumer-manifest.schema.json` states these constraints in machine-readable form. It
 describes the manifest's *parsed* structure — the file on disk is TOML — so a harness can validate
 against it after parsing rather than reimplementing the rules.
+
+## The dictionary and local extensions
+
+The dictionary is the construct and closed-named-value tables of `spec/component-model.md` and the
+diagnostic registry of `spec/diagnostics.md`; any change to them is at least a minor release
+(MEDUI-DEC-010). A consumer accepts exactly the dictionary of its pinned commit. A name only a
+later release defines is unknown to it and refused with `MEDUI-E011`, `MEDUI-E013` or `MEDUI-E034`
+by kind, unless the consumer declares it:
+
+```toml
+local_extensions = [
+  { entry = "Column", proposal = "https://github.com/Compliatory/MedUI/issues/32" },
+  { entry = "Column.align=Center", proposal = "https://github.com/Compliatory/MedUI/issues/32" },
+  { entry = "MDUX-X001", proposal = "MEDUI-DEC-010" },
+]
+```
+
+An entry is `Component`, `Component.field`, `Component.field=Member`, or a local diagnostic code
+in a consumer-owned namespace; each segment is a language identifier and no entry begins with
+`MEDUI-`. An entry the pinned commit defines, the
+reserved compiled kind `Panel`, a grammar name such as `Screen` or `Vertical`, a field of either,
+or a member added to a field that is not a closed set, is an error, so the re-pin that defines
+an extension removes its row. Declared extensions are no part of any capability or profile claim: a harness runs every
+pinned case unchanged and reports the declared set beside the result. Identifiers beginning with
+`Zz` or `zz` are reserved for unknown-name cases: no release defines them and no manifest may
+declare them, so a declaration never conflicts with a pinned rejection.
 
 `positions` declares the diagnostic position precision defined by `spec/diagnostics.md`. A phase
 claimed at reduced precision is still claimed, and counts for the rule above: a candidate commit

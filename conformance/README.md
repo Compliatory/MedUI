@@ -45,6 +45,8 @@ vectors. This repository provides no runtime, renderer or native artifact oracle
 
 `contracts/*.json` supplies valid and invalid parsed manifest/evidence documents. The repository
 validator executes these schema expectations using the dependency-free schema subset checker.
+For a consumer manifest, `valid` also covers the MEDUI-DEC-010 rules a schema cannot state: a
+`local_extensions` entry must not be defined by the pinned dictionary, nor declared twice.
 Schema acceptance and profile execution are distinct: a well-formed evidence report can still
 fail its completeness or identity obligations.
 

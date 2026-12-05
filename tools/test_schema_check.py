@@ -26,6 +26,14 @@ class SchemaCheckTests(unittest.TestCase):
         self.assertTrue(validate({"a": "ok", "typo": 1}, schema))
         self.assertTrue(validate([], schema))
 
+    def test_end_anchor_rejects_a_final_newline(self):
+        schema = {"type": "string", "pattern": "^[a-z]+$"}
+        self.assertFalse(validate("abc", schema))
+        self.assertTrue(validate("abc\n", schema))
+        self.assertFalse(validate("a$", {"type": "string", "pattern": "^a\\$$"}))
+        self.assertTrue(validate("a\\\n", {"type": "string", "pattern": "^a\\\\$"}))
+        self.assertFalse(validate("a$", {"type": "string", "pattern": "^a[$]$"}))
+
     def test_nested_reference(self):
         schema = {"$defs": {"entry": {"type": "integer", "minimum": 1}},
                   "type": "array", "items": {"$ref": "#/$defs/entry"}}

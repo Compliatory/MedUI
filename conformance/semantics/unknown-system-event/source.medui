@@ -7,6 +7,6 @@ Screen UnknownSystemEvent {
         height: 32px;
         label: t("STR-HALT");
         color: Theme.Colors.Title;
-        on_press: Stop;
+        on_press: ZzStop;
     }
 }
