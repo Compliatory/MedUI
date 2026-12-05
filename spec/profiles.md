@@ -330,8 +330,9 @@ logical view of a package (`schemas/theme.schema.json`); no package bytes or dev
   strokes against its own recorded ceiling, or its status colours), `other-product`,
   `not-shipped`, `token-mismatch`, `ceiling-mismatch`, `screen-not-listed`.
 - **T02 — selection.** `select-theme` takes the shipped names, the current theme, a requested
-  index and the frame during which the request arrives. A shipped list without `Default` is
-  refused with `reason: invalid-product` whatever the request. An index outside the closed set
+  index and the frame during which the request arrives. A declaration T01 calls
+  `invalid-product` (no `Default`, or a name outside the closed set) is refused with that reason
+  whatever the request. An index outside the closed set
   (`reason: outside-set`), or naming a theme the product does not ship (`reason: not-shipped`), is
   `refused:true` and the current theme stays; it never falls back to `Default`. A valid request returns the requested theme with `refused:false` and
   `fromFrame` equal to the next frame, including a request for the current one: the frame during

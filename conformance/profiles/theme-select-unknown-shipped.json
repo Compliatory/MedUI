@@ -1,0 +1,27 @@
+{
+  "id": "MEDUI-PROFILE-CASE-THEME-SELECT-UNKNOWN-SHIPPED",
+  "profile": {
+    "id": "MEDUI-PROFILE-THEMES",
+    "version": 1
+  },
+  "rules": [
+    "T02"
+  ],
+  "description": "a shipped list naming a theme outside the closed set is refused even for a valid request",
+  "inputs": {
+    "operation": "select-theme",
+    "shipped": [
+      "Default",
+      "Dark",
+      "Sepia"
+    ],
+    "current": "Default",
+    "request": 2,
+    "frame": 7
+  },
+  "expected": {
+    "theme": "Default",
+    "refused": true,
+    "reason": "invalid-product"
+  }
+}
