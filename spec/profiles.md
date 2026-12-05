@@ -1,12 +1,17 @@
-# Optional observation profiles (0.3.0 candidate)
+# Optional observation profiles
 
 This is the candidate delivery of MEDUI-DEC-007 and MEDUI-DEC-008. Profiles belong to this
 implementation-neutral contract; platform adapters, event loops, rendering algorithms and device
 actions remain in consumer repositories. Compiler capabilities and diagnostics retain their meanings.
 No existing consumer is asserted to support these profiles.
 
-A profile claim names an ID and integer version from `profiles/registry.json`. Version 1 of an ID
-is immutable once released; changed outcomes require a new version and a contract minor. Claims
+A profile claim names an ID and integer version from `profiles/registry.json`. Each registration
+has a `status`. A `stable` version is frozen by the first release tag that contains it: from then
+on its outcomes never change, and a changed outcome needs a new version and a contract minor. A
+`candidate` version ships for evaluation only; a release that contains it does not release it, and
+a later minor may still change its outcomes under the same version. At 0.3.0,
+`MEDUI-PROFILE-RENDERED/1` and `MEDUI-PROFILE-EVIDENCE/1` are `stable`; the interaction, binding,
+presentation and pixel profiles stay `candidate` until a consumer claims them. Claims
 are optional, independent of compiler phases, and require every case for the claimed profile.
 `profiles` is an optional, nonempty array in the consumer manifest; duplicate claims are rejected.
 An absent array claims nothing. An unknown ID/version or unknown manifest key is rejected.
@@ -302,8 +307,8 @@ each such comparison.
 
 ## Adoption
 
-0.2.0 compiler outcomes remain the baseline. New schemas and optional profiles are a 0.3.0
-candidate. An implementation first passes all its claimed compiler cases and each new profile's
+0.2.0 compiler outcomes remain the baseline. New schemas and optional profiles arrive with 0.3.0,
+with the per-profile status above. An implementation first passes all its claimed compiler cases and each new profile's
 vectors at an exact candidate SHA, publishes that evidence, then updates its pin/claims. Neither
 the 0.2.0 nor 0.3.0 final tag is justified by repository validation. Legacy reports and pinned
 corpora remain reproducible. These observations establish neither certification nor clinical

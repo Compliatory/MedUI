@@ -1,9 +1,9 @@
 {
-  "status": "candidate",
   "profiles": [
     {
       "id": "MEDUI-PROFILE-RENDERED",
       "version": 1,
+      "status": "stable",
       "rules": [
         "R01",
         "R02",
@@ -14,6 +14,7 @@
     {
       "id": "MEDUI-PROFILE-EVIDENCE",
       "version": 1,
+      "status": "stable",
       "rules": [
         "E01",
         "E02",
@@ -23,6 +24,7 @@
     {
       "id": "MEDUI-PROFILE-INTERACTION",
       "version": 1,
+      "status": "candidate",
       "rules": [
         "I01",
         "I02",
@@ -35,6 +37,7 @@
     {
       "id": "MEDUI-PROFILE-BINDING",
       "version": 1,
+      "status": "candidate",
       "rules": [
         "B01",
         "B02",
@@ -45,6 +48,7 @@
     {
       "id": "MEDUI-PROFILE-PRESENTATION",
       "version": 1,
+      "status": "candidate",
       "rules": [
         "P01",
         "P02"
@@ -53,6 +57,7 @@
     {
       "id": "MEDUI-PROFILE-PIXELS",
       "version": 1,
+      "status": "candidate",
       "rules": [
         "P03"
       ]

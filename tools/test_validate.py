@@ -58,6 +58,16 @@ class RepositoryValidationTests(unittest.TestCase):
                      lambda registry: registry["profiles"][0]["rules"].append("R99"))
         self.assert_rejected("registry rules differ")
 
+    def test_unknown_profile_status(self):
+        self.rewrite("profiles/registry.json",
+                     lambda registry: registry["profiles"][0].update(status="released"))
+        self.assert_rejected("invalid profile status")
+
+    def test_missing_profile_status(self):
+        self.rewrite("profiles/registry.json",
+                     lambda registry: registry["profiles"][0].pop("status"))
+        self.assert_rejected("invalid profile registration members")
+
     def test_rendered_identity_names_the_exercised_check(self):
         for field in ("captureIdentity", "baselineIdentity"):
             with self.subTest(field=field):

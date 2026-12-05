@@ -25,7 +25,7 @@ Adding any of these is a contract change (a case defines an outcome), not a drop
 ## Optional profile and schema cases
 
 `profiles/*.json` uses `schemas/profile-case.schema.json` and defines public observation vectors
-for the optional 0.3.0 candidate profiles in [the profile contract](../spec/profiles.md).
+for the optional profiles in [the profile contract](../spec/profiles.md).
 Each rule in `profiles/registry.json` must have at least one vector; the validator rejects missing
 coverage, unknown claims/rules and duplicate case IDs. Inputs use the operation and defaults
 specified in that contract. Expected members are assertions; unlisted output members are not

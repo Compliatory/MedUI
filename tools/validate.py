@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PHASES = {"syntax", "semantics", "layout", "safety", "support"}
 CAPABILITIES = ["syntax", "semantics", "layout", "safety"]
 PRECISIONS = ["full", "line-only", "none"]
+PROFILE_STATUSES = {"stable", "candidate"}
 CASE_ID = re.compile(r"MEDUI-CASE-[A-Z0-9-]+\Z")
 CODE = re.compile(r"MEDUI-E[0-9]{3}\Z")
 # VERSION is MAJOR.MINOR.PATCH only. Release-candidate and "-candidate" labels live in git tags and
@@ -207,8 +208,16 @@ def main() -> None:
     declared = {}
     profile_text = (ROOT / "spec/profiles.md").read_text(encoding="utf-8")
     documented_rules = set(re.findall(r"\*\*([REIBP][0-9]{2}) —", profile_text))
+    if set(registry) != {"profiles"}:
+        fail("profiles/registry.json has unknown top-level members")
     for profile in registry["profiles"]:
         key = (profile["id"], profile["version"])
+        if set(profile) != {"id", "version", "status", "rules"}:
+            fail(f"invalid profile registration members: {key}")
+        # A stable version is frozen by the first release tag that contains it; a candidate
+        # version is shipped for evaluation and may still change (spec/profiles.md).
+        if profile["status"] not in PROFILE_STATUSES:
+            fail(f"invalid profile status for {key}: {profile['status']!r}")
         if key in declared or not profile["rules"] or len(set(profile["rules"])) != len(profile["rules"]):
             fail(f"invalid or duplicate profile registration: {key}")
         declared[key] = set(profile["rules"])

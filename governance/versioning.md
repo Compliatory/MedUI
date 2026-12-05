@@ -8,14 +8,31 @@ A contract change is accepted only after every implementation claiming the affec
 passes the candidate commit. Compiler capabilities are `syntax`, `semantics`, `layout`, and `safety`. Optional profile
 claims are independently versioned and tested as specified in [profiles](../spec/profiles.md).
 
-## Current line: 0.3.0 (candidate)
+## Current line: 0.3.0 (release candidate 2)
 
-`VERSION` is `0.3.0`. This candidate extends the accepted manifest shape with optional `profiles`
+`VERSION` is `0.3.0`. This line extends the accepted manifest shape with optional `profiles`
 and adds observation contracts, evidence schemas and synthetic cases for MEDUI-DEC-007/008.
-Existing compiler outcomes are unchanged from 0.2.0. Each implementation claiming an affected
-capability/profile must pass the exact candidate SHA before release or advertising support.
-Use `0.3.0-candidate` for an informational pin label and `v0.3.0-rc.N` for candidate tags;
-`v0.3.0` requires consumer proof. A repository validator result is not such proof.
+Existing compiler outcomes are unchanged from 0.2.0. Use `0.3.0-candidate` for an informational
+pin label and `v0.3.0-rc.N` for candidate tags; `v0.3.0` requires consumer proof. A repository
+validator result is not such proof.
+
+`v0.3.0-rc.1` (`9a57f64`) was proven by both consumers for the compiler capabilities they claim,
+and by MduX for `MEDUI-PROFILE-RENDERED/1` and `MEDUI-PROFILE-EVIDENCE/1`. Since then the shared
+check-identity rule and two R02 vectors were added (MedUI #37), and the registry gained a
+per-profile `status`. No compiler outcome changed, but a profile claim must be proven at the
+exact commit it is released at, so the release is cut as `v0.3.0-rc.2` and `v0.3.0` is held for
+proof at that commit (MedUI #36, option 3):
+
+1. tag `v0.3.0-rc.2` at the commit that contains this section and the release notes;
+2. every consumer claiming an affected capability or profile records its proof on MedUI #36 —
+   implementation SHA, contract SHA, claimed capabilities, positions and profiles, case and vector
+   counts executed, and a CI run link;
+3. tag `v0.3.0` at that same commit. Tags are immutable, so nothing changes between the proven
+   commit and the release tag; consumers then re-pin and drop the `0.3.0-rc.1` label.
+
+A capability or profile claimed by one consumer only is proven by that consumer alone; the
+[release notes](releases/0.3.0.md) name which have one consumer. Anything that would change an
+outcome before step 3 cuts `rc.3` instead.
 
 ## Previous line: 0.2.0 (candidate)
 
