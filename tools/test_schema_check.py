@@ -26,6 +26,12 @@ class SchemaCheckTests(unittest.TestCase):
         self.assertTrue(validate({"a": "ok", "typo": 1}, schema))
         self.assertTrue(validate([], schema))
 
+    def test_additional_properties_schema(self):
+        schema = {"type": "object", "properties": {"a": {"type": "integer"}},
+                  "additionalProperties": {"type": "string"}}
+        self.assertFalse(validate({"a": 1, "b": "x"}, schema))
+        self.assertTrue(validate({"a": 1, "b": 2}, schema))
+
     def test_numbers(self):
         schema = {"type": "number", "minimum": 0, "maximum": 1}
         self.assertFalse(validate(0.5, schema))

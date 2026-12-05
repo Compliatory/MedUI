@@ -26,7 +26,9 @@ could change geometry under an already proven layout, or fall back silently to a
    must respect.
 4. The vocabulary of `spec/themes.md` is contractual: ten colour tokens (the eight existing ones,
    `Background` and `Text`), three typography roles, six spacing, four radius and four stroke
-   steps. Every varying token is defined by every theme, with no fallback.
+   steps. A product may declare further colour tokens, as the existing `themeTokens` inputs
+   already allow; every theme then defines exactly the ten and the product's own, with no
+   fallback.
 5. The refusal rules of `spec/themes.md` fail closed. `Nominal`, `Alert` and `Fault` must be
    pairwise distinct. Text contrast is not yet a contract rule (item 3 below).
 6. `schemas/theme.schema.json` is the logical view of a package; contract cases pin the rules a

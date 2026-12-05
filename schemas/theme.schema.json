@@ -44,9 +44,11 @@
       "minLength": 1
     },
     "colors": {
-      "description": "RGBA with straight alpha, each channel in [0, 1].",
+      "description": "RGBA with straight alpha, each channel in [0, 1]. The ten named tokens are required; a product may add its own tokens, which every theme of that product then defines.",
       "type": "object",
-      "additionalProperties": false,
+      "additionalProperties": {
+        "$ref": "#/$defs/rgba"
+      },
       "required": [
         "TopbarBackground",
         "Title",

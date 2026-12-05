@@ -121,6 +121,11 @@ def extension_problems(entries: list[str], defined: set[str]) -> list[str]:
 THEME_INDICES = {"Default": 0, "Light": 1, "Dark": 2, "HighContrast": 3, "Night": 4}
 
 
+def schemas_theme_colors() -> list[str]:
+    schema = json.loads((ROOT / "schemas/theme.schema.json").read_text(encoding="utf-8"))
+    return schema["properties"]["colors"]["required"]
+
+
 def theme_problems(theme: dict) -> list[str]:
     """Refusal rules of a theme package that its schema cannot state (MEDUI-DEC-013)."""
     problems = []
@@ -128,6 +133,9 @@ def theme_problems(theme: dict) -> list[str]:
         problems.append("theme index does not belong to the theme name")
     if any(value > theme["strokeCeiling"] for value in theme["stroke"].values()):
         problems.append("a stroke value exceeds the product's stroke ceiling")
+    named = set(schemas_theme_colors())
+    if any(not re.fullmatch(r"[A-Z][A-Za-z0-9]*", token) for token in set(theme["colors"]) - named):
+        problems.append("a product colour token is not a token name")
     status = [tuple(theme["colors"][token]) for token in ("Nominal", "Alert", "Fault")]
     if len(set(status)) != len(status):
         problems.append("Nominal, Alert and Fault are not pairwise distinct")

@@ -1,7 +1,7 @@
 {
-  "id": "MEDUI-CONTRACT-CASE-THEME-UNKNOWN-TOKEN",
+  "id": "MEDUI-CONTRACT-CASE-THEME-MALFORMED-TOKEN",
   "schema": "theme",
-  "description": "a token outside the vocabulary is refused",
+  "description": "a colour token must be a token name",
   "document": {
     "theme": {
       "name": "Default",
@@ -69,11 +69,11 @@
         1.0,
         1.0
       ],
-      "Accent": [
-        1,
-        0,
-        0,
-        1
+      "critical action": [
+        0.9,
+        0.1,
+        0.1,
+        1.0
       ]
     },
     "radius": {

@@ -15,7 +15,8 @@
         "Default",
         "Dark"
       ],
-      "strokeCeiling": 4
+      "strokeCeiling": 4,
+      "colorTokens": []
     },
     "package": {
       "theme": {

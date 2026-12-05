@@ -60,8 +60,10 @@ change that does.
 - **Radius steps**: `None`, `Small`, `Medium`, `Large`.
 - **Stroke steps**: `None`, `Thin`, `Medium`, `Thick`.
 
-Every theme package defines every token of its varying families: there is no inheritance and no
-fallback to `Default`. The screen language is unchanged: screens use colour tokens as before and
+These ten colour tokens are required; a product may declare further colour tokens (the
+`themeTokens` a semantic case lists are such a product's known tokens), and then every theme of
+that product defines exactly the ten and the product's own. Every theme package defines every token
+of its varying families: there is no inheritance and no fallback to `Default`. The screen language is unchanged: screens use colour tokens as before and
 literal pixel values for spacing. Using typography, spacing, radius or stroke tokens in `.medui` is
 a later language change. The `themeTokens` input of a semantic case still lists the colour tokens a
 product knows.
@@ -79,7 +81,7 @@ All fail closed, with a typed error and no substitution:
 | name outside the closed set, or an index that does not belong to the name | bake, load, selection | `theme-unknown-name`, `theme-index-mismatch`, `theme-index-outside-set`, `theme-select-outside-set`, `theme-select-negative` |
 | a name in the set that the product does not ship | load, selection | `theme-load-not-shipped`, `theme-select-not-shipped` |
 | package bytes do not match their recorded digest | load | — |
-| a token of a varying family missing, duplicated or unknown; typography or spacing in a theme | bake and load | `theme-missing-token`, `theme-unknown-token`, `theme-missing-radius-step`, `theme-unknown-stroke-step`, `theme-typography-in-theme`, `theme-spacing-in-theme` |
+| a token of a varying family missing, duplicated or not declared by the product; typography or spacing in a theme | bake and load | `theme-missing-token`, `theme-malformed-token`, `theme-missing-radius-step`, `theme-unknown-stroke-step`, `theme-typography-in-theme`, `theme-spacing-in-theme`, `theme-load-undeclared-token`, `theme-load-missing-product-token` |
 | a stroke value above the stroke ceiling, or a recorded ceiling other than the product's | bake and load | `theme-stroke-over-ceiling`, `theme-load-stroke-over-ceiling`, `theme-load-ceiling-mismatch` |
 | `Nominal`, `Alert` and `Fault` not pairwise distinct | bake | `theme-status-not-distinct` |
 | the loaded screen's digest not listed by the package | load | `theme-load-screen-not-listed`, `theme-no-screen` |
@@ -95,7 +97,8 @@ The logical view records the stroke ceiling the package was baked against; a loa
 with the product's own declaration, never trusting the package alone. Every shipped theme is
 validated at start-up, so selecting one is a switch between validated
 tables, taking effect on a frame boundary: a selection accepted during frame `n` applies from
-frame `n + 1`, and no frame mixes two themes. A refused selection leaves the
+frame `n + 1`, and no frame mixes two themes. T02 observes that boundary as `fromFrame`; what each
+frame draws is a rendered observation outside the THEMES profile. A refused selection leaves the
 current theme in place and is reported; it never silently becomes `Default`. Colour alone never
 carries a state: status indicators keep their per-state approved text.
 
