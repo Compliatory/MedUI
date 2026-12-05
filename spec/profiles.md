@@ -1,12 +1,22 @@
-# Optional observation profiles (0.3.0 candidate)
+# Optional observation profiles
 
-This is the candidate delivery of MEDUI-DEC-007 and MEDUI-DEC-008. Profiles belong to this
-implementation-neutral contract; platform adapters, event loops, rendering algorithms and device
-actions remain in consumer repositories. Compiler capabilities and diagnostics retain their meanings.
-No existing consumer is asserted to support these profiles.
+This is the delivery of MEDUI-DEC-007 and MEDUI-DEC-008: `MEDUI-PROFILE-RENDERED/1` and
+`MEDUI-PROFILE-EVIDENCE/1` are released with 0.3.0, the other profiles remain candidate deliveries.
+Profiles belong to this implementation-neutral contract; platform adapters, event loops, rendering
+algorithms and device actions remain in consumer repositories. Compiler capabilities and
+diagnostics retain their meanings. The contract asserts no consumer's support; a consumer proves
+its own claims.
 
-A profile claim names an ID and integer version from `profiles/registry.json`. Version 1 of an ID
-is immutable once released; changed outcomes require a new version and a contract minor. Claims
+A profile claim names an ID and integer version from `profiles/registry.json`. Each registration
+has a `status`. A `stable` version is frozen by the first final release tag (`vX.Y.Z`, never a
+`-rc.N` tag) that contains it: from then on its outcomes never change, and a changed outcome needs
+a new version and a contract minor. A `candidate` version ships for evaluation only; a release that
+contains it does not release it, and a later minor may still change its outcomes under the same
+version. A consumer may claim a candidate profile; the claim states that it passes that commit's
+vectors and gives no stability guarantee. Promoting a version to `stable` is a contract change of
+its `status`, made in at least a minor release, and needs proof from every consumer claiming it at
+that commit. At 0.3.0, `MEDUI-PROFILE-RENDERED/1` and `MEDUI-PROFILE-EVIDENCE/1` are `stable`; the
+interaction, binding, presentation and pixel profiles are `candidate`. Claims
 are optional, independent of compiler phases, and require every case for the claimed profile.
 `profiles` is an optional, nonempty array in the consumer manifest; duplicate claims are rejected.
 An absent array claims nothing. An unknown ID/version or unknown manifest key is rejected.
@@ -128,8 +138,8 @@ regression in [MduX's GoldenCheckTests at a3f8b6d](https://github.com/ambroise-l
 The shared corpus pins `(215,134,135)` over `(209,214,219)` toward `(219,51,46)`: one composite
 fails, two pass, and a foreign green channel still fails. Effective coverage also avoids imposing
 equal coverage at each composite. For equal coverage, `1-(1-a)^n` spans the same `[0,1]` interval;
-the substantive change is the precision allowance. These are candidate changes, not a
-reinterpretation of a released profile.
+the substantive change is the precision allowance. These changes were made while the profile was
+a candidate, before its first release; they are not a reinterpretation of a released profile.
 
 ## MEDUI-PROFILE-EVIDENCE, version 1
 
@@ -174,8 +184,7 @@ Cross-consumer conformance compares operation outcomes, not producer-scoped evid
 The evidence envelope is a parsed comparison input. Whitespace, object-key ordering and serialized
 report bytes are not conformance outputs; MedUI prescribes no canonical report serialization.
 Consumers may retain their own canonical committed reports and emit this envelope as a derived
-artifact. The schema's rendered profile/check IDs and versions track the candidate registry and
-R01–R04; adding a released version requires updating the schema identity under the minor policy.
+artifact. The schema's rendered profile/check IDs and versions track the registry and R01–R04; adding a released version requires updating the schema identity under the minor policy.
 This envelope is intentionally rendered-only. Interaction, binding, presentation and pixel
 profiles produce their specified operation outputs rather than E01 report rows.
 
@@ -302,8 +311,8 @@ each such comparison.
 
 ## Adoption
 
-0.2.0 compiler outcomes remain the baseline. New schemas and optional profiles are a 0.3.0
-candidate. An implementation first passes all its claimed compiler cases and each new profile's
+0.2.0 compiler outcomes remain the baseline. New schemas and optional profiles arrive with 0.3.0,
+with the per-profile status above. An implementation first passes all its claimed compiler cases and each new profile's
 vectors at an exact candidate SHA, publishes that evidence, then updates its pin/claims. Neither
 the 0.2.0 nor 0.3.0 final tag is justified by repository validation. Legacy reports and pinned
 corpora remain reproducible. These observations establish neither certification nor clinical
