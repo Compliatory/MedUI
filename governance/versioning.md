@@ -8,7 +8,7 @@ A contract change is accepted only after every implementation claiming the affec
 passes the candidate commit. Compiler capabilities are `syntax`, `semantics`, `layout`, and `safety`. Optional profile
 claims are independently versioned and tested as specified in [profiles](../spec/profiles.md).
 
-## Current line: 0.3.0 (release candidate 2)
+## Current line: 0.3.0
 
 `VERSION` is `0.3.0`. This line extends the accepted manifest shape with optional `profiles`
 and adds observation contracts, evidence schemas and synthetic cases for MEDUI-DEC-007/008.
@@ -30,8 +30,9 @@ proof at that commit (MedUI #36, option 3):
 3. tag `v0.3.0` at that same commit. Tags are immutable, so nothing changes between the proven
    commit and the release tag; consumers then re-pin and drop the `0.3.0-rc.1` label.
 
-A capability or profile claimed by one consumer only is proven by that consumer alone; the
-[release notes](releases/0.3.0.md) name which have one consumer. Anything that would change an
+Proof is recorded outside the tagged commit, on MedUI #36 and in the GitHub release, so that
+step 3 can tag the commit that was proven. A capability or profile claimed by one consumer only is
+proven by that consumer alone; the [release notes](releases/0.3.0.md) name which have one consumer. Anything that would change an
 outcome before step 3 cuts `rc.3` instead.
 
 ## Previous line: 0.2.0 (candidate)
