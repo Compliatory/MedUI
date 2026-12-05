@@ -8,6 +8,17 @@ A rejection case pins a full position — `line` and `column`, 1-based, columns 
 pinned position points at **the token that carries the violation**, and every consumer reproduces
 it as far as its declared `positions` precision goes (`spec/diagnostics.md`).
 
+## Compiled observables
+
+An accepted case may pin `expected.compiled` (MEDUI-DEC-009): the resolved `surface`, the
+compiled `nodes` and the selected `goldens`. `nodes` appears in `layout` and `safety` cases and is
+asserted for every consumer claiming `layout`; `goldens` appears in `safety` cases and is asserted
+for every consumer claiming `safety`. Nodes are listed in an order a conforming consumer may
+produce; only the relative order of overlapping nodes is compared. A case that pins neither member
+still asserts acceptance only. The validator checks that pinned observables are internally
+consistent — known kinds, unique ids, rectangles inside the pinned surface, backgrounds under what
+they overlap, goldens in node order with canonical checks — not that any consumer produces them.
+
 ## Registered-code coverage
 
 Every registered `MEDUI-E###` should have at least one case once it is mechanically expressible.

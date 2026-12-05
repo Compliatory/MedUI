@@ -104,3 +104,22 @@ only where the schema made `requirement` optional and the annotation made it req
 
 Compiled output is a flat, locale-free sequence of nodes with absolute rectangles and a finite
 draw budget. Implementation-specific output fields beyond these shared semantics are permitted.
+
+## Compiled observables
+
+MEDUI-DEC-009 makes the compiled screen observable in conformance cases through
+`expected.compiled`:
+
+- **Nodes.** Each compiled node has an `id`, a `kind` and an integer half-open rectangle
+  `[x, y, width, height]` in authored surface pixels. The kind is the component name from the
+  table above; a container's `background` produces a node of kind `Panel`, named
+  `<container id>-background`, with the container's rectangle. `Panel` is a compiled kind only.
+- **Order.** Node order is paint order and reverse node order is hit order. It is compared only
+  between nodes whose rectangles share a pixel. A background precedes every node it overlaps, even a
+  positioned node written before its container; no other overlap is accepted.
+- **Goldens.** Each golden lists a node, in node order, and its checks de-duplicated in the order
+  `Bounds`, `ColorHash`.
+
+A consumer claiming `layout` reproduces `nodes` exactly (ids, kinds, rectangles and the relative
+order of overlapping nodes); a consumer claiming `safety` reproduces `goldens` exactly. Both hold
+wherever the member appears.

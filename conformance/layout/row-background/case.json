@@ -1,0 +1,25 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-ROW-BACKGROUND",
+  "phase": "layout",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": ["Theme.Colors.TopbarBackground", "Theme.Colors.Title", "Theme.Colors.Nominal"],
+    "textPackages": [
+      { "locale": "en-US", "keys": ["STR-HEADING"] }
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [320, 200],
+      "nodes": [
+        { "id": "topbar-background", "kind": "Panel", "rect": [0, 0, 320, 48] },
+        { "id": "heading", "kind": "Label", "rect": [0, 0, 101, 48] },
+        { "id": "strip", "kind": "VulkanViewport", "rect": [113, 0, 97, 48] },
+        { "id": "spark", "kind": "SignalTrace", "rect": [222, 0, 97, 24] },
+        { "id": "body", "kind": "VulkanViewport", "rect": [0, 58, 320, 142] }
+      ]
+    }
+  }
+}

@@ -21,6 +21,11 @@ CODE = re.compile(r"MEDUI-E[0-9]{3}\Z")
 # the consumer manifest's `version` field, never in this file, so a pre-release suffix here is an
 # error rather than an accepted shape.
 VERSION_SHAPE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\Z")
+CONSTRUCT_ROW = re.compile(r"^\|\s*`([A-Z][A-Za-z]*)`\s*\|", re.MULTILINE)
+# The compiled kind of a synthesized container background (MEDUI-DEC-009). It is not authorable.
+BACKGROUND_KIND = "Panel"
+# Golden checks are reported de-duplicated, in this canonical order (MEDUI-DEC-009).
+CHECK_ORDER = ["Bounds", "ColorHash"]
 REGISTRY_ROW = re.compile(r"\|\s*`(MEDUI-E[0-9]{3})`\s*\|\s*([a-z]+)\s*\|")
 
 # Diagnostics registered as of the 0.1 baseline. MEDUI-DEC-005 fixes a code's meaning and forbids
@@ -54,6 +59,62 @@ def load_json(path: Path):
 
 def is_int(value: object) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def overlaps(a: list[int], b: list[int]) -> bool:
+    """Half-open rectangles [x, y, width, height] share at least one pixel."""
+    return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+
+
+def check_compiled(case: dict, kinds: set[str]) -> None:
+    """Checks the internal consistency of a case's compiled observables (MEDUI-DEC-009)."""
+    name = case["id"]
+    expected = case["expected"]
+    compiled = expected["compiled"]
+    if not expected["valid"] or expected["diagnostics"]:
+        fail(f"{name} pins compiled observables for a source it does not accept")
+    if not compiled:
+        fail(f"{name} has an empty compiled member")
+    if "nodes" in compiled and case["phase"] not in ("layout", "safety"):
+        fail(f"{name} pins compiled nodes outside the layout or safety phase")
+    if "goldens" in compiled and case["phase"] != "safety":
+        fail(f"{name} pins goldens outside the safety phase")
+    surface = compiled.get("surface")
+    order = {}
+    for node in compiled.get("nodes", []):
+        if node["id"] in order:
+            fail(f"{name} lists compiled node {node['id']!r} twice")
+        order[node["id"]] = len(order)
+        if node["kind"] not in kinds:
+            fail(f"{name} node {node['id']!r} has an unknown kind {node['kind']!r}")
+        if (node["kind"] == BACKGROUND_KIND) != node["id"].endswith("-background"):
+            fail(f"{name} node {node['id']!r}: only a background is named <id>-background")
+        x, y, width, height = node["rect"]
+        if width == 0 or height == 0:
+            fail(f"{name} node {node['id']!r} has an empty rectangle")
+        if surface and (x + width > surface[0] or y + height > surface[1]):
+            fail(f"{name} node {node['id']!r} lies outside the pinned surface")
+    nodes = compiled.get("nodes", [])
+    for first, a in enumerate(nodes):
+        for b in nodes[first + 1:]:
+            if not overlaps(a["rect"], b["rect"]):
+                continue
+            # The relative order of overlapping nodes is the observable paint and hit order: a
+            # background lies under what it overlaps, and nothing else may overlap.
+            if b["kind"] == BACKGROUND_KIND or a["kind"] != BACKGROUND_KIND:
+                fail(f"{name} lists {a['id']!r} and {b['id']!r} overlapping in an order the "
+                     "contract does not allow")
+    previous = -1
+    for golden in compiled.get("goldens", []):
+        if golden["checks"] != [check for check in CHECK_ORDER if check in golden["checks"]]:
+            fail(f"{name} golden {golden['node']!r} checks are not in canonical order")
+        if "nodes" in compiled:
+            if golden["node"] not in order or order[golden["node"]] <= previous:
+                fail(f"{name} golden {golden['node']!r} is unknown or out of node order")
+            previous = order[golden["node"]]
+    goldens = [golden["node"] for golden in compiled.get("goldens", [])]
+    if len(goldens) != len(set(goldens)):
+        fail(f"{name} lists a golden node twice")
 
 
 def main() -> None:
@@ -119,6 +180,14 @@ def main() -> None:
     expected_keys = set(case_schema["properties"]["expected"]["properties"])
     expected_required = set(case_schema["properties"]["expected"]["required"])
 
+    # The component dictionary is the first table of spec/component-model.md (MEDUI-DEC-009 kinds).
+    model_text = (ROOT / "spec/component-model.md").read_text(encoding="utf-8")
+    dictionary_table = model_text.split("| Construct |", 1)[1].split("\n\n", 1)[0]
+    components = set(CONSTRUCT_ROW.findall(dictionary_table))
+    if not components or BACKGROUND_KIND in components:
+        fail("spec/component-model.md has no construct table, or authors the background kind")
+    compiled_kinds = components | {BACKGROUND_KIND}
+
     aliases = load_json(ROOT / "compat/mdx-e-aliases-v0.1.json")["aliases"]
     if not set(aliases.values()) <= known_codes:
         fail("an MDX-E alias points outside the canonical diagnostic registry")
@@ -174,6 +243,9 @@ def main() -> None:
                     or len(keys) != len(set(keys))):
                 fail(f"{case['id']} has an invalid or duplicate locale/key")
             locales.add(locale)
+        problems = validate(case, schemas["case"])
+        if problems:
+            fail(f"{rel}: {'; '.join(problems)}")
         expected = case["expected"]
         if not isinstance(expected, dict):
             fail(f"{case['id']} expected is not a JSON object")
@@ -198,6 +270,8 @@ def main() -> None:
                     f"is registered under {registered_phase}"
                 )
             asserted_codes.add(diagnostic["code"])
+        if "compiled" in expected:
+            check_compiled(case, compiled_kinds)
 
     uncovered = sorted(known_codes - asserted_codes)
     if uncovered:

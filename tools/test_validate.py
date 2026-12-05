@@ -72,6 +72,43 @@ class RepositoryValidationTests(unittest.TestCase):
                      lambda registry: registry["profiles"][0].pop("status"))
         self.assert_rejected("invalid profile registration members")
 
+    def test_compiled_nodes_on_a_rejected_case(self):
+        self.rewrite("conformance/layout/surface-exceeded/case.json", lambda case:
+                     case["expected"].update(compiled={"nodes": []}))
+        self.assert_rejected("does not accept")
+
+    def test_compiled_unknown_kind(self):
+        self.rewrite("conformance/layout/row-background/case.json", lambda case:
+                     case["expected"]["compiled"]["nodes"][1].update(kind="Paragraph"))
+        self.assert_rejected("unknown kind 'Paragraph'")
+
+    def test_compiled_background_after_overlapping_node(self):
+        def swap(case):
+            nodes = case["expected"]["compiled"]["nodes"]
+            nodes[0], nodes[1] = nodes[1], nodes[0]
+        self.rewrite("conformance/layout/positioned-over-row-background/case.json", swap)
+        self.assert_rejected("in an order the contract does not allow")
+
+    def test_compiled_golden_checks_out_of_order(self):
+        self.rewrite("conformance/safety/golden-selection/case.json", lambda case:
+                     case["expected"]["compiled"]["goldens"][0].update(checks=["ColorHash", "Bounds"]))
+        self.assert_rejected("not in canonical order")
+
+    def test_compiled_golden_for_unknown_node(self):
+        self.rewrite("conformance/safety/golden-selection/case.json", lambda case:
+                     case["expected"]["compiled"]["goldens"][0].update(node="missing"))
+        self.assert_rejected("unknown or out of node order")
+
+    def test_compiled_goldens_outside_safety(self):
+        self.rewrite("conformance/layout/vertical-fill-flow/case.json", lambda case:
+                     case["expected"]["compiled"].update(goldens=[{"node": "title", "checks": ["Bounds"]}]))
+        self.assert_rejected("goldens outside the safety phase")
+
+    def test_compiled_rect_outside_surface(self):
+        self.rewrite("conformance/layout/vertical-fill-flow/case.json", lambda case:
+                     case["expected"]["compiled"]["nodes"][0].update(rect=[16, 16, 400, 41]))
+        self.assert_rejected("outside the pinned surface")
+
     def test_rendered_identity_names_the_exercised_check(self):
         for field in ("captureIdentity", "baselineIdentity"):
             with self.subTest(field=field):
