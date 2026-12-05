@@ -1,0 +1,42 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-EMPTY-ROW",
+  "phase": "layout",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.Neutral"
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [
+        200,
+        100
+      ],
+      "nodes": [
+        {
+          "id": "bar-background",
+          "kind": "Panel",
+          "rect": [
+            0,
+            0,
+            200,
+            20
+          ]
+        },
+        {
+          "id": "scene",
+          "kind": "VulkanViewport",
+          "rect": [
+            0,
+            30,
+            200,
+            70
+          ]
+        }
+      ]
+    }
+  }
+}

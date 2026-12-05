@@ -1,0 +1,15 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-EMPTY-STREAM-SOURCE",
+  "phase": "semantics",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E033",
+        "line": 7,
+        "column": 24
+      }
+    ]
+  }
+}

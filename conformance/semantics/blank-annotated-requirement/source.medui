@@ -1,0 +1,13 @@
+Screen BlankRequirement {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    @safety_critical(cv_check: [Bounds])
+    Button {
+        id: action;
+        width: 120px;
+        height: 40px;
+        label: t("STR-ACTION");
+        color: Theme.Colors.PrimaryAction;
+        source: "ACTION";
+        requirement: "  ";
+    }
+}

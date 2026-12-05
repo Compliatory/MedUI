@@ -1,0 +1,24 @@
+Screen NoCheck {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    @safety_critical
+    CriticalButton {
+        id: bare;
+        requirement: "REQ-AW-001";
+        width: 120px;
+        height: 40px;
+        label: t("STR-HALT");
+        color: Theme.Colors.Fault;
+        on_press: TriggerHalt;
+    }
+    @safety_critical(cv_check: [])
+    CriticalButton {
+        id: listed;
+        requirement: "REQ-AW-001";
+        width: 120px;
+        height: 40px;
+        label: t("STR-HALT");
+        color: Theme.Colors.Fault;
+        on_press: TriggerHalt;
+    }
+}

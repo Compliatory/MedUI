@@ -1,0 +1,4 @@
+Screen Empty {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+}

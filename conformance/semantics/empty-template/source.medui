@@ -1,0 +1,12 @@
+Screen EmptyTemplate {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    NumericDisplay {
+        id: reading;
+        width: 120px;
+        height: 40px;
+        requirement: "REQ-ET-001";
+        template: "";
+        source: "READING";
+        color: Theme.Colors.Title;
+    }
+}
