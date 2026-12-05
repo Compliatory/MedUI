@@ -29,9 +29,16 @@ def ratio(foreground, layers):
     return (high + 0.05) / (low + 0.05)
 
 
+def is_color(value):
+    return (isinstance(value, list) and len(value) == 4
+            and all(type(c) in (int, float) and 0 <= c <= 1 for c in value))
+
+
 def evaluate(inputs):
     layers = inputs["layers"]
-    if not layers or layers[0][3] != 1:
+    colors = list(layers) + [inputs[k] for k in ("foreground",) if k in inputs]
+    colors += [state[k] for state in inputs.get("states", []) for k in ("face", "label")]
+    if not all(map(is_color, colors)) or not layers or layers[0][3] != 1:
         return {"valid": False}, []
     if inputs["operation"] == "contrast":
         value = ratio(inputs["foreground"], layers)

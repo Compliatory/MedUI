@@ -347,7 +347,9 @@ logical view of a package (`schemas/theme.schema.json`); no package bytes or dev
 
 The minimum contrast a claiming product meets (MEDUI-DEC-016). Colours are logical theme values:
 straight-alpha RGBA, each channel in `[0, 1]`, in the sRGB encoding. Token values and appearance
-stay product data. `layers` lists what lies behind the text, bottom first.
+stay product data. `layers` lists what lies behind the text, bottom first. A colour, in any member,
+that is not exactly four numbers each within `[0, 1]` makes the whole operation `valid:false`;
+nothing is clamped.
 
 - **L01 — contrast.** Composite the layers in order, each over the result below, as
   `alpha*top + (1 − alpha)*below` per encoded channel; composite the foreground over that ground

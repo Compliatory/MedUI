@@ -1,0 +1,77 @@
+{
+  "id": "MEDUI-PROFILE-CASE-LEGIBILITY-BUTTON-ORDER",
+  "profile": {
+    "id": "MEDUI-PROFILE-LEGIBILITY",
+    "version": 1
+  },
+  "rules": [
+    "L03"
+  ],
+  "description": "failing states keep their input order",
+  "inputs": {
+    "operation": "button-legibility",
+    "layers": [
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "states": [
+      {
+        "state": "pressed",
+        "face": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "label": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "state": "focused",
+        "face": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "label": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "state": "resting",
+        "face": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "label": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "pass": false,
+    "failing": [
+      "pressed",
+      "resting"
+    ]
+  }
+}
