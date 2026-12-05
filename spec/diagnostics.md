@@ -31,7 +31,9 @@ Each violation is reported once, with one code (MEDUI-DEC-015). A field that is 
 value is refused is present, so no missing-field finding is added and no later check reads the
 value. A field the component does not define is `MEDUI-E013` and does not stand for the field the
 author may have meant: if a required field is then absent, that is a second violation and
-`MEDUI-E012` is reported too. Findings of one case are compared as a set.
+`MEDUI-E012` is reported too. Findings of one case are compared as a multiset, in any
+order, after the declared position precision is applied: two violations with the same code are two
+findings, even when their reported positions are equal.
 
 | Code | Phase | Meaning |
 |---|---|---|
