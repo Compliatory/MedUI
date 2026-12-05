@@ -11,6 +11,7 @@
   "inputs": {
     "operation": "load-theme",
     "product": {
+      "name": "synthetic",
       "shipped": [
         "Default",
         "Dark"

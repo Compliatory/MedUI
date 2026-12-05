@@ -316,15 +316,16 @@ each such comparison.
 ## MEDUI-PROFILE-THEMES, version 1
 
 Logical observations of theme loading and selection (MEDUI-DEC-013, `spec/themes.md`). Inputs are
-the product's declaration — shipped theme names, extra colour tokens and stroke ceiling — and the
+the product's declaration — its name, shipped theme names, extra colour tokens and stroke
+ceiling — and the
 logical view of a package (`schemas/theme.schema.json`); no package bytes or device API are involved.
 
 - **T01 — load.** `load-theme` accepts a package only if it is a valid logical view, satisfies the
-  rules of `spec/themes.md`, names a theme the product ships, defines exactly the ten colour
+  rules of `spec/themes.md`, belongs to the loading product, names a theme the product ships, defines exactly the ten colour
   tokens and the product's own, records exactly the product's stroke ceiling, and lists the digest
   of the screen being loaded. Otherwise it returns `valid:false`
   and nothing of the package is used, with one `reason`, checked in this order: `invalid-package`
-  (the view or a rule of `spec/themes.md` fails), `not-shipped`, `token-mismatch`,
+  (the view or a rule of `spec/themes.md` fails), `other-product`, `not-shipped`, `token-mismatch`,
   `ceiling-mismatch`, `screen-not-listed`.
 - **T02 — selection.** `select-theme` takes the shipped names, the current theme, a requested
   index and the frame during which the request arrives. An index outside the closed set

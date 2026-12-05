@@ -79,6 +79,7 @@ All fail closed, with a typed error and no substitution:
 | Condition | When | Pinned by |
 |---|---|---|
 | name outside the closed set, or an index that does not belong to the name | bake, load, selection | `theme-unknown-name`, `theme-index-mismatch`, `theme-index-outside-set`, `theme-select-outside-set`, `theme-select-negative` |
+| a package whose `product` is not the loading product | load | `theme-load-other-product` |
 | a name in the set that the product does not ship | load, selection | `theme-load-not-shipped`, `theme-select-not-shipped` |
 | package bytes do not match their recorded digest | load | — |
 | a token of a varying family missing, duplicated or not declared by the product; typography or spacing in a theme | bake and load | `theme-missing-token`, `theme-malformed-token`, `theme-missing-radius-step`, `theme-unknown-stroke-step`, `theme-typography-in-theme`, `theme-spacing-in-theme`, `theme-load-undeclared-token`, `theme-load-missing-product-token` |
