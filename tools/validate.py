@@ -24,6 +24,9 @@ VERSION_SHAPE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\Z")
 CONSTRUCT_ROW = re.compile(r"^\|\s*`([A-Z][A-Za-z]*)`\s*\|", re.MULTILINE)
 # The compiled kind of a synthesized container background (MEDUI-DEC-009). It is not authorable.
 BACKGROUND_KIND = "Panel"
+# Unknown-name rejections use names no release defines and no manifest may declare (MEDUI-DEC-010).
+UNKNOWN_NAME_CODES = {"MEDUI-E011", "MEDUI-E013", "MEDUI-E034"}
+RESERVED_PREFIXES = ("Zz", "zz")
 # Containers are flattened during compilation: they are never compiled nodes themselves.
 CONTAINERS = {"Row"}
 # Golden checks are reported de-duplicated, in this canonical order (MEDUI-DEC-009).
@@ -86,6 +89,15 @@ def dictionary_entries(model_text: str) -> set[str]:
         component = cells[1] or component
         entries.add(f"{component}.{field}={cells[2]}")
     return entries
+
+
+def token_at(source: Path, line: int, column: int) -> str:
+    """The identifier starting at a 1-based line and UTF-8 byte column of a fixture."""
+    lines = source.read_bytes().split(b"\n")
+    if not 1 <= line <= len(lines):
+        return ""
+    match = re.match(rb"[A-Za-z0-9_-]*", lines[line - 1][column - 1:] if column >= 1 else b"")
+    return match.group().decode("ascii")
 
 
 def overlaps(a: list[int], b: list[int]) -> bool:
@@ -298,6 +310,11 @@ def main() -> None:
                     f"is registered under {registered_phase}"
                 )
             asserted_codes.add(diagnostic["code"])
+            if diagnostic["code"] in UNKNOWN_NAME_CODES:
+                token = token_at(source, diagnostic["line"], diagnostic["column"])
+                if not token.startswith(RESERVED_PREFIXES) and token != BACKGROUND_KIND:
+                    fail(f"{case['id']} expects {diagnostic['code']} for {token!r}, which is not a "
+                         "reserved unknown name (MEDUI-DEC-010)")
         if "compiled" in expected:
             check_compiled(case, compiled_kinds, source)
 

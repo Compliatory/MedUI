@@ -88,7 +88,7 @@
         "properties": {
           "entry": {
             "type": "string",
-            "pattern": "^(?:[A-Z][A-Za-z0-9]*(?:\\.[a-z][a-z0-9_]*(?:=[A-Z][A-Za-z0-9]*)?)?|(?!MEDUI-)[A-Z][A-Z0-9]*-X[0-9]{3})$"
+            "pattern": "^(?!MEDUI-)(?!Zz|zz)[A-Za-z][A-Za-z0-9_-]*(?:\\.(?!Zz|zz)[A-Za-z][A-Za-z0-9_-]*(?:=(?!Zz|zz)[A-Za-z][A-Za-z0-9_-]*)?)?$"
           },
           "proposal": {
             "type": "string",

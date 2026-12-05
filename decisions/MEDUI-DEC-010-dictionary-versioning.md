@@ -25,38 +25,40 @@ extension from drift.
    declared, is refused with the code an unknown name of its kind already gets: `MEDUI-E011`
    (component), `MEDUI-E013` (field), `MEDUI-E034` (closed-set member). There is no "newer
    contract" code, no acceptance because a newer release defines it, and no downgrade to a warning.
-   `semantics/undeclared-row-align` and `semantics/undeclared-clock-format` pin two such names a
-   consumer might accept locally; `semantics/authored-panel` pins the reserved kind.
+   The existing unknown-name cases pin exactly this refusal, using reserved names (item 4).
 3. **`local_extensions`** is an optional, non-empty manifest array of `{entry, proposal}` in which
    no `entry` appears twice:
    - `entry` is `Component`, `Component.field`, `Component.field=Member`, or an
      implementation-local diagnostic code in a consumer-owned namespace (`MDUX-X001`,
-     `TRUSTSC-X008`). A local code never uses the `MEDUI-` namespace.
+     `TRUSTSC-X008`). Each segment is a language identifier. A local code never uses the
+     `MEDUI-` namespace.
    - `proposal` is the issue, pull request (`https://github.com/Compliatory/MedUI/issues/N` or
      `/pull/N`) or `MEDUI-DEC-NNN` record in this repository that proposes the entry. It is not
      required to be open: a rejected proposal stays a valid reference for an entry a consumer has
      not yet removed.
    - An entry the pinned commit defines, including the reserved `Panel`, is an error.
-4. **No claim.** A declared extension is implementation-local and no part of any capability or
+4. **Reserved unknown names.** Identifiers beginning with `Zz` or `zz` are never defined by any
+   release and never declared as extensions. Every case expecting an unknown-name code
+   (`MEDUI-E011`, `MEDUI-E013`, `MEDUI-E034`) names a reserved identifier, or the reserved compiled
+   kind `Panel`; the repository validator enforces this. Neither a later release nor a consumer's
+   declaration can therefore turn a correct rejection into a failure, and the existing cases were
+   repointed (`ZzMystery`, `zz_colour`, `ZzHHMM`, `ZzStop`) without changing an outcome.
+5. **No claim.** A declared extension is implementation-local and no part of any capability or
    profile claim. A harness runs every pinned case unchanged and reports the declared set beside
    its result; a screen that uses an extension is outside the guarantee that two consumers at one
-   pin agree. The one exception: a rejection case whose expected diagnostic is the unknown-name
-   code for a name the consumer declares (for example `semantics/undeclared-clock-format` when
-   `Clock.format=TimeMinutes` is declared) is **not applicable** to that consumer. The harness
-   reports it as not applicable, naming the declaration, and counts it neither as passed nor as
-   failed. Every other case, including other diagnostics in the same source, still applies, and
-   the reserved `Panel` cannot be declared, so `semantics/authored-panel` always applies.
-5. **Promotion.** The re-pin to a commit that defines an extension removes its manifest row in
+   pin agree.
+6. **Promotion.** The re-pin to a commit that defines an extension removes its manifest row in
    the same change; leaving it is the error of item 3.
-6. **Dictionary comparison** is recommended, not required: a consumer claiming `semantics` should
+7. **Dictionary comparison** is recommended, not required: a consumer claiming `semantics` should
    show that its accepted dictionary equals the pinned tables once declared extensions are
    removed. It becomes a rule only with a machine-readable dictionary.
 
 ## Consequences
 
 `schemas/consumer-manifest.schema.json` gains `local_extensions`. The repository validator checks
-the "defined by the pin" rule on contract cases, because a schema does not know the dictionary;
-a consumer harness checks it against its pinned commit. Array of tables in TOML is written as
+the "defined by the pin" and repeated-entry rules on contract cases, because a schema does not know
+the dictionary; a contract case's manifest is read as pinned to the commit that contains it. A
+consumer harness checks the same rules against its own pinned commit. Array of tables in TOML is written as
 inline tables, `local_extensions = [{ entry = "Column", proposal = "…/issues/32" }]`, as `profiles`
 already is.
 

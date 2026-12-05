@@ -120,12 +120,12 @@ local_extensions = [
 ```
 
 An entry is `Component`, `Component.field`, `Component.field=Member`, or a local diagnostic code
-in a consumer-owned namespace — never `MEDUI-`. An entry the pinned commit defines, or the
+in a consumer-owned namespace — never `MEDUI-`; each segment is a language identifier. An entry the pinned commit defines, or the
 reserved compiled kind `Panel`, is an error, so the re-pin that defines an extension removes its
 row. Declared extensions are no part of any capability or profile claim: a harness runs every
-pinned case unchanged and reports the declared set beside the result. A rejection case expecting
-the unknown-name code for a name the consumer declares is reported as not applicable, naming the
-declaration, and counts neither as passed nor as failed.
+pinned case unchanged and reports the declared set beside the result. Identifiers beginning with
+`Zz` or `zz` are reserved for unknown-name cases: no release defines them and no manifest may
+declare them, so a declaration never conflicts with a pinned rejection.
 
 `positions` declares the diagnostic position precision defined by `spec/diagnostics.md`. A phase
 claimed at reduced precision is still claimed, and counts for the rule above: a candidate commit
