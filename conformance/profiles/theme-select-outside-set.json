@@ -1,0 +1,26 @@
+{
+  "id": "MEDUI-PROFILE-CASE-THEME-SELECT-OUTSIDE-SET",
+  "profile": {
+    "id": "MEDUI-PROFILE-THEMES",
+    "version": 1
+  },
+  "rules": [
+    "T02"
+  ],
+  "description": "an index outside the closed set is refused and the current theme stays",
+  "inputs": {
+    "operation": "select-theme",
+    "shipped": [
+      "Default",
+      "Dark"
+    ],
+    "current": "Dark",
+    "request": 5,
+    "frame": 7
+  },
+  "expected": {
+    "theme": "Dark",
+    "refused": true,
+    "reason": "outside-set"
+  }
+}

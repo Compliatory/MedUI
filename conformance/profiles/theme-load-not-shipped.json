@@ -1,0 +1,113 @@
+{
+  "id": "MEDUI-PROFILE-CASE-THEME-LOAD-NOT-SHIPPED",
+  "profile": {
+    "id": "MEDUI-PROFILE-THEMES",
+    "version": 1
+  },
+  "rules": [
+    "T01"
+  ],
+  "description": "a valid package for a theme the product does not ship is refused",
+  "inputs": {
+    "operation": "load-theme",
+    "product": {
+      "name": "synthetic",
+      "shipped": [
+        "Default",
+        "Dark"
+      ],
+      "strokeCeiling": 4,
+      "colorTokens": []
+    },
+    "package": {
+      "theme": {
+        "name": "Night",
+        "index": 4
+      },
+      "product": "synthetic",
+      "colors": {
+        "TopbarBackground": [
+          0.06,
+          0.09,
+          0.16,
+          1.0
+        ],
+        "Title": [
+          0.94,
+          0.96,
+          1.0,
+          1.0
+        ],
+        "ScoreDigits": [
+          0.98,
+          0.98,
+          0.98,
+          1.0
+        ],
+        "Nominal": [
+          0.2,
+          0.8,
+          0.4,
+          1.0
+        ],
+        "Alert": [
+          1.0,
+          0.75,
+          0.2,
+          1.0
+        ],
+        "Fault": [
+          1.0,
+          0.42,
+          0.38,
+          1.0
+        ],
+        "Neutral": [
+          0.6,
+          0.62,
+          0.66,
+          1.0
+        ],
+        "PrimaryAction": [
+          0.14,
+          0.4,
+          0.8,
+          1.0
+        ],
+        "Background": [
+          0.12,
+          0.18,
+          0.35,
+          1.0
+        ],
+        "Text": [
+          0.97,
+          0.98,
+          1.0,
+          1.0
+        ]
+      },
+      "radius": {
+        "None": 0,
+        "Small": 4,
+        "Medium": 8,
+        "Large": 16
+      },
+      "stroke": {
+        "None": 0,
+        "Thin": 1,
+        "Medium": 2,
+        "Thick": 4
+      },
+      "strokeCeiling": 4,
+      "screens": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ]
+    },
+    "screen": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "expected": {
+    "valid": false,
+    "reason": "not-shipped"
+  }
+}

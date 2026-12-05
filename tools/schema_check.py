@@ -43,6 +43,8 @@ def check_schema(schema, root=None):
             check_schema(child, root)
     if "items" in schema:
         check_schema(schema["items"], root)
+    if isinstance(schema.get("additionalProperties"), dict):
+        check_schema(schema["additionalProperties"], root)
     for child in schema.get("anyOf", []):
         check_schema(child, root)
 
@@ -93,6 +95,7 @@ def errors(value, schema, root=None, path="$"):
         "null": value is None,
         "integer": (isinstance(value, (int, float)) and not isinstance(value, bool)
                     and value == int(value)),
+        "number": isinstance(value, (int, float)) and not isinstance(value, bool),
     }
     if kind is not None and kind not in types:
         raise ValueError(f"unsupported schema type: {kind}")
@@ -107,9 +110,12 @@ def errors(value, schema, root=None, path="$"):
         for key in schema.get("required", []):
             if key not in value:
                 result.append(f"{path}: missing {key}")
-        if schema.get("additionalProperties") is False:
-            for key in value.keys() - properties.keys():
+        additional = schema.get("additionalProperties")
+        for key in sorted(value.keys() - properties.keys()):
+            if additional is False:
                 result.append(f"{path}: unknown {key}")
+            elif isinstance(additional, dict):
+                result.extend(errors(value[key], additional, root, f"{path}.{key}"))
         for key in value.keys() & properties.keys():
             result.extend(errors(value[key], properties[key], root, f"{path}.{key}"))
     if isinstance(value, list):

@@ -12,3 +12,4 @@
 - [MEDUI-DEC-010](MEDUI-DEC-010-dictionary-versioning.md)
 - [MEDUI-DEC-011](MEDUI-DEC-011-layout-containers.md)
 - [MEDUI-DEC-012](MEDUI-DEC-012-multi-line-static-text.md)
+- [MEDUI-DEC-013](MEDUI-DEC-013-themes-and-token-families.md)

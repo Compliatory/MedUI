@@ -61,6 +61,15 @@
       "rules": [
         "P03"
       ]
+    },
+    {
+      "id": "MEDUI-PROFILE-THEMES",
+      "version": 1,
+      "status": "candidate",
+      "rules": [
+        "T01",
+        "T02"
+      ]
     }
   ]
 }
