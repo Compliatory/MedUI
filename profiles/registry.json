@@ -70,6 +70,16 @@
         "T01",
         "T02"
       ]
+    },
+    {
+      "id": "MEDUI-PROFILE-LEGIBILITY",
+      "version": 1,
+      "status": "candidate",
+      "rules": [
+        "L01",
+        "L02",
+        "L03"
+      ]
     }
   ]
 }

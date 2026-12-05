@@ -63,7 +63,8 @@
               "MEDUI-PROFILE-BINDING",
               "MEDUI-PROFILE-PRESENTATION",
               "MEDUI-PROFILE-PIXELS",
-              "MEDUI-PROFILE-THEMES"
+              "MEDUI-PROFILE-THEMES",
+              "MEDUI-PROFILE-LEGIBILITY"
             ]
           },
           "version": {

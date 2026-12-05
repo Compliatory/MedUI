@@ -32,7 +32,8 @@
             "MEDUI-PROFILE-BINDING",
             "MEDUI-PROFILE-PRESENTATION",
             "MEDUI-PROFILE-PIXELS",
-            "MEDUI-PROFILE-THEMES"
+            "MEDUI-PROFILE-THEMES",
+            "MEDUI-PROFILE-LEGIBILITY"
           ]
         },
         "version": {
@@ -65,7 +66,10 @@
           "P02",
           "P03",
           "T01",
-          "T02"
+          "T02",
+          "L01",
+          "L02",
+          "L03"
         ]
       },
       "minItems": 1,
@@ -94,7 +98,9 @@
             "pixels",
             "present",
             "load-theme",
-            "select-theme"
+            "select-theme",
+            "contrast",
+            "button-legibility"
           ]
         }
       }
