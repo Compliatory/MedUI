@@ -79,7 +79,8 @@ def dictionary_entries(model_text: str) -> set[str]:
         component = cells[0].strip("`")
         entries.add(component)
         for cell in cells[1:]:
-            entries.update(f"{component}.{field}" for field in re.findall(r"`([a-z_]+)`", cell))
+            entries.update(f"{component}.{field}"
+                           for field in re.findall(r"`([A-Za-z][A-Za-z0-9_-]*)`", cell))
     closed = model_text.split("### Closed named values", 1)[1].split("| Field |", 1)[1]
     closed = closed.split("\n\n", 1)[0]
     field = component = None
@@ -227,6 +228,11 @@ def main() -> None:
              "or lacks a container")
     compiled_kinds = (components - CONTAINERS) | {BACKGROUND_KIND}
     defined_entries = dictionary_entries(model_text)
+    reserved = sorted(entry for entry in defined_entries
+                      if any(part.startswith(RESERVED_PREFIXES)
+                             for part in re.split(r"[.=]", entry)))
+    if reserved:
+        fail(f"the dictionary defines reserved unknown names: {reserved}")
 
     aliases = load_json(ROOT / "compat/mdx-e-aliases-v0.1.json")["aliases"]
     if not set(aliases.values()) <= known_codes:
