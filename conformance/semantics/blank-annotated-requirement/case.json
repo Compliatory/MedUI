@@ -1,0 +1,28 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-BLANK-ANNOTATED-REQUIREMENT",
+  "phase": "semantics",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.PrimaryAction"
+    ],
+    "textPackages": [
+      {
+        "locale": "en-US",
+        "keys": [
+          "STR-ACTION"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E033",
+        "line": 11,
+        "column": 22
+      }
+    ]
+  }
+}

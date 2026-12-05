@@ -1,0 +1,28 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-EMPTY-REQUIREMENT",
+  "phase": "semantics",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": [
+      "Theme.Colors.Fault"
+    ],
+    "textPackages": [
+      {
+        "locale": "en-US",
+        "keys": [
+          "STR-HALT"
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E033",
+        "line": 5,
+        "column": 22
+      }
+    ]
+  }
+}

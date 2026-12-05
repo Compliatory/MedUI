@@ -45,6 +45,10 @@ that syntactically valid value.
 | `charset` | named value, resolved against the implementation's baked charsets |
 | `max_length` | positive integer |
 
+A quoted string holds at least one character other than U+0009 to U+000D and U+0020; an empty or
+blank one is `MEDUI-E033` at the value (MEDUI-DEC-014). The field counts as present, so neither
+`MEDUI-E012` nor `MEDUI-E070` is also reported for it.
+
 ### Closed named values
 
 `format`, `on_press`, `align`, `distribute` and `valign` accept only the members below. A syntactically valid identifier that is not
@@ -101,8 +105,9 @@ container itself is never a compiled node.
   absolute surface coordinates, and must lie inside the container's box (`MEDUI-E051`).
 - **Sizes.** A top-level container takes `width: Fill` as the padded content width and is placed at
   its leading edge; a fixed width wider than the content box is `MEDUI-E052`. A `Row` below another
-  container has no `width`: it takes the width its parent offers. A `Column`, `Grid` or `Overlay`
-  may be empty.
+  container has no `width`: it takes the width its parent offers. Any container, `Row`
+  included, may be empty (MEDUI-DEC-014); an empty `Row` still takes its height and compiles its
+  background.
 
 ### Layout arithmetic
 
@@ -243,6 +248,10 @@ throughout:
 annotation **promotes `requirement` to required** on the node it annotates, whatever that
 component's own row says: a `Button` or `TextInput`, where `requirement` is otherwise optional,
 must carry one once annotated, and its absence reports `MEDUI-E070`.
+
+The check list may be empty or omitted: `@safety_critical` alone and
+`@safety_critical(cv_check: [])` select the node with a golden reference whose only check is
+`Bounds`, and promote `requirement` as any annotation does (MEDUI-DEC-014).
 
 `MEDUI-E070` is only ever the promotion failure. A component whose own row already requires
 `requirement` — `CriticalButton`, `NumericDisplay`, `StatusIndicator` — that omits it reports the

@@ -1,0 +1,11 @@
+Screen HeaderOrder {
+    Label {
+        id: title;
+        width: 120px;
+        height: 24px;
+        text: t("STR-TITLE");
+        color: Theme.Colors.Title;
+    }
+    surface: 200px, 100px;
+    layout: Vertical { spacing: 0px; padding: 4px; }
+}
