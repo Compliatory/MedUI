@@ -86,7 +86,7 @@ positions = "full"          # or "line-only", or "none"
 | `capabilities` | yes | a non-empty array drawn from `syntax`, `semantics`, `layout`, `safety`. |
 | `positions` | yes | exactly one of `full`, `line-only`, `none`. |
 | `profiles` | no | a non-empty, duplicate-free array of `{id, version}` claims from `profiles/registry.json`; omission claims no profiles. |
-| `local_extensions` | no | a non-empty, duplicate-free array of `{entry, proposal}` declaring dictionary entries accepted beyond the pin (MEDUI-DEC-010); omission declares none. |
+| `local_extensions` | no | a non-empty array of `{entry, proposal}`, no `entry` repeated, declaring dictionary entries accepted beyond the pin (MEDUI-DEC-010); omission declares none. |
 | `version` | no | a human-readable label for the pinned revision. |
 
 `commit` alone identifies the contract. `version` is informational: it records which release a pin
