@@ -120,7 +120,8 @@ local_extensions = [
 ```
 
 An entry is `Component`, `Component.field`, `Component.field=Member`, or a local diagnostic code
-in a consumer-owned namespace — never `MEDUI-`; each segment is a language identifier. An entry the pinned commit defines, or the
+in a consumer-owned namespace; each segment is a language identifier and no entry begins with
+`MEDUI-`. An entry the pinned commit defines, or the
 reserved compiled kind `Panel`, is an error, so the re-pin that defines an extension removes its
 row. Declared extensions are no part of any capability or profile claim: a harness runs every
 pinned case unchanged and reports the declared set beside the result. Identifiers beginning with
