@@ -31,6 +31,7 @@ Screen GoldenSelection {
         color: Theme.Colors.Fault;
         on_press: TriggerHalt;
     }
+    @safety_critical(cv_check: [Bounds])
     Button {
         id: ack;
         width: 120px;
@@ -39,6 +40,7 @@ Screen GoldenSelection {
         label: t("STR-ACK");
         color: Theme.Colors.PrimaryAction;
         source: "ACK";
+        requirement: "REQ-GS-004";
     }
     VulkanViewport {
         id: scene;

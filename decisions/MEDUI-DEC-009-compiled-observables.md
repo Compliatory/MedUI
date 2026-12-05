@@ -49,5 +49,6 @@ rectangles, and both pass `safety` while selecting different goldens.
 Compiled observables change what a `layout` or `safety` claim must match, so they start a minor
 release: 0.4.0, not 0.3.0. The first accepted cases cover a vertical flow with `Fill` and an unused
 remainder, a `Row` with spacing and a background, a positioned node over a later row's background,
-and golden selection across several kinds. These observables state meaning, not an encoding:
+and golden selection across several kinds, including a positioned node whose annotation repeats
+its automatic `Bounds`. These observables state meaning, not an encoding:
 MEDUI-DEC-003 still leaves artifact layout and bytes to each implementation.
