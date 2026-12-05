@@ -46,7 +46,10 @@ same budget, and `MEDUI-E050` has never had a case because the contract had no m
    already depends on baked font data.
 5. **Observations.** A layout case may supply `lineMetrics` (`advance`, `height`) and
    `textMeasurements` (`locale`, `key`, `width`, `lines`) as logical inputs, like `textPackages`:
-   a consumer claiming `layout` uses them instead of its own font measurement. Line-break vectors
+   a consumer claiming `layout` uses them instead of its own font measurement. Supplied
+   measurements cover every packaged key in every approved locale, so the worst case is fully
+   determined. They cover keyed text only: budgets of `Clock`, display templates and bounded
+   dynamic text keep their current status and are not pinned by this record. Line-break vectors
    in `conformance/text/` (`schemas/text-case.schema.json`) apply the rule to one string at one
    width, with per-scalar advances (default 1); every consumer claiming `layout` runs them.
 

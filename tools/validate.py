@@ -330,6 +330,10 @@ def main() -> None:
             measured.add(pair)
         if ("lineMetrics" in inputs) != ("textMeasurements" in inputs):
             fail(f"{case['id']} supplies text measurements and line metrics only together")
+        # Injected measurements replace a consumer's fonts, so they must be complete.
+        packaged = {(package["locale"], key) for package in text_packages for key in package["keys"]}
+        if "textMeasurements" in inputs and measured != packaged:
+            fail(f"{case['id']} does not measure every packaged key in every locale")
         expected = case["expected"]
         if not isinstance(expected, dict):
             fail(f"{case['id']} expected is not a JSON object")

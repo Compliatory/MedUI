@@ -29,7 +29,8 @@ consistency check of the vectors, not an implementation to share.
 
 Layout cases may supply `lineMetrics` and `textMeasurements` as logical inputs: a consumer uses
 them instead of measuring with its own fonts, so `MEDUI-E050` is reproducible without a shared
-font model.
+font model. Measurements must cover every packaged key in every locale. They describe keyed text
+only; clock, template and dynamic-text budgets have no font-independent case yet.
 
 ## Registered-code coverage
 

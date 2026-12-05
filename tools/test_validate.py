@@ -90,6 +90,11 @@ class RepositoryValidationTests(unittest.TestCase):
                          encoding="utf-8")
         self.assert_rejected("the dictionary defines reserved unknown names")
 
+    def test_incomplete_text_measurements(self):
+        self.rewrite("conformance/layout/text-budget-two-lines/case.json", lambda case:
+                     case["inputs"]["textMeasurements"].pop())
+        self.assert_rejected("does not measure every packaged key in every locale")
+
     def test_undocumented_rule(self):
         self.rewrite("profiles/registry.json",
                      lambda registry: registry["profiles"][0]["rules"].append("R99"))
