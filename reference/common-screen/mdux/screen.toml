@@ -1,0 +1,26 @@
+[package]
+id = "reference-screen"
+source = "ReferenceScreen.medui"
+surfaceWidth = 960
+surfaceHeight = 540
+
+[budget]
+maxVertices = 4096
+maxIndices = 6144
+maxCommands = 64
+
+[numericTemplates]
+names = ["TPL-SEDATION-INDEX"]
+renderings = ["##"]
+
+[dynamicText]
+names = ["AsciiText"]
+firstCodePoints = [32]
+lastCodePoints = [126]
+
+[text]
+fontPackage = "generated/font/reference-font/package.json"
+packages = ["generated/text/reference-en-us/package.json", "generated/text/reference-fr-fr/package.json", "generated/text/reference-vi-vn/package.json", "generated/text/reference-ru-ru/package.json"]
+
+[images]
+packages = ["generated/image/LOGO-ACME/package.json"]

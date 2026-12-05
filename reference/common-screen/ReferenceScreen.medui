@@ -1,0 +1,101 @@
+// The non-normative common reference screen: one source for every implementation, using only
+// constructs of the shared language contract (no local extension). See README.md beside this file.
+Screen ReferenceScreen {
+    layout: Vertical { spacing: 8px; padding: 8px; }
+    surface: 960px, 540px;
+
+    Row {
+        id: topbar;
+        height: 56px;
+        background: Theme.Colors.TopbarBackground;
+
+        Label {
+            id: screen-title;
+            width: 380px;
+            height: 48px;
+            text: t("STR-NS-TITLE");
+            color: Theme.Colors.Title;
+        }
+
+        Clock {
+            id: wall-clock;
+            width: 150px;
+            height: 48px;
+            format: TimeSeconds;
+        }
+
+        StatusIndicator {
+            id: monitor-status;
+            width: 200px;
+            height: 48px;
+            requirement: "REQ-REF-001";
+            source: "MONITOR_STATUS";
+            states: [t("STR-NS-NOMINAL"), t("STR-NS-ALERT"), t("STR-NS-FAULT")];
+            colors: [Theme.Colors.Nominal, Theme.Colors.Alert, Theme.Colors.Fault];
+        }
+
+        Image {
+            id: brand-mark;
+            width: 144px;
+            height: 48px;
+            source: img("LOGO-ACME");
+        }
+    }
+
+    @safety_critical(cv_check: [Bounds, ColorHash])
+    NumericDisplay {
+        id: index-value;
+        width: 944px;
+        height: 96px;
+        requirement: "REQ-REF-002";
+        template: "TPL-SEDATION-INDEX";
+        source: "SEDATION_INDEX";
+        color: Theme.Colors.ScoreDigits;
+    }
+
+    Row {
+        id: patient-bar;
+        height: 56px;
+        background: Theme.Colors.TopbarBackground;
+
+        Label {
+            id: patient-caption;
+            width: 200px;
+            height: 48px;
+            text: t("STR-NS-PATIENT-ID");
+            color: Theme.Colors.Title;
+        }
+
+        TextInput {
+            id: patient-id;
+            width: 320px;
+            height: 48px;
+            requirement: "REQ-REF-003";
+            source: "PATIENT_ID";
+            max_length: 16;
+            charset: AsciiText;
+            color: Theme.Colors.Title;
+        }
+    }
+
+    Button {
+        id: acknowledge;
+        width: 240px;
+        height: 56px;
+        requirement: "REQ-REF-004";
+        label: t("STR-NS-ACK");
+        color: Theme.Colors.PrimaryAction;
+        source: "ACK_BUTTON";
+    }
+
+    @safety_critical(cv_check: [Bounds, ColorHash])
+    CriticalButton {
+        id: critical-action;
+        requirement: "REQ-REF-005";
+        width: 240px;
+        height: 56px;
+        label: t("STR-NS-FAULT");
+        color: Theme.Colors.Fault;
+        on_press: NoOp;
+    }
+}

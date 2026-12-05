@@ -1,0 +1,5 @@
+toolchain_id = "trustsc-screen-baker-0.8.0"
+screen_id = "ReferenceScreen"
+source = "ReferenceScreen.medui"
+surface_width = 960
+surface_height = 540

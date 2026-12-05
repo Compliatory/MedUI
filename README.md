@@ -23,6 +23,7 @@ does not establish certification, regulatory compliance, or suitability for a pa
 - `schemas/` — machine-readable conformance and diagnostic schemas.
 - `conformance/` — portable cases grouped by compiler phase.
 - `authoring/` — implementation-neutral author guidance.
+- `reference/` — non-normative common reference screen; no claim depends on it.
 - `governance/` — versioning and the source-decision audit.
 - `compat/` — historical identifier migration maps.
 - `tools/validate.py` — dependency-free repository validator.

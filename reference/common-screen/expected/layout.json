@@ -1,0 +1,20 @@
+{
+ "surface": [960, 540],
+ "nodes": {
+  "topbar-background": [8, 8, 944, 56],
+  "patient-bar-background": [8, 176, 944, 56],
+  "screen-title": [8, 8, 380, 48],
+  "wall-clock": [388, 8, 150, 48],
+  "monitor-status": [538, 8, 200, 48],
+  "brand-mark": [738, 8, 144, 48],
+  "index-value": [8, 72, 944, 96],
+  "patient-caption": [8, 176, 200, 48],
+  "patient-id": [208, 176, 320, 48],
+  "acknowledge": [8, 240, 240, 56],
+  "critical-action": [8, 304, 240, 56]
+ },
+ "goldens": {
+  "index-value": {"bounds": [8, 72, 944, 96], "colorToken": "Theme.Colors.ScoreDigits", "cvChecks": ["Bounds", "ColorHash"], "textKey": null},
+  "critical-action": {"bounds": [8, 304, 240, 56], "colorToken": "Theme.Colors.Fault", "cvChecks": ["Bounds", "ColorHash"], "textKey": "STR-NS-FAULT"}
+ }
+}
