@@ -8,7 +8,16 @@ A contract change is accepted only after every implementation claiming the affec
 passes the candidate commit. Compiler capabilities are `syntax`, `semantics`, `layout`, and `safety`. Optional profile
 claims are independently versioned and tested as specified in [profiles](../spec/profiles.md).
 
-## Current line: 0.3.0
+## Current line: 0.4.0 (candidate)
+
+`VERSION` is `0.4.0` and every schema carries the `0.4` identity. This line changes what a
+`layout` or `safety` claim must match: accepted cases may pin compiled observables
+(MEDUI-DEC-009). The [release notes](releases/0.4.0.md) list its changes as they land. Use
+`0.4.0-candidate` for an informational pin label and `v0.4.0-rc.N` for candidate tags; `v0.4.0`
+requires proof from every consumer claiming an affected capability or profile, at the exact
+candidate commit. `v0.3.0` is released from the 0.3.0 line below, never from a 0.4.0 commit.
+
+## Previous line: 0.3.0
 
 `VERSION` is `0.3.0`. This line extends the accepted manifest shape with optional `profiles`
 and adds observation contracts, evidence schemas and synthetic cases for MEDUI-DEC-007/008.

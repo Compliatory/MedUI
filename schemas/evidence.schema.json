@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Compliatory/MedUI/schemas/0.3/evidence.schema.json",
+  "$id": "https://github.com/Compliatory/MedUI/schemas/0.4/evidence.schema.json",
   "type": "object",
   "additionalProperties": false,
   "required": [

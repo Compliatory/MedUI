@@ -77,17 +77,40 @@ because a case cannot yet declare which character sets exist. An unknown screen 
 likewise fatal and unassigned; whether it is a closed named value (`Vertical`, `Horizontal`) or a
 grammar production is still open.
 
-Node IDs are unique after synthetic row-background nodes are included. `position` requires fixed
+Node IDs are unique after synthetic row-background nodes are included: an authored id equal to a
+synthesized `<row id>-background` reports `MEDUI-E014` at the authored `id` value. `position` requires fixed
 dimensions and removes the node from flow; a positioned node whose `width` or `height` is `Fill`
 reports `MEDUI-E054`, which is distinct from layout overflow (`MEDUI-E051`) because nothing has
 overflowed — the node's geometry simply cannot be resolved. Positioned nodes must remain in their
-containing box and must not overlap other non-background nodes. Images render at intrinsic
+containing box and must not overlap other non-background nodes (`MEDUI-E051` at the positioned
+node's `position` field). Images render at intrinsic
 dimensions. Text keys must
 exist for every approved locale, and every static or bounded-dynamic text value must fit its box in
 the worst approved case. Unknown theme tokens (`MEDUI-E030`), text keys (`MEDUI-E031`), CV
 checks (`MEDUI-E071`), members outside a closed set (`MEDUI-E034`), and unknown image or template
 identifiers (`MEDUI-E035`) fail compilation. An unknown `charset` or screen `layout` kind is also
 fatal and has no code assigned yet.
+
+## Vertical screen layout
+
+The rectangles pinned by compiled observables follow this arithmetic, integer and truncating
+throughout:
+
+- **Content box.** `padding` is removed on all four sides of the surface. A top-level positioned
+  node's containing box is this content box.
+- **Flow.** Children in flow are placed top to bottom from the content box's top, `spacing` between
+  consecutive children. With `n` children in flow, `fixed` the sum of fixed heights and
+  `fillCount` the number of `Fill` heights, each `Fill` height is
+  `(contentHeight − spacing × (n − 1) − fixed) / fillCount`; the remainder of that division is left
+  unused below the last child. A spacing total or fixed sum that does not fit, or a `Fill` that
+  would receive nothing, is `MEDUI-E051` at the screen's `layout` keyword.
+- **Width.** A `Fill` width is the content width. A fixed width is placed at the content box's
+  leading edge; wider than the content box is `MEDUI-E052` at the width value.
+- **Row.** A `Row` is as wide as the content box and as tall as its `height` (`Fill` taking part in
+  the flow above). Its children are placed left to right from its leading edge with its `spacing`,
+  `Fill` widths dividing the remaining width by the same formula, and at its top. A child's `Fill`
+  height is the row's height; a fixed height must not exceed it (`MEDUI-E051`). A `background`
+  produces a `Panel` with the row's rectangle.
 
 ## Safety annotations
 
@@ -104,3 +127,22 @@ only where the schema made `requirement` optional and the annotation made it req
 
 Compiled output is a flat, locale-free sequence of nodes with absolute rectangles and a finite
 draw budget. Implementation-specific output fields beyond these shared semantics are permitted.
+
+## Compiled observables
+
+MEDUI-DEC-009 makes the compiled screen observable in conformance cases through
+`expected.compiled`:
+
+- **Nodes.** Each compiled node has an `id`, a `kind` and an integer half-open rectangle
+  `[x, y, width, height]` in authored surface pixels. The kind is the component name from the
+  table above; a container's `background` produces a node of kind `Panel`, named
+  `<container id>-background`, with the container's rectangle. `Panel` is a compiled kind only.
+- **Order.** Node order is paint order and reverse node order is hit order. It is compared only
+  between nodes whose rectangles share a pixel. A background precedes every node it overlaps, even a
+  positioned node written before its container; no other overlap is accepted.
+- **Goldens.** Each golden names a node and its checks, de-duplicated in the order `Bounds`,
+  `ColorHash`. Goldens are compared as a set keyed by node.
+
+A container itself is never a compiled node. A consumer claiming `layout` reproduces `surface` and
+`nodes` exactly (ids, kinds, rectangles and the relative order of overlapping nodes); a consumer claiming `safety` reproduces `goldens` exactly. Both hold
+wherever the member appears.

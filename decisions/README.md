@@ -8,3 +8,4 @@
 - [MEDUI-DEC-006](MEDUI-DEC-006-closed-named-values.md)
 - [MEDUI-DEC-007](MEDUI-DEC-007-rendered-check-profiles.md)
 - [MEDUI-DEC-008](MEDUI-DEC-008-interaction-profiles.md)
+- [MEDUI-DEC-009](MEDUI-DEC-009-compiled-observables.md)

@@ -1,0 +1,24 @@
+Screen VerticalFillFlow {
+    layout: Vertical { spacing: 8px; padding: 16px; }
+    surface: 400px, 300px;
+    Label {
+        id: title;
+        width: Fill;
+        height: 41px;
+        text: t("STR-TITLE");
+        color: Theme.Colors.Title;
+    }
+    VulkanViewport {
+        id: sky-background;
+        width: 200px;
+        height: Fill;
+        stream_source: "VIEW";
+    }
+    SignalTrace {
+        id: trace;
+        width: Fill;
+        height: Fill;
+        stream_source: "TRACE";
+        color: Theme.Colors.Nominal;
+    }
+}

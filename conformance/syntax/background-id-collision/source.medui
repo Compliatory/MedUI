@@ -1,0 +1,15 @@
+Screen BackgroundIdCollision {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Row {
+        id: sky;
+        height: 40px;
+        background: Theme.Colors.Neutral;
+    }
+    VulkanViewport {
+        id: sky-background;
+        width: 100px;
+        height: 40px;
+        stream_source: "SKY";
+    }
+}

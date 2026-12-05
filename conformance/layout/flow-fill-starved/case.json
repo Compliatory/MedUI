@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-FLOW-FILL-STARVED",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E051", "line": 2, "column": 5 }]
+  }
+}

@@ -1,0 +1,36 @@
+Screen RowBackground {
+    layout: Vertical { spacing: 10px; padding: 0px; }
+    surface: 320px, 200px;
+    Row {
+        id: topbar;
+        height: 48px;
+        spacing: 12px;
+        background: Theme.Colors.TopbarBackground;
+        Label {
+            id: heading;
+            width: 101px;
+            height: 48px;
+            text: t("STR-HEADING");
+            color: Theme.Colors.Title;
+        }
+        VulkanViewport {
+            id: strip;
+            width: Fill;
+            height: Fill;
+            stream_source: "STRIP";
+        }
+        SignalTrace {
+            id: spark;
+            width: Fill;
+            height: 24px;
+            stream_source: "SPARK";
+            color: Theme.Colors.Nominal;
+        }
+    }
+    VulkanViewport {
+        id: body;
+        width: Fill;
+        height: Fill;
+        stream_source: "BODY";
+    }
+}

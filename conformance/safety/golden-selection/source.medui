@@ -1,0 +1,59 @@
+Screen GoldenSelection {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 400px, 300px;
+    @safety_critical(cv_check: [ColorHash, Bounds])
+    NumericDisplay {
+        id: reading;
+        width: 200px;
+        height: 100px;
+        requirement: "REQ-GS-001";
+        template: "TPL-READING";
+        source: "READING";
+        color: Theme.Colors.ScoreDigits;
+    }
+    @safety_critical(cv_check: [Bounds])
+    StatusIndicator {
+        id: status;
+        width: 200px;
+        height: 40px;
+        requirement: "REQ-GS-002";
+        source: "STATUS";
+        states: [t("STR-OK"), t("STR-FAULT")];
+    }
+    @safety_critical(cv_check: [ColorHash])
+    CriticalButton {
+        id: halt;
+        requirement: "REQ-GS-003";
+        width: 120px;
+        height: 60px;
+        position: 260px, 220px;
+        label: t("STR-HALT");
+        color: Theme.Colors.Fault;
+        on_press: TriggerHalt;
+    }
+    @safety_critical(cv_check: [Bounds])
+    Button {
+        id: ack;
+        width: 120px;
+        height: 60px;
+        position: 260px, 140px;
+        label: t("STR-ACK");
+        color: Theme.Colors.PrimaryAction;
+        source: "ACK";
+        requirement: "REQ-GS-004";
+    }
+    Label {
+        id: note;
+        width: 120px;
+        height: 40px;
+        position: 260px, 10px;
+        text: t("STR-NOTE");
+        color: Theme.Colors.Title;
+    }
+    VulkanViewport {
+        id: scene;
+        width: 200px;
+        height: Fill;
+        stream_source: "SCENE";
+    }
+}

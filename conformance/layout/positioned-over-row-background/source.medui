@@ -1,0 +1,30 @@
+Screen PositionedOverRowBackground {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 300px, 200px;
+    Label {
+        id: badge;
+        width: 60px;
+        height: 20px;
+        position: 230px, 10px;
+        text: t("STR-BADGE");
+        color: Theme.Colors.Alert;
+    }
+    Row {
+        id: band;
+        height: 40px;
+        background: Theme.Colors.TopbarBackground;
+        Label {
+            id: caption;
+            width: 100px;
+            height: 40px;
+            text: t("STR-CAPTION");
+            color: Theme.Colors.Title;
+        }
+    }
+    VulkanViewport {
+        id: scene;
+        width: Fill;
+        height: Fill;
+        stream_source: "SCENE";
+    }
+}
