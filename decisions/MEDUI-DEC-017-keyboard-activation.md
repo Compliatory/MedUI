@@ -1,10 +1,12 @@
 # MEDUI-DEC-017: Keyboard operation of buttons
 
-Status: Proposed
+Status: Accepted
 
-Raised by [MedUI #47](https://github.com/Compliatory/MedUI/issues/47). Delivered in the 0.4.0
-candidate. TrustSC implements these rules; MduX has no keyboard activation at the audited pin and
-has not yet agreed them (MduX #429). No usability or risk review is recorded here.
+Accepted on 2026-12-05 by Ambroise Leclerc, maintainer, by explicit instruction. Raised by [MedUI
+#47](https://github.com/Compliatory/MedUI/issues/47). Delivered in the 0.4.0 candidate. TrustSC
+implements these rules; MduX had no keyboard activation at the audited pin, and the maintainer
+accepted these rules for it on 2026-12-05 (MduX #429). No usability or risk review is recorded
+here.
 
 ## Problem
 

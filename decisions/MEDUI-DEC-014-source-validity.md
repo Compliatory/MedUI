@@ -1,9 +1,10 @@
 # MEDUI-DEC-014: Multiplicity, header form and empty constructs
 
-Status: Proposed
+Status: Accepted
 
-Raised by [MedUI #44](https://github.com/Compliatory/MedUI/issues/44) from an interoperability
-audit of MduX and TrustSC. Delivered in the 0.4.0 candidate.
+Accepted on 2026-12-05 by Ambroise Leclerc, maintainer, by explicit instruction. Raised by [MedUI
+#44](https://github.com/Compliatory/MedUI/issues/44) from an interoperability audit of MduX and
+TrustSC. Delivered in the 0.4.0 candidate.
 
 ## Problem
 

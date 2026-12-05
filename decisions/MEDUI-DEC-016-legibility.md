@@ -1,10 +1,11 @@
 # MEDUI-DEC-016: Product token values and a minimum contrast profile
 
-Status: Proposed
+Status: Accepted
 
-Raised by [MedUI #46](https://github.com/Compliatory/MedUI/issues/46) from an interoperability
-audit of MduX and TrustSC; it takes up the contrast question MEDUI-DEC-013 left open. Delivered in
-the 0.4.0 candidate. No domain, human-factors or clinical review of the figure is recorded here.
+Accepted on 2026-12-05 by Ambroise Leclerc, maintainer, by explicit instruction. Raised by [MedUI
+#46](https://github.com/Compliatory/MedUI/issues/46) from an interoperability audit of MduX and
+TrustSC; it takes up the contrast question MEDUI-DEC-013 left open. Delivered in the 0.4.0
+candidate. No domain, human-factors or clinical review of the figure is recorded here.
 
 ## Problem
 

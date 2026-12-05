@@ -1,10 +1,10 @@
 # MEDUI-DEC-018: Implementation-local formats and character set resolution
 
-Status: Proposed
+Status: Accepted
 
-Raised by [MedUI #48](https://github.com/Compliatory/MedUI/issues/48) from an interoperability
-audit of MduX and TrustSC. Delivered in the 0.4.0 candidate. Follows the position of MedUI #31 and
-#35.
+Accepted on 2026-12-05 by Ambroise Leclerc, maintainer, by explicit instruction. Raised by [MedUI
+#48](https://github.com/Compliatory/MedUI/issues/48) from an interoperability audit of MduX and
+TrustSC. Delivered in the 0.4.0 candidate. Follows the position of MedUI #31 and #35.
 
 ## Problem
 

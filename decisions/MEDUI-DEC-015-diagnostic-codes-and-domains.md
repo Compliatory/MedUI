@@ -1,9 +1,10 @@
 # MEDUI-DEC-015: Value domains and shared codes for refused sources
 
-Status: Proposed
+Status: Accepted
 
-Raised by [MedUI #45](https://github.com/Compliatory/MedUI/issues/45) from an interoperability
-audit of MduX and TrustSC. Delivered in the 0.4.0 candidate.
+Accepted on 2026-12-05 by Ambroise Leclerc, maintainer, by explicit instruction. Raised by [MedUI
+#45](https://github.com/Compliatory/MedUI/issues/45) from an interoperability audit of MduX and
+TrustSC. Delivered in the 0.4.0 candidate.
 
 ## Problem
 
