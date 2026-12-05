@@ -95,6 +95,14 @@ class RepositoryValidationTests(unittest.TestCase):
                      lambda case: case["inputs"].pop("imageSizes"))
         self.assert_rejected("without the size of an image")
 
+    def test_image_reference_spelling(self):
+        case = "conformance/layout/image-size-mismatch"
+        source = self.root / case / "source.medui"
+        original = source.read_text(encoding="utf-8")
+        source.write_text(original.replace('img("MARK")', 'img ( // mark\n "MARK" )'), encoding="utf-8")
+        self.rewrite(case + "/case.json", lambda value: value["inputs"].pop("imageSizes"))
+        self.assert_rejected("without the size of an image")
+
     def test_refused_field_on_another_component(self):
         source = self.root / "conformance/semantics/button-with-on-press/source.medui"
         source.write_text(source.read_text(encoding="utf-8").replace("Button {", "Clock  {"),

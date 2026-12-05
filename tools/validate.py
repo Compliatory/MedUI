@@ -165,6 +165,12 @@ def component_at(source: Path, line: int) -> str:
     return ""
 
 
+def image_references(text: str) -> list[str]:
+    """Identifiers of the img() values of a fixture, ignoring comments and whitespace."""
+    code = re.sub(r'("[^"\n]*")|//[^\n]*', lambda match: match.group(1) or "", text)
+    return re.findall(r'\bimg\s*\(\s*"([^"]*)"\s*\)', code)
+
+
 def overlaps(a: list[int], b: list[int]) -> bool:
     """Half-open rectangles [x, y, width, height] share at least one pixel."""
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
@@ -352,7 +358,7 @@ def main() -> None:
         # A layout is solved with image sizes, so a case that compiles one supplies them.
         solved = case["phase"] == "layout" or "compiled" in case.get("expected", {})
         if solved:
-            used = re.findall(r'img\("([^"]*)"\)', source.read_text(encoding="utf-8"))
+            used = image_references(source.read_text(encoding="utf-8"))
             if set(used) & set(inputs.get("imageIds", [])) - set(sized):
                 fail(f"{case['id']} solves a layout without the size of an image it names")
         text_packages = inputs.get("textPackages", [])

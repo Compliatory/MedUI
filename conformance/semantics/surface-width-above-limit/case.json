@@ -1,0 +1,15 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-SURFACE-WIDTH-ABOVE-LIMIT",
+  "phase": "semantics",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [
+      {
+        "code": "MEDUI-E033",
+        "line": 3,
+        "column": 14
+      }
+    ]
+  }
+}

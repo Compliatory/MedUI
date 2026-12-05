@@ -1,0 +1,10 @@
+Screen SurfaceWidth {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 65536px, 600px;
+    VulkanViewport {
+        id: scene;
+        width: 20px;
+        height: 20px;
+        stream_source: "SCENE";
+    }
+}
