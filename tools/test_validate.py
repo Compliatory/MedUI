@@ -72,6 +72,17 @@ class RepositoryValidationTests(unittest.TestCase):
                           encoding="utf-8")
         self.assert_rejected("is not a reserved unknown name")
 
+    def test_promoted_field_with_any_identifier_shape(self):
+        model = self.root / "spec/component-model.md"
+        text = model.read_text(encoding="utf-8")
+        model.write_text(text.replace("| `Clock` | `id`, `width`, `height`, `format` | `position` |",
+                                      "| `Clock` | `id`, `width`, `height`, `format` | `position`, `_2d-mode` |"),
+                         encoding="utf-8")
+        self.rewrite("conformance/contracts/manifest-local-extensions.json", lambda case:
+                     case["document"]["local_extensions"].append(
+                         {"entry": "Clock._2d-mode", "proposal": "MEDUI-DEC-010"}))
+        self.assert_rejected("is defined by the contract")
+
     def test_dictionary_defines_a_reserved_name(self):
         model = self.root / "spec/component-model.md"
         text = model.read_text(encoding="utf-8")
