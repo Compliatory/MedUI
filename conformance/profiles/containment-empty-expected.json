@@ -7,7 +7,7 @@
   "rules": [
     "R02"
   ],
-  "description": "empty ink passes R02 even where the node was expected to paint; a local predicate that fails here must not report under ink-containment/1",
+  "description": "empty ink passes R02 whatever the golden rectangle and margin",
   "inputs": {
     "operation": "rendered-check",
     "check": "ink-containment",
