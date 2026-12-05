@@ -1,0 +1,11 @@
+Screen ContainerWithoutBackground {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    @safety_critical(cv_check: [Bounds])
+    Column {
+        id: panel;
+        width: Fill;
+        height: Fill;
+        requirement: "REQ-CNB-001";
+    }
+}

@@ -1,0 +1,31 @@
+Screen NestingDepthFour {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Column {
+        id: a;
+        width: Fill;
+        height: Fill;
+        background: Theme.Colors.Neutral;
+        Row {
+            id: b;
+            height: Fill;
+            Column {
+                id: c;
+                width: Fill;
+                height: Fill;
+                Overlay {
+                    id: d;
+                    width: 50px;
+                    height: 50px;
+                    background: Theme.Colors.Neutral;
+                    VulkanViewport {
+                        id: leaf;
+                        width: Fill;
+                        height: Fill;
+                        stream_source: "LEAF";
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-SYNTAX-CONTAINER-DEPTH-FIVE",
+  "phase": "syntax",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E010", "line": 19, "column": 21 }]
+  }
+}

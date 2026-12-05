@@ -288,6 +288,9 @@ not establish them.
   Every supplied node/state must resolve exactly one variant. Duplicate or missing variants,
   missing component coverage or missing configuration identity fail. Zero-area rectangles are
   allowed; negative extents are not. This descriptor does not prescribe rasterization.
+  Containers compile to at most a background `Panel` (MEDUI-DEC-009), so the `Row` variant
+  presents the background of every container, `Column`, `Grid` and `Overlay` included; they need
+  no variants of their own.
 - **P02 — observation.** Resolved face/label/tint/caret/clip observations must equal the selected
   variant, translated by node origin for rectangles, and clipped to node/surface when clipping
   is true. All component kinds, including Row, have observation vectors. State-dependent button

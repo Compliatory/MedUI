@@ -1,0 +1,10 @@
+Screen ContainerSpacingFill {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 200px;
+    Column {
+        id: stack;
+        width: Fill;
+        height: Fill;
+        spacing: Fill;
+    }
+}

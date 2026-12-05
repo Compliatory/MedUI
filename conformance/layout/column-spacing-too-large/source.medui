@@ -1,0 +1,28 @@
+Screen ColumnSpacingTooLarge {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 200px;
+    Column {
+        id: stack;
+        width: Fill;
+        height: 100px;
+        spacing: 60px;
+        VulkanViewport {
+            id: s0;
+            width: 10px;
+            height: 10px;
+            stream_source: "S0";
+        }
+        VulkanViewport {
+            id: s1;
+            width: 10px;
+            height: 10px;
+            stream_source: "S1";
+        }
+        VulkanViewport {
+            id: s2;
+            width: 10px;
+            height: 10px;
+            stream_source: "S2";
+        }
+    }
+}

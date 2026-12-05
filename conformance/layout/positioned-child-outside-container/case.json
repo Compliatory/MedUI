@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-POSITIONED-CHILD-OUTSIDE-CONTAINER",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E051", "line": 12, "column": 13 }]
+  }
+}

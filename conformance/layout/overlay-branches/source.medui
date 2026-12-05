@@ -1,0 +1,72 @@
+Screen OverlayBranches {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 300px, 200px;
+    Row {
+        id: stage;
+        height: Fill;
+        Overlay {
+            id: o1;
+            width: Fill;
+            height: Fill;
+            background: Theme.Colors.Neutral;
+            align: Start;
+            valign: Top;
+            VulkanViewport {
+                id: x1;
+                width: Fill;
+                height: Fill;
+                stream_source: "X1";
+            }
+            VulkanViewport {
+                id: x2;
+                width: 40px;
+                height: 40px;
+                stream_source: "X2";
+            }
+        }
+        Overlay {
+            id: o2;
+            width: Fill;
+            height: Fill;
+            align: Center;
+            valign: Center;
+            VulkanViewport {
+                id: y2;
+                width: 30px;
+                height: 30px;
+                stream_source: "Y2";
+            }
+            Column {
+                id: y1;
+                width: 60px;
+                height: 60px;
+                background: Theme.Colors.Neutral;
+                VulkanViewport {
+                    id: y1a;
+                    width: 20px;
+                    height: 20px;
+                    stream_source: "Y1A";
+                }
+            }
+        }
+        Overlay {
+            id: o3;
+            width: Fill;
+            height: Fill;
+            align: End;
+            valign: Bottom;
+            VulkanViewport {
+                id: z1;
+                width: 30px;
+                height: 40px;
+                stream_source: "Z1";
+            }
+            VulkanViewport {
+                id: z2;
+                width: Fill;
+                height: 10px;
+                stream_source: "Z2";
+            }
+        }
+    }
+}

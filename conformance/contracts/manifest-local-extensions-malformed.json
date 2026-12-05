@@ -12,7 +12,7 @@
     "positions": "full",
     "local_extensions": [
       {
-        "entry": "Column align",
+        "entry": "Gauge style",
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       }
     ]

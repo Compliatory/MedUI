@@ -1,0 +1,48 @@
+Screen GridAlign {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 300px, 100px;
+    Row {
+        id: pair;
+        height: Fill;
+        Grid {
+            id: centred;
+            width: Fill;
+            height: Fill;
+            columns: 2;
+            spacing: 10px;
+            align: Center;
+            VulkanViewport {
+                id: g1;
+                width: 20px;
+                height: 20px;
+                stream_source: "G1";
+            }
+            VulkanViewport {
+                id: g2;
+                width: 20px;
+                height: 20px;
+                stream_source: "G2";
+            }
+        }
+        Grid {
+            id: trailing;
+            width: Fill;
+            height: Fill;
+            columns: 2;
+            spacing: 10px;
+            align: End;
+            VulkanViewport {
+                id: h1;
+                width: 20px;
+                height: 20px;
+                stream_source: "H1";
+            }
+            VulkanViewport {
+                id: h2;
+                width: 20px;
+                height: 20px;
+                stream_source: "H2";
+            }
+        }
+    }
+}

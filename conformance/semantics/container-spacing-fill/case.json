@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-CONTAINER-SPACING-FILL",
+  "phase": "semantics",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E033", "line": 8, "column": 18 }]
+  }
+}

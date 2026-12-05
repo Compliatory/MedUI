@@ -1,0 +1,24 @@
+Screen CoveredCriticalButton {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Overlay {
+        id: box;
+        width: Fill;
+        height: Fill;
+        CriticalButton {
+            id: halt;
+            requirement: "REQ-CCB-001";
+            width: 120px;
+            height: 60px;
+            label: t("STR-HALT");
+            color: Theme.Colors.Fault;
+            on_press: TriggerHalt;
+        }
+        VulkanViewport {
+            id: cover;
+            width: Fill;
+            height: Fill;
+            stream_source: "COVER";
+        }
+    }
+}

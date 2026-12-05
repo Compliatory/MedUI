@@ -1,0 +1,13 @@
+{
+  "id": "MEDUI-CASE-SAFETY-COVERED-ANNOTATED-NODE",
+  "phase": "safety",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": ["Theme.Colors.ScoreDigits"],
+    "templates": ["TPL-READING"]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E072", "line": 18, "column": 9 }]
+  }
+}

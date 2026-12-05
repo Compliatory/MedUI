@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-UNKNOWN-VALIGN",
+  "phase": "semantics",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E034", "line": 8, "column": 17 }]
+  }
+}

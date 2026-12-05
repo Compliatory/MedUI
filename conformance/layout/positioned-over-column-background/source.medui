@@ -1,0 +1,30 @@
+Screen PositionedOverColumnBackground {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    VulkanViewport {
+        id: badge;
+        width: 40px;
+        height: 20px;
+        position: 150px, 10px;
+        stream_source: "BADGE";
+    }
+    Column {
+        id: col;
+        width: Fill;
+        height: Fill;
+        background: Theme.Colors.Neutral;
+        VulkanViewport {
+            id: inner;
+            width: 100px;
+            height: 50px;
+            stream_source: "INNER";
+        }
+        VulkanViewport {
+            id: pinned;
+            width: 50px;
+            height: 30px;
+            position: 120px, 60px;
+            stream_source: "PINNED";
+        }
+    }
+}

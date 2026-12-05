@@ -1,0 +1,29 @@
+Screen GridCellWithoutArea {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 200px;
+    Grid {
+        id: tiles;
+        width: Fill;
+        height: 20px;
+        columns: 1;
+        spacing: 10px;
+        VulkanViewport {
+            id: t0;
+            width: Fill;
+            height: Fill;
+            stream_source: "T0";
+        }
+        VulkanViewport {
+            id: t1;
+            width: Fill;
+            height: Fill;
+            stream_source: "T1";
+        }
+        VulkanViewport {
+            id: t2;
+            width: Fill;
+            height: Fill;
+            stream_source: "T2";
+        }
+    }
+}

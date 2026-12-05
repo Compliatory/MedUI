@@ -34,7 +34,7 @@ GRAMMAR_ENTRIES = {
 UNKNOWN_NAME_CODES = {"MEDUI-E011", "MEDUI-E013", "MEDUI-E034"}
 RESERVED_PREFIXES = ("Zz", "zz")
 # Containers are flattened during compilation: they are never compiled nodes themselves.
-CONTAINERS = {"Row"}
+CONTAINERS = {"Row", "Column", "Grid", "Overlay"}
 # Golden checks are reported de-duplicated, in this canonical order (MEDUI-DEC-009).
 CHECK_ORDER = ["Bounds", "ColorHash"]
 REGISTRY_ROW = re.compile(r"\|\s*`(MEDUI-E[0-9]{3})`\s*\|\s*([a-z]+)\s*\|")
@@ -89,12 +89,13 @@ def dictionary_entries(model_text: str) -> set[str]:
                            for field in re.findall(r"`([A-Za-z0-9_-]+)`", cell))
     closed = model_text.split("### Closed named values", 1)[1].split("| Field |", 1)[1]
     closed = closed.split("\n\n", 1)[0]
-    field = component = None
+    field, owners = None, []
     for row in closed.splitlines()[2:]:
-        cells = [cell.strip().strip("`") for cell in row.strip().strip("|").split("|")]
-        field = cells[0] or field
-        component = cells[1] or component
-        entries.add(f"{component}.{field}={cells[2]}")
+        cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+        field = cells[0].strip("`") or field
+        owners = re.findall(r"`([A-Za-z0-9_-]+)`", cells[1]) or owners
+        member = re.findall(r"`([A-Za-z0-9_-]+)`", cells[2])[0]
+        entries.update(f"{component}.{field}={member}" for component in owners)
     return entries
 
 
@@ -162,15 +163,16 @@ def check_compiled(case: dict, kinds: set[str], source: Path) -> None:
         if surface and (x + width > surface[0] or y + height > surface[1]):
             fail(f"{name} node {node['id']!r} lies outside the pinned surface")
     nodes = compiled.get("nodes", [])
-    for first, a in enumerate(nodes):
-        for b in nodes[first + 1:]:
-            if not overlaps(a["rect"], b["rect"]):
-                continue
-            # The relative order of overlapping nodes is the observable paint and hit order: a
-            # background lies under what it overlaps, and nothing else may overlap.
-            if b["kind"] == BACKGROUND_KIND or a["kind"] != BACKGROUND_KIND:
-                fail(f"{name} lists {a['id']!r} and {b['id']!r} overlapping in an order the "
-                     "contract does not allow")
+    if not re.search(r"\bOverlay\b", source.read_text(encoding="utf-8")):
+        # Without an Overlay the only legal overlap is a background under what it covers, so the
+        # listed order of every overlapping pair is fixed (MEDUI-DEC-009, MEDUI-DEC-011).
+        for first, a in enumerate(nodes):
+            for b in nodes[first + 1:]:
+                if overlaps(a["rect"], b["rect"]) and (
+                        b["kind"] == BACKGROUND_KIND and a["kind"] != BACKGROUND_KIND
+                        or BACKGROUND_KIND not in (a["kind"], b["kind"])):
+                    fail(f"{name} lists {a['id']!r} and {b['id']!r} overlapping in an order the "
+                         "contract does not allow")
     for golden in compiled.get("goldens", []):
         if golden["checks"] != [check for check in CHECK_ORDER if check in golden["checks"]]:
             fail(f"{name} golden {golden['node']!r} checks are not in canonical order")

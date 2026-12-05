@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-OVERLAP-OUTSIDE-OVERLAY",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E051", "line": 18, "column": 13 }]
+  }
+}

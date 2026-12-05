@@ -1,0 +1,26 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-PROMOTED",
+  "schema": "consumer-manifest",
+  "description": "an extension the pinned commit has since defined (here Column, MEDUI-DEC-011) must be removed by the re-pin",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics",
+      "layout"
+    ],
+    "positions": "full",
+    "local_extensions": [
+      {
+        "entry": "Column",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      },
+      {
+        "entry": "Column.align=Center",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      }
+    ]
+  },
+  "valid": false
+}

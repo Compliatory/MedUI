@@ -16,8 +16,8 @@ cases and are asserted for every consumer claiming `layout`; `goldens` appears i
 and is asserted for every consumer claiming `safety`. Nodes are listed in an order a conforming consumer may
 produce; only the relative order of overlapping nodes is compared. A case with no `compiled` member
 asserts acceptance only. The validator checks that pinned observables are internally
-consistent — known kinds, unique ids, rectangles inside the pinned surface, backgrounds under what
-they overlap, goldens naming listed nodes with canonical checks — not that any consumer produces them.
+consistent — known kinds, unique ids, rectangles inside the pinned surface, goldens naming listed
+nodes with canonical checks — not that any consumer produces them.
 
 ## Registered-code coverage
 

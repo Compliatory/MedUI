@@ -1,0 +1,17 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-ROOT-COLUMN-DIRECT",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [300, 200],
+      "nodes": [
+        { "id": "p1", "kind": "VulkanViewport", "rect": [16, 16, 268, 40] },
+        { "id": "p2", "kind": "VulkanViewport", "rect": [16, 64, 100, 120] },
+        { "id": "corner", "kind": "VulkanViewport", "rect": [200, 150, 84, 34] }
+      ]
+    }
+  }
+}

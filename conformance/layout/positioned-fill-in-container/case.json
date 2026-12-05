@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-POSITIONED-FILL-IN-CONTAINER",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E054", "line": 12, "column": 13 }]
+  }
+}

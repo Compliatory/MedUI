@@ -1,0 +1,12 @@
+Screen ContainerColorHash {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    @safety_critical(cv_check: [Bounds, ColorHash])
+    Column {
+        id: panel;
+        width: Fill;
+        height: Fill;
+        requirement: "REQ-CCH-001";
+        background: Theme.Colors.Neutral;
+    }
+}

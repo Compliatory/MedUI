@@ -1,0 +1,13 @@
+{
+  "id": "MEDUI-CASE-SAFETY-COVERED-CRITICAL-BUTTON",
+  "phase": "safety",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": ["Theme.Colors.Fault"],
+    "textPackages": [{ "locale": "en-US", "keys": ["STR-HALT"] }]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E072", "line": 17, "column": 9 }]
+  }
+}

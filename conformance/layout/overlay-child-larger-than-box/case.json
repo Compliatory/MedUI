@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-OVERLAY-CHILD-LARGER-THAN-BOX",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E051", "line": 4, "column": 5 }]
+  }
+}
