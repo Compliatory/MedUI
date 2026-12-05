@@ -85,6 +85,32 @@ or default background exists. Product captures require an identified presentatio
   hash the empty byte string. The capture must contain the entire rectangle; otherwise fail.
   Profile/backend/configuration identity must match before comparison.
 
+### Shared check identities carry the shared outcome
+
+A row or result reported under a shared check identity (`extent-equality`, `ink-containment`,
+`tint-composition`, `rgba8-sha256`, each at version 1) carries **exactly** the outcome that rule
+computes from that row's observations. It is never the outcome of a stronger, weaker or merely
+similar implementation-local predicate, even one with a similar name. A consumer whose local check
+differs either evaluates the shared rule separately and reports both, or reports no row under the
+shared identity. A local predicate's outcome is reported only under the consumer's own namespaced
+identity, outside this envelope, so it neither satisfies nor fails a shared obligation. This keeps
+two consumers' rows under one check identity comparable row by row.
+
+Concretely for R02: a glyph clipped at the golden rectangle's edge, whose measured ink lies inside
+the expanded rectangle, passes R02 even when a local predicate fails it; and empty ink passes R02
+even when a local predicate expected something to be painted. The `containment-empty-expected`
+and `containment-clipped` vectors pin both distinctions. The same rule applies to R01, R03 and R04.
+
+The rules take their observations as inputs: R01/R02 take a measured ink rectangle, R03 sampled
+pixels and R04 a capture. How a producer measures ink — the ground it compares against and the
+threshold at which a pixel counts as painted — is not defined by these rules. It is a rendering
+setting of the named producer, bound by that producer's `configuration` token together with the
+R02 margin. Two producers, or two settings of one producer, that measure ink or expand the golden
+rectangle differently therefore carry different identities, and E01 never lets one satisfy the
+other's obligation. Cross-consumer conformance compares the shared rules' outcomes on the shared
+vectors, where the ink rectangle and margin are supplied; it does not claim that two producers
+measure the same ink from the same frame.
+
 These check names are immutable only in combination with this profile ID/version. Legacy
 `Bounds` and `ColorHash` names are not aliases. A consumer maps legacy obligations explicitly to
 one or more identified checks, runs old and candidate obligations together, retains both reports,

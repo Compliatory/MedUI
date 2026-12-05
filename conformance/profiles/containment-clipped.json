@@ -1,0 +1,31 @@
+{
+  "id": "MEDUI-PROFILE-CASE-CONTAINMENT-CLIPPED",
+  "profile": {
+    "id": "MEDUI-PROFILE-RENDERED",
+    "version": 1
+  },
+  "rules": [
+    "R02"
+  ],
+  "description": "ink of a glyph clipped at the golden rectangle's right and bottom edges, with a zero margin, passes R02; a local predicate that fails a clipped glyph must not report under ink-containment/1",
+  "inputs": {
+    "operation": "rendered-check",
+    "check": "ink-containment",
+    "golden": [
+      10,
+      10,
+      20,
+      8
+    ],
+    "margin": 0,
+    "ink": [
+      14,
+      12,
+      16,
+      6
+    ]
+  },
+  "expected": {
+    "outcome": "pass"
+  }
+}
