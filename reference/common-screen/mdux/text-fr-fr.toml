@@ -1,0 +1,10 @@
+[package]
+id = "reference-fr-fr"
+atlas = "reference-font"
+locale = "fr-FR"
+font = "generated/font/reference-font/package.json"
+sidecar = "runs.bin"
+
+[strings]
+keys = ["STR-NS-TITLE", "STR-NS-NOMINAL", "STR-NS-ALERT", "STR-NS-FAULT", "STR-NS-PATIENT-ID", "STR-NS-ACK"]
+values = ["NeuroSense 500 - Profondeur d'anesthesie", "NOMINAL", "ALERTE", "DEFAUT", "ID PATIENT", "ACQUITTER"]

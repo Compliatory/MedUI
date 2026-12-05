@@ -1,0 +1,4 @@
+[package]
+id = "LOGO-ACME"
+source = "resources/logo/logo-acme-144x48.qoi"
+sidecar = "pixels.rgba"
