@@ -157,12 +157,16 @@ def token_at(source: Path, line: int, column: int) -> str:
 
 
 def component_at(source: Path, line: int) -> str:
-    """The component or container whose block holds a 1-based line of a fixture."""
-    for text in reversed(source.read_bytes().split(b"\n")[:line]):
-        match = re.match(rb"\s*([A-Z][A-Za-z]*)\s*\{", text)
-        if match:
-            return match.group(1).decode("ascii")
-    return ""
+    """The component or container whose block encloses a 1-based line of a fixture."""
+    before = b"\n".join(source.read_bytes().split(b"\n")[:line - 1]).decode("utf-8")
+    code = re.sub(r'"[^"\n]*"|//[^\n]*', "", before)
+    enclosing = []
+    for name, close in re.findall(r"([A-Za-z][A-Za-z0-9_-]*)?\s*\{|(\})", code):
+        if close:
+            del enclosing[-1:]
+        else:
+            enclosing.append(name)
+    return enclosing[-1] if enclosing else ""
 
 
 def image_references(text: str) -> list[str]:

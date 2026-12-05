@@ -55,6 +55,7 @@ author may have meant: if a required field is then absent, that is a second viol
 | `MEDUI-E034` | semantics | named value outside its closed set |
 | `MEDUI-E035` | semantics | unknown resource identifier |
 | `MEDUI-E036` | semantics | per-state colour count differs from the state count |
+| `MEDUI-E037` | semantics | annotation on a component that cannot be annotated |
 | `MEDUI-E050` | layout | text budget exceeded |
 | `MEDUI-E051` | layout | layout overflow |
 | `MEDUI-E052` | layout | surface exceeded |

@@ -109,6 +109,17 @@ class RepositoryValidationTests(unittest.TestCase):
                           encoding="utf-8")
         self.assert_rejected("is not a reserved unknown name")
 
+    def test_refused_field_after_a_nested_block(self):
+        case = "conformance/semantics/annotated-row-requirement"
+        source = self.root / case / "source.medui"
+        text = source.read_text(encoding="utf-8").replace("Row {", "Column {").replace(
+            '        requirement:', '        Row { id: inner; height: 1px; }\n        requirement:')
+        source.write_text(text, encoding="utf-8")
+        line = next(number for number, row in enumerate(text.split("\n"), 1) if "requirement:" in row)
+        self.rewrite(case + "/case.json",
+                     lambda value: value["expected"]["diagnostics"][1].update(line=line))
+        self.assert_rejected("is not a reserved unknown name")
+
     def test_image_size_without_identifier(self):
         self.rewrite("conformance/layout/image-size-mismatch/case.json", lambda case:
                      case["inputs"].update(imageIds=[]))

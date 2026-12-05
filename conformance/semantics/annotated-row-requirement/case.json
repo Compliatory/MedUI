@@ -6,6 +6,11 @@
     "valid": false,
     "diagnostics": [
       {
+        "code": "MEDUI-E037",
+        "line": 3,
+        "column": 5
+      },
+      {
         "code": "MEDUI-E013",
         "line": 7,
         "column": 9
