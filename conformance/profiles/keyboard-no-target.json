@@ -1,0 +1,85 @@
+{
+  "id": "MEDUI-PROFILE-CASE-KEYBOARD-NO-TARGET",
+  "profile": {
+    "id": "MEDUI-PROFILE-KEYBOARD",
+    "version": 1
+  },
+  "rules": [
+    "K01"
+  ],
+  "description": "with nothing reachable nothing is focused",
+  "inputs": {
+    "operation": "events",
+    "surface": [
+      40,
+      20
+    ],
+    "nodes": [
+      {
+        "id": "ok",
+        "component": "Button",
+        "rect": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": false,
+        "source": "ok"
+      },
+      {
+        "id": "halt",
+        "component": "CriticalButton",
+        "rect": [
+          10,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": false,
+        "action": "TriggerHalt",
+        "requirement": "REQ-1"
+      },
+      {
+        "id": "name",
+        "component": "TextInput",
+        "rect": [
+          20,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": false,
+        "source": "name"
+      }
+    ],
+    "events": [
+      {
+        "type": "focus-next"
+      }
+    ]
+  },
+  "expected": {
+    "outputs": [],
+    "focused": null,
+    "armed": null
+  }
+}

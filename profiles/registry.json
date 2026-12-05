@@ -80,6 +80,16 @@
         "L02",
         "L03"
       ]
+    },
+    {
+      "id": "MEDUI-PROFILE-KEYBOARD",
+      "version": 1,
+      "status": "candidate",
+      "rules": [
+        "K01",
+        "K02",
+        "K03"
+      ]
     }
   ]
 }

@@ -53,6 +53,11 @@ class RepositoryValidationTests(unittest.TestCase):
                      lambda case: case.update(valid=True))
         self.assert_rejected("schema outcome differs")
 
+    def test_keyboard_claim_needs_interaction(self):
+        self.rewrite("conformance/contracts/manifest-profile-keyboard-alone.json",
+                     lambda case: case.update(valid=True))
+        self.assert_rejected("schema outcome differs")
+
     def test_local_extension_defined_by_the_pin(self):
         self.rewrite("conformance/contracts/manifest-local-extensions-defined-field.json",
                      lambda case: case.update(valid=True))

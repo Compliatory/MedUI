@@ -1,0 +1,87 @@
+{
+  "id": "MEDUI-PROFILE-CASE-KEYBOARD-COMMIT-NOT-ON-RELEASE",
+  "profile": {
+    "id": "MEDUI-PROFILE-KEYBOARD",
+    "version": 1
+  },
+  "rules": [
+    "K03"
+  ],
+  "description": "a release alone commits nothing",
+  "inputs": {
+    "operation": "events",
+    "surface": [
+      40,
+      20
+    ],
+    "nodes": [
+      {
+        "id": "ok",
+        "component": "Button",
+        "rect": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "source": "ok"
+      },
+      {
+        "id": "halt",
+        "component": "CriticalButton",
+        "rect": [
+          10,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "action": "TriggerHalt",
+        "requirement": "REQ-1"
+      },
+      {
+        "id": "name",
+        "component": "TextInput",
+        "rect": [
+          20,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "source": "name"
+      }
+    ],
+    "focused": "name",
+    "events": [
+      {
+        "type": "key-up",
+        "key": "Enter"
+      }
+    ]
+  },
+  "expected": {
+    "outputs": [],
+    "focused": "name",
+    "armed": null
+  }
+}

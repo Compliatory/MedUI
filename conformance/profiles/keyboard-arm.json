@@ -1,0 +1,87 @@
+{
+  "id": "MEDUI-PROFILE-CASE-KEYBOARD-ARM",
+  "profile": {
+    "id": "MEDUI-PROFILE-KEYBOARD",
+    "version": 1
+  },
+  "rules": [
+    "K02"
+  ],
+  "description": "Enter going down only arms",
+  "inputs": {
+    "operation": "events",
+    "surface": [
+      40,
+      20
+    ],
+    "nodes": [
+      {
+        "id": "ok",
+        "component": "Button",
+        "rect": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "source": "ok"
+      },
+      {
+        "id": "halt",
+        "component": "CriticalButton",
+        "rect": [
+          10,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "action": "TriggerHalt",
+        "requirement": "REQ-1"
+      },
+      {
+        "id": "name",
+        "component": "TextInput",
+        "rect": [
+          20,
+          0,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          40,
+          20
+        ],
+        "eligible": true,
+        "source": "name"
+      }
+    ],
+    "focused": "ok",
+    "events": [
+      {
+        "type": "key-down",
+        "key": "Enter"
+      }
+    ]
+  },
+  "expected": {
+    "outputs": [],
+    "focused": "ok",
+    "armed": "ok"
+  }
+}
