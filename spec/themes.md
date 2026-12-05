@@ -19,7 +19,8 @@ never reassigned or reused:
 | 3 | `HighContrast` |
 | 4 | `Night` |
 
-A product ships a subset that always includes `Default`. Adding a name is a contract change. A
+A product ships a subset that always includes `Default`; a declaration without it is refused
+(`theme-load-no-default`, `theme-select-no-default`). Adding a name is a contract change. A
 theme's identity is its name together with the SHA-256 of its canonical package bytes; that
 canonical encoding belongs to each implementation.
 
