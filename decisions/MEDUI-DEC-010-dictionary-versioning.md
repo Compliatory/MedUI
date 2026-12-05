@@ -33,9 +33,10 @@ extension from drift.
      `TRUSTSC-X008`). Each segment is a language identifier. A local code never uses the
      `MEDUI-` namespace.
    - `proposal` is the issue, pull request (`https://github.com/Compliatory/MedUI/issues/N` or
-     `/pull/N`) or `MEDUI-DEC-NNN` record in this repository that proposes the entry. It is not
-     required to be open: a rejected proposal stays a valid reference for an entry a consumer has
-     not yet removed.
+     `/pull/N`) or `MEDUI-DEC-NNN` record in this repository that proposes the entry. A decision
+     must exist at the pinned commit; an issue or pull request is checked for shape only, because
+     resolving it needs the network, and it is not required to be open: a rejected proposal stays
+     a valid reference for an entry a consumer has not yet removed.
    - An entry the pinned commit defines, including the reserved `Panel`, is an error.
 4. **Reserved unknown names.** Identifiers beginning with `Zz` or `zz` are never defined by any
    release and never declared as extensions. Every case expecting an unknown-name code
@@ -51,7 +52,9 @@ extension from drift.
    the same change; leaving it is the error of item 3.
 7. **Dictionary comparison** is recommended, not required: a consumer claiming `semantics` should
    show that its accepted dictionary equals the pinned tables once declared extensions are
-   removed. It becomes a rule only with a machine-readable dictionary.
+   removed. Cases can show that named unknowns are refused, not that a consumer accepts nothing
+   it has not declared; only this comparison shows that. It becomes a rule only with a
+   machine-readable dictionary.
 
 ## Consequences
 
