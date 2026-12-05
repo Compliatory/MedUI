@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-BEFORE-DIGIT",
+  "description": "an ASCII digit starts a word",
+  "inputs": {
+    "text": "SpO2-90",
+    "width": 5
+  },
+  "expected": {
+    "lines": [
+      "SpO2-",
+      "90"
+    ]
+  }
+}

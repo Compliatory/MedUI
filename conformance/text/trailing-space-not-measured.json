@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-TRAILING-SPACE-NOT-MEASURED",
+  "description": "trailing spaces do not count against the line width",
+  "inputs": {
+    "text": "abcd efgh",
+    "width": 4
+  },
+  "expected": {
+    "lines": [
+      "abcd",
+      "efgh"
+    ]
+  }
+}

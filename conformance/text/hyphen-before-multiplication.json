@@ -1,0 +1,11 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-BEFORE-MULTIPLICATION",
+  "description": "U+00D7 does not start a word",
+  "inputs": {
+    "text": "2-×3",
+    "width": 2
+  },
+  "expected": {
+    "error": "word-too-wide"
+  }
+}

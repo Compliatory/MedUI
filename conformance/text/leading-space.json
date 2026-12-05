@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-LEADING-SPACE",
+  "description": "leading spaces of the text are kept",
+  "inputs": {
+    "text": "  ab cd",
+    "width": 4
+  },
+  "expected": {
+    "lines": [
+      "  ab",
+      "cd"
+    ]
+  }
+}

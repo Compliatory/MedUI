@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-FIRST",
+  "description": "a hyphen that starts the text is no opportunity",
+  "inputs": {
+    "text": "-5 dB",
+    "width": 2
+  },
+  "expected": {
+    "lines": [
+      "-5",
+      "dB"
+    ]
+  }
+}

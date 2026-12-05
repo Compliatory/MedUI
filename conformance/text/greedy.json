@@ -1,0 +1,15 @@
+{
+  "id": "MEDUI-TEXT-CASE-GREEDY",
+  "description": "lines are filled greedily, not balanced",
+  "inputs": {
+    "text": "a b c d e",
+    "width": 3
+  },
+  "expected": {
+    "lines": [
+      "a b",
+      "c d",
+      "e"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "MEDUI-TEXT-CASE-ONE-LINE",
+  "description": "a string that fits stays on one line",
+  "inputs": {
+    "text": "Heart rate",
+    "width": 10
+  },
+  "expected": {
+    "lines": [
+      "Heart rate"
+    ]
+  }
+}

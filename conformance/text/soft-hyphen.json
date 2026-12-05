@@ -1,0 +1,11 @@
+{
+  "id": "MEDUI-TEXT-CASE-SOFT-HYPHEN",
+  "description": "U+00AD is an ordinary scalar and no break opportunity",
+  "inputs": {
+    "text": "Blut­druck",
+    "width": 5
+  },
+  "expected": {
+    "error": "word-too-wide"
+  }
+}

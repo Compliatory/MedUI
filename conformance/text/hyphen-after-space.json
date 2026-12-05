@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-AFTER-SPACE",
+  "description": "a hyphen that starts a word is no opportunity",
+  "inputs": {
+    "text": "x -5dB",
+    "width": 4
+  },
+  "expected": {
+    "lines": [
+      "x",
+      "-5dB"
+    ]
+  }
+}

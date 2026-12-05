@@ -281,6 +281,9 @@ def main() -> None:
             fail(f"{rel} is not a JSON object")
         if not case_required <= case.keys() or set(case) - case_top_level:
             fail(f"{rel} has invalid top-level members")
+        problems = validate(case, schemas["case"])
+        if problems:
+            fail(f"{rel}: {'; '.join(problems)}")
         if not isinstance(case["id"], str) or not CASE_ID.fullmatch(case["id"]) or case["id"] in seen:
             fail(f"invalid or duplicate case id {case['id']!r} in {rel}")
         seen.add(case["id"])
@@ -317,9 +320,16 @@ def main() -> None:
                     or len(keys) != len(set(keys))):
                 fail(f"{case['id']} has an invalid or duplicate locale/key")
             locales.add(locale)
-        problems = validate(case, schemas["case"])
-        if problems:
-            fail(f"{rel}: {'; '.join(problems)}")
+        measured = set()
+        for measurement in inputs.get("textMeasurements", []):
+            pair = (measurement["locale"], measurement["key"])
+            package = next((package for package in text_packages
+                            if package["locale"] == pair[0]), None)
+            if pair in measured or package is None or pair[1] not in package["keys"]:
+                fail(f"{case['id']} measures {pair} twice or outside its text packages")
+            measured.add(pair)
+        if ("lineMetrics" in inputs) != ("textMeasurements" in inputs):
+            fail(f"{case['id']} supplies text measurements and line metrics only together")
         expected = case["expected"]
         if not isinstance(expected, dict):
             fail(f"{case['id']} expected is not a JSON object")
@@ -434,6 +444,20 @@ def main() -> None:
             if (not problems) != case["valid"]:
                 detail = "; ".join(problems) if problems else "document was accepted"
                 fail(f"{case['id']} schema outcome differs: {detail}")
+    text_cases = sorted((ROOT / "conformance/text").glob("*.json"))
+    if not text_cases:
+        fail("no line-break vectors found")
+    for path in text_cases:
+        case = load_json(path)
+        problems = validate(case, schemas["text-case"])
+        if problems:
+            fail(f"{path.relative_to(ROOT)}: {'; '.join(problems)}")
+        scalars = [entry["scalar"] for entry in case["inputs"].get("advances", [])]
+        if any(len(scalar) != 1 for scalar in scalars) or len(scalars) != len(set(scalars)):
+            fail(f"{case['id']} advances must name distinct single scalars")
+        if case["id"] in seen:
+            fail(f"duplicate case ID: {case['id']}")
+        seen.add(case["id"])
     for key, rules in declared.items():
         if rules - coverage[key]:
             fail(f"{key} has uncovered rules: {sorted(rules - coverage[key])}")
@@ -441,7 +465,8 @@ def main() -> None:
         fail("no contract schema cases found")
 
     print(f"MedUI validation: OK ({len(cases)} compiler cases, {len(profile_cases)} profile cases, "
-          f"{len(contract_cases)} schema cases, {len(known_codes)} diagnostics)")
+          f"{len(contract_cases)} schema cases, {len(text_cases)} line-break vectors, "
+          f"{len(known_codes)} diagnostics)")
 
 
 if __name__ == "__main__":

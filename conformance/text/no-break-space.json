@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-NO-BREAK-SPACE",
+  "description": "U+00A0 is no break opportunity",
+  "inputs": {
+    "text": "10 mmHg value",
+    "width": 7
+  },
+  "expected": {
+    "lines": [
+      "10 mmHg",
+      "value"
+    ]
+  }
+}

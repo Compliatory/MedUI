@@ -1,0 +1,11 @@
+{
+  "id": "MEDUI-TEXT-CASE-NO-BREAK-SPACE-TOO-WIDE",
+  "description": "a word joined by U+00A0 wider than the line is a build error",
+  "inputs": {
+    "text": "10 mmHg",
+    "width": 6
+  },
+  "expected": {
+    "error": "word-too-wide"
+  }
+}

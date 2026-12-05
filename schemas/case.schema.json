@@ -28,6 +28,31 @@
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 1 }
         },
+        "lineMetrics": {
+          "description": "Line metrics of the text font, in pixels (MEDUI-DEC-012).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["advance", "height"],
+          "properties": {
+            "advance": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "textMeasurements": {
+          "description": "Measured width and line count of each displayed key in each approved locale (MEDUI-DEC-012).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["locale", "key", "width", "lines"],
+            "properties": {
+              "locale": { "type": "string", "minLength": 1 },
+              "key": { "type": "string", "minLength": 1 },
+              "width": { "type": "integer", "minimum": 0 },
+              "lines": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
         "textPackages": {
           "type": "array",
           "items": {

@@ -19,6 +19,18 @@ asserts acceptance only. The validator checks that pinned observables are intern
 consistent — known kinds, unique ids, rectangles inside the pinned surface, goldens naming listed
 nodes with canonical checks — not that any consumer produces them.
 
+## Line-break vectors
+
+`text/*.json` (`schemas/text-case.schema.json`) applies the build-time break rule of
+MEDUI-DEC-012 to one string at one line width, with per-scalar advances defaulting to 1. The
+expected result is the list of lines, or `word-too-wide`. Every consumer claiming `layout` runs
+every vector. `tools/test_text_breaks.py` checks the corpus against the rule's wording; it is a
+consistency check of the vectors, not an implementation to share.
+
+Layout cases may supply `lineMetrics` and `textMeasurements` as logical inputs: a consumer uses
+them instead of measuring with its own fonts, so `MEDUI-E050` is reproducible without a shared
+font model.
+
 ## Registered-code coverage
 
 Every registered `MEDUI-E###` should have at least one case once it is mechanically expressible.
@@ -28,7 +40,6 @@ Codes still without one, and why:
 |---|---|---|
 | `MEDUI-E000`–`MEDUI-E003` | recipe / source I/O failures | a fixture convention for a broken or missing recipe file alongside the `.medui` source |
 | `MEDUI-E016` | forbidden construct | a grammar-level statement of what a "forbidden construct" is versus an unexpected token (`MEDUI-E010`) |
-| `MEDUI-E050` | text budget exceeded | a font / text-measurement model; the contract has none yet |
 | `MEDUI-E053` | dynamic text escapes its charset | a charset model and charset-package `inputs`, the same gap that leaves `charset` resolution uncoded |
 
 Adding any of these is a contract change (a case defines an outcome), not a drop-in fixture.

@@ -162,6 +162,27 @@ pair is ordered as follows:
   annotated container are exempt over its background. Such a cover is `MEDUI-E072` at the
   covering node's component name; the rule is geometric, so a transparent cover is refused too.
 
+## Text budgets
+
+A text node's measurement is a width and a number of lines, each the worst case over the
+approved locales (MEDUI-DEC-012). Its box must contain the width and
+`(lines − 1) × lineAdvance + lineHeight`; overflow either way is `MEDUI-E050` at the text value.
+Nothing is truncated or ellipsised, and lines are never reflowed on the device.
+
+Static text that a product's text recipe declares as wrapping is broken at build time by one rule:
+
+- a break opportunity follows a run of U+0020;
+- a break opportunity follows `-` when the `-` follows a scalar other than U+0020 and the next
+  scalar starts a word (an ASCII letter or digit, or a scalar at or above U+00C0 other than U+00D7
+  and U+00F7);
+- lines are filled greedily; spaces ending a line are dropped and not measured; spaces starting
+  the text are kept;
+- a piece between opportunities wider than the line is a build error, never broken inside.
+
+U+00A0, U+00AD and control characters have no break meaning. `conformance/text/` pins the rule
+with per-scalar advances; layout cases supply `lineMetrics` and `textMeasurements` as logical
+inputs in place of a font.
+
 ## Resource identifiers
 
 `img("ID")` names a baked image and `template` names a baked display template. Neither is a member

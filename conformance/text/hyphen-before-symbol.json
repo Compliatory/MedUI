@@ -1,0 +1,11 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-BEFORE-SYMBOL",
+  "description": "a hyphen before a non-word scalar is no opportunity",
+  "inputs": {
+    "text": "A-(B)",
+    "width": 2
+  },
+  "expected": {
+    "error": "word-too-wide"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-BEFORE-DIVISION",
+  "description": "U+00F7 does not start a word",
+  "inputs": {
+    "text": "6-÷3",
+    "width": 2
+  },
+  "expected": {
+    "error": "word-too-wide"
+  }
+}

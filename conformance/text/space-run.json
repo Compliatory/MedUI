@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-SPACE-RUN",
+  "description": "a run of spaces is one opportunity and is dropped at the end of a line",
+  "inputs": {
+    "text": "low   battery",
+    "width": 8
+  },
+  "expected": {
+    "lines": [
+      "low",
+      "battery"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+# MEDUI-DEC-012: Multi-line static text — build-time breaks and a line-count budget
+
+Status: Accepted
+
+Accepted on 2026-12-05 by Ambroise Leclerc, maintainer, by explicit instruction. Raised by
+[MedUI #35](https://github.com/Compliatory/MedUI/issues/35) from MduX's implementation; TrustSC
+plans the same. Delivered in the 0.4.0 candidate. It restates MEDUI-DEC-001 for multi-line text
+and extends the logical inputs of MEDUI-DEC-005.
+
+## Problem
+
+Text is single-line. A notice that needs two lines cannot be authored, and a longer translation
+can only fail its budget. MduX wraps static text at build time without changing `.medui` syntax,
+but nothing in the contract makes two implementations break one string identically or check the
+same budget, and `MEDUI-E050` has never had a case because the contract had no measurement model.
+
+## Decision
+
+1. **Budget.** A text node's measurement has a width and a number of lines (minimum 1), each the
+   worst case over the approved locales. The node's box must contain that width and
+   `(lines − 1) × lineAdvance + lineHeight`. Overflow in either direction is `MEDUI-E050`, at the
+   text value. Nothing is truncated or ellipsised.
+2. **Break rule**, so one string breaks identically everywhere:
+   - a break opportunity follows a run of U+0020;
+   - a break opportunity follows `-` when the `-` follows a scalar other than U+0020 (so not at the
+     start of the text or of a word) and the next scalar starts a word: an ASCII letter or digit,
+     or a scalar at or above U+00C0 other than U+00D7 and U+00F7;
+   - lines are filled greedily; spaces at the end of a line are dropped and not measured; spaces
+     at the start of the text are kept;
+   - a piece between opportunities wider than the line is a build error, never broken inside.
+
+   U+00A0 is no break opportunity, and U+00AD is an ordinary scalar with no break meaning. Control
+   characters have no break meaning either. This is deliberately not UAX #14: it is a closed rule
+   for the Latin, Greek and Cyrillic locales approved today; scripts without spaces need baked
+   opportunities and are out of scope.
+3. **No on-device reflow.** Line breaks are build-time data; device code selects baked lines and
+   never breaks or measures text (MEDUI-DEC-001).
+4. **Where wrapping is declared** stays implementation-local: the text recipe names the keys that
+   wrap and their width. The screen source gains no field. A source-level declaration would make
+   the budget checkable from the screen alone, but neither consumer needs one and the budget
+   already depends on baked font data.
+5. **Observations.** A layout case may supply `lineMetrics` (`advance`, `height`) and
+   `textMeasurements` (`locale`, `key`, `width`, `lines`) as logical inputs, like `textPackages`:
+   a consumer claiming `layout` uses them instead of its own font measurement. Line-break vectors
+   in `conformance/text/` (`schemas/text-case.schema.json`) apply the rule to one string at one
+   width, with per-scalar advances (default 1); every consumer claiming `layout` runs them.
+
+## Answers to the review questions of #35
+
+1. No `.medui` field (item 4).
+2. The break rule is contractual (item 2), pinned by vectors.
+3. `MEDUI-E050` covers both directions; a second code would split one budget.
+4. U+00A0 and U+00AD are stated in item 2.
+5. Break vectors live here, under `conformance/text/`, as a compiler-side corpus rather than an
+   optional profile, because breaking feeds the `layout` budget.
+
+These mechanisms constrain build-time text; they establish neither certification nor the adequacy
+of a manufacturer's risk controls.

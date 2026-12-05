@@ -1,0 +1,11 @@
+{
+  "id": "MEDUI-TEXT-CASE-WORD-TOO-WIDE",
+  "description": "a word wider than the line is never broken inside",
+  "inputs": {
+    "text": "Tachycardia",
+    "width": 5
+  },
+  "expected": {
+    "error": "word-too-wide"
+  }
+}

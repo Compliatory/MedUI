@@ -1,0 +1,27 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-TEXT-BUDGET-TWO-LINES",
+  "phase": "layout",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": ["Theme.Colors.Title"],
+    "textPackages": [
+      { "locale": "en-US", "keys": ["STR-NOTICE"] },
+      { "locale": "fr-FR", "keys": ["STR-NOTICE"] },
+      { "locale": "de-DE", "keys": ["STR-NOTICE"] }
+    ],
+    "lineMetrics": { "advance": 20, "height": 16 },
+    "textMeasurements": [
+      { "locale": "en-US", "key": "STR-NOTICE", "width": 100, "lines": 2 },
+      { "locale": "fr-FR", "key": "STR-NOTICE", "width": 120, "lines": 2 },
+      { "locale": "de-DE", "key": "STR-NOTICE", "width": 119, "lines": 1 }
+    ]
+  },
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [200, 100],
+      "nodes": [{ "id": "notice", "kind": "Label", "rect": [0, 0, 120, 36] }]
+    }
+  }
+}
