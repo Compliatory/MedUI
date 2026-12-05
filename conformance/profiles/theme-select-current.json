@@ -15,10 +15,12 @@
       "Dark"
     ],
     "current": "Dark",
-    "request": 2
+    "request": 2,
+    "frame": 7
   },
   "expected": {
     "theme": "Dark",
-    "refused": false
+    "refused": false,
+    "fromFrame": 8
   }
 }

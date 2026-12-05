@@ -15,7 +15,8 @@
       "Dark"
     ],
     "current": "Dark",
-    "request": 5
+    "request": 5,
+    "frame": 7
   },
   "expected": {
     "theme": "Dark",

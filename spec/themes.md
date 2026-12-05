@@ -82,19 +82,20 @@ All fail closed, with a typed error and no substitution:
 | a token of a varying family missing, duplicated or unknown; typography or spacing in a theme | bake and load | `theme-missing-token`, `theme-unknown-token`, `theme-missing-radius-step`, `theme-unknown-stroke-step`, `theme-typography-in-theme`, `theme-spacing-in-theme` |
 | a stroke value above the stroke ceiling, or a recorded ceiling other than the product's | bake and load | `theme-stroke-over-ceiling`, `theme-load-stroke-over-ceiling`, `theme-load-ceiling-mismatch` |
 | `Nominal`, `Alert` and `Fault` not pairwise distinct | bake | `theme-status-not-distinct` |
-| a text colour below the product's declared minimum contrast against its background | bake | — |
 | the loaded screen's digest not listed by the package | load | `theme-load-screen-not-listed`, `theme-no-screen` |
 
 Names starting `theme-load-` and `theme-select-` are vectors of the optional candidate
 `MEDUI-PROFILE-THEMES/1` (`spec/profiles.md`); the others are contract cases on the logical view.
 Rows marked "—" depend on package bytes that a portable case cannot supply.
-The contrast figure is for domain review and is not fixed here (MedUI #46); a product declares the
-minimum its bake applies.
+Text contrast is not a contract rule yet: its computation, the colour pairs it applies to and its
+figure are for domain review (MedUI #46). A product may refuse low-contrast themes in its own bake;
+that refusal is implementation-local until the contract defines it.
 
 The logical view records the stroke ceiling the package was baked against; a loader compares it
 with the product's own declaration, never trusting the package alone. Every shipped theme is
 validated at start-up, so selecting one is a switch between validated
-tables, taking effect on a frame boundary: no frame mixes two themes. A refused selection leaves the
+tables, taking effect on a frame boundary: a selection accepted during frame `n` applies from
+frame `n + 1`, and no frame mixes two themes. A refused selection leaves the
 current theme in place and is reported; it never silently becomes `Default`. Colour alone never
 carries a state: status indicators keep their per-state approved text.
 
