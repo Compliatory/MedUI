@@ -1,0 +1,10 @@
+{
+  "id": "MEDUI-CASE-SYNTAX-BACKGROUND-ID-COLLISION",
+  "phase": "syntax",
+  "source": "source.medui",
+  "inputs": { "themeTokens": ["Theme.Colors.Neutral"] },
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E014", "line": 10, "column": 13 }]
+  }
+}

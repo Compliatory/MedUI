@@ -68,7 +68,7 @@ def overlaps(a: list[int], b: list[int]) -> bool:
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
 
 
-def check_compiled(case: dict, kinds: set[str]) -> None:
+def check_compiled(case: dict, kinds: set[str], source: Path) -> None:
     """Checks the internal consistency of a case's compiled observables (MEDUI-DEC-009)."""
     name = case["id"]
     expected = case["expected"]
@@ -82,6 +82,8 @@ def check_compiled(case: dict, kinds: set[str]) -> None:
     if "goldens" in compiled and case["phase"] != "safety":
         fail(f"{name} pins goldens outside the safety phase")
     surface = compiled.get("surface")
+    if surface and not re.search(r"^\s*surface\s*:", source.read_text(encoding="utf-8"), re.MULTILINE):
+        fail(f"{name} pins a compiled surface its source does not pin")
     order = {}
     for node in compiled.get("nodes", []):
         if node["id"] in order:
@@ -271,7 +273,7 @@ def main() -> None:
                 )
             asserted_codes.add(diagnostic["code"])
         if "compiled" in expected:
-            check_compiled(case, compiled_kinds)
+            check_compiled(case, compiled_kinds, source)
 
     uncovered = sorted(known_codes - asserted_codes)
     if uncovered:

@@ -42,8 +42,11 @@ rectangles, and both pass `safety` while selecting different goldens.
    not compared, since node order itself is compared only between overlapping nodes. A positioned
    node's automatic `Bounds` merges with its annotation's checks into one entry (MEDUI-DEC-004).
 6. `surface` is both an input — pinned by the source with `surface:` — and an expected value: when
-   present, a consumer claiming `layout` must resolve exactly that surface.
-7. Kind-specific payload (text key, colour token, template, source) is a `semantics` observable and
+   present, a consumer claiming `layout` must resolve exactly that surface. A case pins
+   `compiled.surface` only when its source has `surface:`.
+7. **Arithmetic.** The rectangles follow "Vertical screen layout" in `spec/component-model.md`,
+   which this record states for the existing vertical flow and `Row`.
+8. Kind-specific payload (text key, colour token, template, source) is a `semantics` observable and
    is not pinned by this record.
 
 ## Consequences
