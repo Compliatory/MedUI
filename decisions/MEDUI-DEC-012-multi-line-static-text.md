@@ -18,14 +18,15 @@ same budget, and `MEDUI-E050` has never had a case because the contract had no m
 
 1. **Budget.** A text node's measurement has a width and a number of lines (minimum 1), each the
    worst case over the approved locales. The node's box must contain that width and
-   `(lines − 1) × lineAdvance + lineHeight`. Overflow in either direction is `MEDUI-E050`, at the
-   text value. Nothing is truncated or ellipsised.
+   `(lines − 1) × lineAdvance + lineHeight`. Horizontal or vertical overflow is `MEDUI-E050`, at the
+   text value; a larger box is accepted. Nothing is truncated or ellipsised. An empty text is one
+   empty line.
 2. **Break rule**, so one string breaks identically everywhere:
    - a break opportunity follows a run of U+0020 that follows another scalar (spaces starting the
      text are part of the first piece);
-   - a break opportunity follows `-` when the `-` follows a scalar other than U+0020 (so not at the
-     start of the text or of a word) and the next scalar starts a word: an ASCII letter or digit,
-     or a scalar at or above U+00C0 other than U+00D7 and U+00F7;
+   - a break opportunity follows `-` when both the scalar before it and the scalar after it are
+     word scalars: an ASCII letter or digit, or a scalar at or above U+00C0 other than U+00D7 and
+     U+00F7 (so never at the start of the text or after a space, tab or other non-word scalar);
    - lines are filled greedily; spaces at the end of a line are dropped and not measured; spaces
      at the start of the text are kept unless they also end the line, so a text of spaces only is
      one empty line;

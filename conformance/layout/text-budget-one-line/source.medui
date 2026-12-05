@@ -1,0 +1,11 @@
+Screen TextBudgetOneLine {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Label {
+        id: notice;
+        width: 120px;
+        height: 16px;
+        text: t("STR-NOTICE");
+        color: Theme.Colors.Title;
+    }
+}

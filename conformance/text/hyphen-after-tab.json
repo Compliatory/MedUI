@@ -1,0 +1,11 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-AFTER-TAB",
+  "description": "a hyphen after a non-word scalar such as a tab is no opportunity",
+  "inputs": {
+    "text": "a\t-bc",
+    "width": 3
+  },
+  "expected": {
+    "error": "word-too-wide"
+  }
+}
