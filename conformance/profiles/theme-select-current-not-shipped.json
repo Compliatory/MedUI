@@ -1,0 +1,26 @@
+{
+  "id": "MEDUI-PROFILE-CASE-THEME-SELECT-CURRENT-NOT-SHIPPED",
+  "profile": {
+    "id": "MEDUI-PROFILE-THEMES",
+    "version": 1
+  },
+  "rules": [
+    "T02"
+  ],
+  "description": "a current theme the product does not ship is an invalid product",
+  "inputs": {
+    "operation": "select-theme",
+    "shipped": [
+      "Default",
+      "Dark"
+    ],
+    "current": "Night",
+    "request": 2,
+    "frame": 7
+  },
+  "expected": {
+    "theme": "Night",
+    "refused": true,
+    "reason": "invalid-product"
+  }
+}

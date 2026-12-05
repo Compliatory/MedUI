@@ -321,20 +321,23 @@ ceiling — and the
 logical view of a package (`schemas/theme.schema.json`); no package bytes or device API are involved.
 
 - **T01 — load.** `load-theme` accepts a package only if it is a valid logical view, satisfies the
-  rules of `spec/themes.md`, belongs to the loading product, names a theme the product ships, defines exactly the ten colour
-  tokens and the product's own, records exactly the product's stroke ceiling, and lists the digest
-  of the screen being loaded. Otherwise it returns `valid:false`
-  and nothing of the package is used, with one `reason`, checked in this order:
-  `invalid-product` (the declaration ships no `Default`, or a name outside the closed set),
-  `invalid-package` (the package alone is invalid: its logical view, its name and index, its
-  strokes against its own recorded ceiling, or its status colours), `other-product`,
+  rules of `spec/themes.md`, belongs to the loading product, names a theme the product ships,
+  defines exactly the ten colour tokens and the product's own, records exactly the product's
+  stroke ceiling, and lists the digest of the screen being loaded. Otherwise it returns
+  `valid:false` and nothing of the package is used, with one `reason`, checked in this order:
+  `invalid-product` (the declaration ships no `Default`, ships a name outside the closed set or a
+  name twice, or declares an extra colour token that is malformed, repeated or one of the ten),
+  `invalid-package` (the package alone is invalid: its logical view, its name and index, its colour
+  token names, its strokes against its own recorded ceiling, or its status colours),
+  `other-product`,
   `not-shipped`, `token-mismatch`, `ceiling-mismatch`, `screen-not-listed`.
 - **T02 — selection.** `select-theme` takes the shipped names, the current theme, a requested
-  index and the frame during which the request arrives. A declaration T01 calls
-  `invalid-product` (no `Default`, or a name outside the closed set) is refused with that reason
-  whatever the request. An index outside the closed set
+  index and the frame during which the request arrives. A shipped list without `Default`, with a
+  name outside the closed set or a repeated name, or a current theme the list does not contain, is
+  refused with `reason: invalid-product` whatever the request. An index outside the closed set
   (`reason: outside-set`), or naming a theme the product does not ship (`reason: not-shipped`), is
-  `refused:true` and the current theme stays; it never falls back to `Default`. A valid request returns the requested theme with `refused:false` and
+  `refused:true` and the current theme stays; it never falls back to `Default`. A valid request
+  returns the requested theme with `refused:false` and
   `fromFrame` equal to the next frame, including a request for the current one: the frame during
   which it arrives is drawn entirely with the previous theme.
 

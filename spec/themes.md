@@ -46,8 +46,8 @@ needs larger text for one mode authors a second screen.
 
 Radius and stroke are drawn entirely within the node's bounds, and a stroke never reduces the
 content box that budgets were computed against. The space is reserved from a product-wide,
-theme-invariant **stroke ceiling**, one `Theme.Stroke` step declared with the product's typography
-and spacing. Adding a theme therefore never recompiles a screen; raising the ceiling is a product
+theme-invariant **stroke ceiling**: a pixel value declared with the product's typography and
+spacing, the `strokeCeiling` of the logical view. Adding a theme therefore never recompiles a screen; raising the ceiling is a product
 change that does.
 
 ## Vocabulary
@@ -63,9 +63,10 @@ change that does.
 
 These ten colour tokens are required; a product may declare further colour tokens (the
 `themeTokens` a semantic case lists are such a product's known tokens), and then every theme of
-that product defines exactly the ten and the product's own. Every theme package defines every token
-of its varying families: there is no inheritance and no fallback to `Default`. The screen language is unchanged: screens use colour tokens as before and
-literal pixel values for spacing. Using typography, spacing, radius or stroke tokens in `.medui` is
+that product defines exactly the ten and the product's own. A product token name follows the
+identifier grammar of `spec/language.md`, is declared once, and is not one of the ten. Every theme package defines every token
+of its varying families: there is no inheritance and no fallback to `Default`. The screen
+language is unchanged: screens use colour tokens as before and literal pixel values for spacing. Using typography, spacing, radius or stroke tokens in `.medui` is
 a later language change. The `themeTokens` input of a semantic case still lists the colour tokens a
 product knows.
 
@@ -82,10 +83,11 @@ All fail closed, with a typed error and no substitution:
 | name outside the closed set, or an index that does not belong to the name | bake, load, selection | `theme-unknown-name`, `theme-index-mismatch`, `theme-index-outside-set`, `theme-select-outside-set`, `theme-select-negative` |
 | a package whose `product` is not the loading product | load | `theme-load-other-product` |
 | a name in the set that the product does not ship | load, selection | `theme-load-not-shipped`, `theme-select-not-shipped` |
+| a product declaration without `Default`, with an unknown or repeated name, a current theme it does not ship, or malformed, repeated or built-in extra tokens | load, selection | `theme-load-no-default`, `theme-load-unknown-shipped`, `theme-load-builtin-product-token`, `theme-select-no-default`, `theme-select-unknown-shipped`, `theme-select-duplicate-shipped`, `theme-select-current-not-shipped` |
 | package bytes do not match their recorded digest | load | — |
-| a token of a varying family missing, duplicated or not declared by the product; typography or spacing in a theme | bake and load | `theme-missing-token`, `theme-malformed-token`, `theme-missing-radius-step`, `theme-unknown-stroke-step`, `theme-typography-in-theme`, `theme-spacing-in-theme`, `theme-load-undeclared-token`, `theme-load-missing-product-token` |
+| a token of a varying family missing, duplicated or not declared by the product; typography or spacing in a theme | bake and load | `theme-missing-token`, `theme-malformed-token`, `theme-missing-radius-step`, `theme-unknown-stroke-step`, `theme-typography-in-theme`, `theme-spacing-in-theme`, `theme-load-undeclared-token`, `theme-load-missing-product-token`, `theme-load-missing-token`, `theme-load-malformed-token` |
 | a stroke value above the stroke ceiling, or a recorded ceiling other than the product's | bake and load | `theme-stroke-over-ceiling`, `theme-load-stroke-over-ceiling`, `theme-load-ceiling-mismatch` |
-| `Nominal`, `Alert` and `Fault` not pairwise distinct | bake | `theme-status-not-distinct` |
+| `Nominal`, `Alert` and `Fault` not pairwise distinct, compared as exact logical channel values | bake and load | `theme-status-not-distinct`, `theme-load-status-not-distinct` |
 | the loaded screen's digest not listed by the package | load | `theme-load-screen-not-listed`, `theme-no-screen` |
 
 Names starting `theme-load-` and `theme-select-` are vectors of the optional candidate

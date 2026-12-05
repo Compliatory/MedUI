@@ -30,7 +30,7 @@ could change geometry under an already proven layout, or fall back silently to a
    already allow; every theme then defines exactly the ten and the product's own, with no
    fallback.
 5. The refusal rules of `spec/themes.md` fail closed. `Nominal`, `Alert` and `Fault` must be
-   pairwise distinct. Text contrast is not yet a contract rule (item 3 below).
+   pairwise distinct as exact logical channel values. Text contrast is not yet a contract rule (item 3 below).
 6. `schemas/theme.schema.json` is the logical view of a package; contract cases pin the rules a
    portable document can show. Loading against a product declaration and run-time selection are
    pinned by the optional candidate profile `MEDUI-PROFILE-THEMES/1` (T01, T02). The screen
