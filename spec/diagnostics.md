@@ -53,3 +53,5 @@ fails at every precision.
 | `MEDUI-E054` | layout | positioned node without fixed dimensions |
 | `MEDUI-E070` | safety | safety-critical node has no requirement |
 | `MEDUI-E071` | safety | unknown CV check |
+| `MEDUI-E072` | safety | node with a golden reference, or a critical button, covered by a later node |
+| `MEDUI-E073` | safety | CV check not applicable to the annotated node |

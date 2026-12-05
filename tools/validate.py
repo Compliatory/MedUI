@@ -34,7 +34,7 @@ GRAMMAR_ENTRIES = {
 UNKNOWN_NAME_CODES = {"MEDUI-E011", "MEDUI-E013", "MEDUI-E034"}
 RESERVED_PREFIXES = ("Zz", "zz")
 # Containers are flattened during compilation: they are never compiled nodes themselves.
-CONTAINERS = {"Row"}
+CONTAINERS = {"Row", "Column", "Grid", "Overlay"}
 # Golden checks are reported de-duplicated, in this canonical order (MEDUI-DEC-009).
 CHECK_ORDER = ["Bounds", "ColorHash"]
 REGISTRY_ROW = re.compile(r"\|\s*`(MEDUI-E[0-9]{3})`\s*\|\s*([a-z]+)\s*\|")
@@ -89,12 +89,13 @@ def dictionary_entries(model_text: str) -> set[str]:
                            for field in re.findall(r"`([A-Za-z0-9_-]+)`", cell))
     closed = model_text.split("### Closed named values", 1)[1].split("| Field |", 1)[1]
     closed = closed.split("\n\n", 1)[0]
-    field = component = None
+    field, owners = None, []
     for row in closed.splitlines()[2:]:
-        cells = [cell.strip().strip("`") for cell in row.strip().strip("|").split("|")]
-        field = cells[0] or field
-        component = cells[1] or component
-        entries.add(f"{component}.{field}={cells[2]}")
+        cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+        field = cells[0].strip("`") or field
+        owners = re.findall(r"`([A-Za-z0-9_-]+)`", cells[1]) or owners
+        member = re.findall(r"`([A-Za-z0-9_-]+)`", cells[2])[0]
+        entries.update(f"{component}.{field}={member}" for component in owners)
     return entries
 
 
@@ -124,11 +125,6 @@ def token_at(source: Path, line: int, column: int) -> str:
         return ""
     match = re.match(rb"[A-Za-z0-9_-]*", lines[line - 1][column - 1:] if column >= 1 else b"")
     return match.group().decode("ascii")
-
-
-def overlaps(a: list[int], b: list[int]) -> bool:
-    """Half-open rectangles [x, y, width, height] share at least one pixel."""
-    return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
 
 
 def check_compiled(case: dict, kinds: set[str], source: Path) -> None:
@@ -161,16 +157,6 @@ def check_compiled(case: dict, kinds: set[str], source: Path) -> None:
             fail(f"{name} node {node['id']!r} has an empty rectangle")
         if surface and (x + width > surface[0] or y + height > surface[1]):
             fail(f"{name} node {node['id']!r} lies outside the pinned surface")
-    nodes = compiled.get("nodes", [])
-    for first, a in enumerate(nodes):
-        for b in nodes[first + 1:]:
-            if not overlaps(a["rect"], b["rect"]):
-                continue
-            # The relative order of overlapping nodes is the observable paint and hit order: a
-            # background lies under what it overlaps, and nothing else may overlap.
-            if b["kind"] == BACKGROUND_KIND or a["kind"] != BACKGROUND_KIND:
-                fail(f"{name} lists {a['id']!r} and {b['id']!r} overlapping in an order the "
-                     "contract does not allow")
     for golden in compiled.get("goldens", []):
         if golden["checks"] != [check for check in CHECK_ORDER if check in golden["checks"]]:
             fail(f"{name} golden {golden['node']!r} checks are not in canonical order")

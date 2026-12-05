@@ -1,0 +1,10 @@
+Screen UnknownDistribute {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Column {
+        id: stack;
+        width: Fill;
+        height: Fill;
+        distribute: ZzAround;
+    }
+}

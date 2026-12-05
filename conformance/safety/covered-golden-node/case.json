@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-SAFETY-COVERED-GOLDEN-NODE",
+  "phase": "safety",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E072", "line": 15, "column": 9 }]
+  }
+}

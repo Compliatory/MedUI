@@ -1,0 +1,9 @@
+Screen ContainerWiderThanSurface {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Column {
+        id: wide;
+        width: 300px;
+        height: Fill;
+    }
+}

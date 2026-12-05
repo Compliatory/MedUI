@@ -8,6 +8,9 @@ later release defines is unknown to an older pin.
 | Construct | Required fields | Optional fields |
 |---|---|---|
 | `Row` | `id`, `height` | `spacing`, `background` |
+| `Column` | `id`, `width`, `height` | `spacing`, `background`, `align`, `distribute`, `requirement` |
+| `Grid` | `id`, `width`, `height`, `columns` | `spacing`, `background`, `align`, `requirement` |
+| `Overlay` | `id`, `width`, `height` | `background`, `align`, `valign`, `requirement` |
 | `CriticalButton` | `id`, `requirement`, `width`, `height`, `label`, `color`, `on_press` | `position` |
 | `Button` | `id`, `width`, `height`, `label`, `color`, `source` | `position`, `requirement` |
 | `VulkanViewport` | `id`, `width`, `height`, `stream_source` | `position` |
@@ -36,13 +39,14 @@ that syntactically valid value.
 | `states` | non-empty list of `t("KEY")` values |
 | `color`, `background` | `Theme.Colors.<Token>` |
 | `colors` | non-empty list of `Theme.Colors.<Token>` values |
-| `on_press`, `format` | member of the field's closed set (below) |
+| `on_press`, `format`, `align`, `distribute`, `valign` | member of the field's closed set (below) |
+| `columns` | positive integer |
 | `charset` | named value, resolved against the implementation's baked charsets |
 | `max_length` | positive integer |
 
 ### Closed named values
 
-`format` and `on_press` accept only the members below. A syntactically valid identifier that is not
+`format`, `on_press`, `align`, `distribute` and `valign` accept only the members below. A syntactically valid identifier that is not
 a member reports `MEDUI-E034`; a value of the wrong *kind* still reports `MEDUI-E033`.
 
 | Field | Component | Members | Rendering |
@@ -51,6 +55,16 @@ a member reports `MEDUI-E034`; a value of the wrong *kind* still reports `MEDUI-
 | | | `DateTimeSeconds` | `YYYY-MM-DD HH:MM:SS` |
 | `on_press` | `CriticalButton` | `NoOp` | no effect |
 | | | `TriggerHalt` | requests the host's halt path |
+| `align` | `Column`, `Grid`, `Overlay` | `Start` (default) | child at the leading edge of the cross axis |
+| | | `Center` | child centred, truncating |
+| | | `End` | child at the trailing edge |
+| `distribute` | `Column` | `Start` (default) | free height after the last child |
+| | | `Center` | half the free height before the first child, truncating |
+| | | `End` | free height before the first child |
+| | | `SpaceBetween` | free height shared between children, truncating |
+| `valign` | `Overlay` | `Top` (default) | child at the top of the box |
+| | | `Center` | child centred, truncating |
+| | | `Bottom` | child at the bottom |
 
 Every member above is pinned by a positive conformance case as well as a negative one: a closed set
 whose members are all rejected would otherwise satisfy the rejection cases while implementing an
@@ -67,6 +81,77 @@ compile-time guarantee into configuration.
 Closing `on_press` is what keeps a critical control honest: a screen that can name any system event
 can name one the host does not implement, and the press of a critical button is the worst place to
 discover it.
+
+`Start` and `End` are logical edges. Today they are left and right; a later right-to-left decision
+can mirror them without a language change.
+
+## Containers
+
+`Row`, `Column`, `Grid` and `Overlay` are containers (MEDUI-DEC-011). They are resolved at build
+time into their descendants' rectangles and, with a `background`, one synthesized `Panel`; a
+container itself is never a compiled node.
+
+- **Nesting.** A container holds leaves and containers. At most four containers enclose one
+  another, `Row` included and the screen's `layout:` not counted; a fifth is `MEDUI-E010` at its
+  component name. A `Row` with a `Row` ancestor at any distance is `MEDUI-E015`. Containers need
+  a `Vertical` screen.
+- **No position.** A container has no `position` field. Its children may be positioned, in
+  absolute surface coordinates, and must lie inside the container's box (`MEDUI-E051`).
+- **Sizes.** A top-level container takes `width: Fill` as the padded content width and is placed at
+  its leading edge; a fixed width wider than the content box is `MEDUI-E052`. A `Row` below another
+  container has no `width`: it takes the width its parent offers. A `Column`, `Grid` or `Overlay`
+  may be empty.
+
+### Layout arithmetic
+
+All arithmetic is integer and truncating; a remainder is left unused at the end. `n` counts the
+children in flow — a positioned child counts nowhere.
+
+- **Main axis** of a `Row` (widths) or `Column` (heights): refused if `spacing × (n − 1)` exceeds
+  the space, if a fixed size exceeds what is left, or if `Fill` would receive nothing.
+  `Fill = (space − spacing × (n − 1) − fixed) / fillCount`.
+- **Cross axis**: `Fill` is the whole extent; a fixed size must not exceed it.
+- **Placement** in a free extent: `Start` and `Top` give `0`, `Center` gives
+  `(extent − size) / 2`, `End` and `Bottom` give `extent − size`.
+- **`Row`**: children start to end, at the row's top.
+- **`Column`**: children top to bottom, each placed across by `align`. The free height is
+  `height − (sum of heights + spacing × (n − 1))`, or `0` when any child is `Fill`. The first child
+  starts at `0` (`Start`), `free / 2` (`Center`) or `free` (`End`). `SpaceBetween` starts at `0` and
+  adds `free / (n − 1)` after each child when `n > 1`.
+- **`Grid`**: `rows = ceil(n / columns)`, `1` when `n` is `0`. Cell width is
+  `(width − spacing × (columns − 1)) / columns` and cell height
+  `(height − spacing × (rows − 1)) / rows`; a cell without area is refused. Children fill cells row
+  by row in source order, placed across the cell by `align` and at its top; `Fill` takes the cell.
+- **`Overlay`**: each child is placed in the whole box by `align` and `valign`; `Fill` takes the box.
+
+Every such refusal is `MEDUI-E051`. Under `Vertical { spacing: s; padding: p; }`, the same children
+give the same rectangles listed directly or inside one
+`Column { width: Fill; height: Fill; spacing: s; }` with default `align` and `distribute`: no root
+container is implied, and a wrapper adds only a nesting level, an id and, with a `background`, a node.
+
+### Overlap and paint order
+
+Two rectangles overlap when they share a pixel. Node order is document order, depth first, each
+container's background immediately before its descendants, adjusted so that every overlapping
+pair is ordered as follows:
+
+1. Two nodes in different children of one `Overlay`, at any depth below them, may overlap; the node
+   in the later child is later, so it is painted over and hit first.
+2. Otherwise a background is earlier than every node it overlaps: under its own descendants, under
+   a nested container's background, and under a positioned node written before its container.
+3. Any other overlap is `MEDUI-E051`.
+
+### Safety on containers
+
+- `@safety_critical` on a `Column`, `Grid` or `Overlay` selects its `<id>-background` for a golden
+  reference. Without a `background` it selects nothing and is `MEDUI-E012` at the component name.
+  The annotation promotes `requirement` as on any component (`MEDUI-E070`). Its only applicable
+  check is `Bounds`: children paint other colours inside the rectangle, so `ColorHash` on a
+  container is `MEDUI-E073`. `Row` stays unannotatable.
+- **A verified node is not covered.** No node later in paint order may overlap, even partially, a
+  node that has a golden reference or a `CriticalButton`, annotated or not. The descendants of an
+  annotated container are exempt over its background. Such a cover is `MEDUI-E072` at the
+  covering node's component name; the rule is geometric, so a transparent cover is refused too.
 
 ## Resource identifiers
 
@@ -143,8 +228,9 @@ MEDUI-DEC-009 makes the compiled screen observable in conformance cases through
   table above; a container's `background` produces a node of kind `Panel`, named
   `<container id>-background`, with the container's rectangle. `Panel` is a compiled kind only.
 - **Order.** Node order is paint order and reverse node order is hit order. It is compared only
-  between nodes whose rectangles share a pixel. A background precedes every node it overlaps, even a
-  positioned node written before its container; no other overlap is accepted.
+  between nodes whose rectangles share a pixel, and those pairs follow "Overlap and paint order"
+  above: a background precedes every node it overlaps, even a positioned node written before its
+  container, except where a later `Overlay` child covers it.
 - **Goldens.** Each golden names a node and its checks, de-duplicated in the order `Bounds`,
   `ColorHash`. Goldens are compared as a set keyed by node.
 

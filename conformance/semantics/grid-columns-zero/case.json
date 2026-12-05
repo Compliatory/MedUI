@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-GRID-COLUMNS-ZERO",
+  "phase": "semantics",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E033", "line": 8, "column": 18 }]
+  }
+}

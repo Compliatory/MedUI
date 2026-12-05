@@ -1,0 +1,10 @@
+Screen GridColumnsZero {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Grid {
+        id: tiles;
+        width: Fill;
+        height: Fill;
+        columns: 0;
+    }
+}

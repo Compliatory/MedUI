@@ -1,0 +1,10 @@
+Screen UnknownValign {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Overlay {
+        id: box;
+        width: Fill;
+        height: Fill;
+        valign: ZzBaseline;
+    }
+}

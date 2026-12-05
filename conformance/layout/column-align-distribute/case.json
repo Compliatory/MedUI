@@ -1,0 +1,23 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-COLUMN-ALIGN-DISTRIBUTE",
+  "phase": "layout",
+  "source": "source.medui",
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [400, 200],
+      "nodes": [
+        { "id": "a1", "kind": "VulkanViewport", "rect": [0, 0, 40, 50] },
+        { "id": "a2", "kind": "VulkanViewport", "rect": [0, 60, 60, 30] },
+        { "id": "b1", "kind": "VulkanViewport", "rect": [130, 54, 40, 50] },
+        { "id": "b2", "kind": "VulkanViewport", "rect": [119, 114, 61, 31] },
+        { "id": "d1", "kind": "VulkanViewport", "rect": [260, 120, 40, 50] },
+        { "id": "d2", "kind": "VulkanViewport", "rect": [240, 170, 60, 30] },
+        { "id": "e1", "kind": "VulkanViewport", "rect": [300, 0, 100, 50] },
+        { "id": "e2", "kind": "VulkanViewport", "rect": [300, 99, 20, 30] },
+        { "id": "e3", "kind": "VulkanViewport", "rect": [300, 178, 20, 21] }
+      ]
+    }
+  }
+}

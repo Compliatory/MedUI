@@ -1,0 +1,16 @@
+Screen PositionedFillInContainer {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Overlay {
+        id: box;
+        width: Fill;
+        height: Fill;
+        VulkanViewport {
+            id: floating;
+            width: Fill;
+            height: 20px;
+            position: 0px, 0px;
+            stream_source: "FLOATING";
+        }
+    }
+}

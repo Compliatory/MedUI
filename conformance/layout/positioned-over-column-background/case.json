@@ -1,0 +1,21 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-POSITIONED-OVER-COLUMN-BACKGROUND",
+  "phase": "layout",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": ["Theme.Colors.Neutral"]
+  },
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [200, 100],
+      "nodes": [
+        { "id": "col-background", "kind": "Panel", "rect": [0, 0, 200, 100] },
+        { "id": "badge", "kind": "VulkanViewport", "rect": [150, 10, 40, 20] },
+        { "id": "inner", "kind": "VulkanViewport", "rect": [0, 0, 100, 50] },
+        { "id": "pinned", "kind": "VulkanViewport", "rect": [120, 60, 50, 30] }
+      ]
+    }
+  }
+}

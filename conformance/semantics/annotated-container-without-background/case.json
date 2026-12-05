@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-SEMANTICS-ANNOTATED-CONTAINER-WITHOUT-BACKGROUND",
+  "phase": "semantics",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E012", "line": 5, "column": 5 }]
+  }
+}

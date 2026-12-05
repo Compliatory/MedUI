@@ -1,0 +1,22 @@
+Screen RootColumnWrapped {
+    layout: Vertical { spacing: 8px; padding: 16px; }
+    surface: 300px, 200px;
+    Column {
+        id: root;
+        width: Fill;
+        height: Fill;
+        spacing: 8px;
+        VulkanViewport {
+            id: p1;
+            width: Fill;
+            height: 40px;
+            stream_source: "P1";
+        }
+        VulkanViewport {
+            id: p2;
+            width: 100px;
+            height: Fill;
+            stream_source: "P2";
+        }
+    }
+}

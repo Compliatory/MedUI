@@ -1,0 +1,20 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-NESTING-DEPTH-FOUR",
+  "phase": "layout",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": ["Theme.Colors.Neutral"]
+  },
+  "expected": {
+    "valid": true,
+    "diagnostics": [],
+    "compiled": {
+      "surface": [200, 100],
+      "nodes": [
+        { "id": "a-background", "kind": "Panel", "rect": [0, 0, 200, 100] },
+        { "id": "d-background", "kind": "Panel", "rect": [0, 0, 50, 50] },
+        { "id": "leaf", "kind": "VulkanViewport", "rect": [0, 0, 50, 50] }
+      ]
+    }
+  }
+}

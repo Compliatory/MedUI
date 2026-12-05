@@ -1,0 +1,9 @@
+{
+  "id": "MEDUI-CASE-SYNTAX-ROW-UNDER-COLUMN-UNDER-ROW",
+  "phase": "syntax",
+  "source": "source.medui",
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E015", "line": 11, "column": 13 }]
+  }
+}

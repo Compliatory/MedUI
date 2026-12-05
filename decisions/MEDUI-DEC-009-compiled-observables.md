@@ -35,7 +35,8 @@ rectangles, and both pass `safety` while selecting different goldens.
    share a pixel. A consumer must reproduce the listed relative order of every such pair; the
    order of nodes that do not overlap is not compared, so a consumer may keep its own order there.
    A background is ordered before every node it overlaps, including a positioned node written
-   before its container; no other overlap is accepted in the 0.4.0 dictionary.
+   before its container. The only other overlap is between children of one `Overlay`, ordered by
+   [MEDUI-DEC-011](MEDUI-DEC-011-layout-containers.md).
 5. **Goldens.** A consumer claiming `safety` produces exactly the listed golden nodes, each with
    its checks de-duplicated and in the canonical order `Bounds`, `ColorHash`, whatever order the
    annotation wrote them in. Goldens are compared as a set keyed by node; their listed order is

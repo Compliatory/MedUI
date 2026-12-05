@@ -12,7 +12,7 @@
     "positions": "full",
     "local_extensions": [
       {
-        "entry": "Column",
+        "entry": "Gauge",
         "proposal": "MEDUI-DEC-999"
       }
     ]

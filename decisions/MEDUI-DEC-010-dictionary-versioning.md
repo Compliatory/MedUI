@@ -68,7 +68,7 @@ extension from drift.
 the "defined by the pin" and repeated-entry rules on contract cases, because a schema does not know
 the dictionary; a contract case's manifest is read as pinned to the commit that contains it. A
 consumer harness checks the same rules against its own pinned commit. Array of tables in TOML is written as
-inline tables, `local_extensions = [{ entry = "Column", proposal = "…/issues/32" }]`, as `profiles`
+inline tables, `local_extensions = [{ entry = "Gauge", proposal = "…/issues/N" }]`, as `profiles`
 already is.
 
 These mechanisms constrain what a manifest can declare; they establish neither certification nor

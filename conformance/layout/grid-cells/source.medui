@@ -1,0 +1,48 @@
+Screen GridCells {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 330px, 300px;
+    Grid {
+        id: tiles;
+        width: Fill;
+        height: 230px;
+        columns: 3;
+        spacing: 10px;
+        background: Theme.Colors.Neutral;
+        VulkanViewport {
+            id: v1;
+            width: 50px;
+            height: 40px;
+            stream_source: "V1";
+        }
+        VulkanViewport {
+            id: v2;
+            width: Fill;
+            height: Fill;
+            stream_source: "V2";
+        }
+        VulkanViewport {
+            id: v3;
+            width: 103px;
+            height: 110px;
+            stream_source: "V3";
+        }
+        VulkanViewport {
+            id: v4;
+            width: 20px;
+            height: 20px;
+            stream_source: "V4";
+        }
+        VulkanViewport {
+            id: v5;
+            width: 21px;
+            height: 110px;
+            stream_source: "V5";
+        }
+    }
+    VulkanViewport {
+        id: tail;
+        width: Fill;
+        height: Fill;
+        stream_source: "TAIL";
+    }
+}

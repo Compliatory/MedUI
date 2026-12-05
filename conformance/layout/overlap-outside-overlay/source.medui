@@ -1,0 +1,22 @@
+Screen OverlapOutsideOverlay {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Column {
+        id: stack;
+        width: Fill;
+        height: Fill;
+        VulkanViewport {
+            id: under;
+            width: 100px;
+            height: 60px;
+            stream_source: "UNDER";
+        }
+        VulkanViewport {
+            id: over;
+            width: 40px;
+            height: 40px;
+            position: 20px, 20px;
+            stream_source: "OVER";
+        }
+    }
+}

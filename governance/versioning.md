@@ -113,8 +113,8 @@ by kind, unless the consumer declares it:
 
 ```toml
 local_extensions = [
-  { entry = "Column", proposal = "https://github.com/Compliatory/MedUI/issues/32" },
-  { entry = "Column.align=Center", proposal = "https://github.com/Compliatory/MedUI/issues/32" },
+  { entry = "Gauge", proposal = "https://github.com/Compliatory/MedUI/issues/99" },
+  { entry = "Column.max_width", proposal = "https://github.com/Compliatory/MedUI/issues/99" },
   { entry = "MDUX-X001", proposal = "MEDUI-DEC-010" },
 ]
 ```

@@ -10,3 +10,4 @@
 - [MEDUI-DEC-008](MEDUI-DEC-008-interaction-profiles.md)
 - [MEDUI-DEC-009](MEDUI-DEC-009-compiled-observables.md)
 - [MEDUI-DEC-010](MEDUI-DEC-010-dictionary-versioning.md)
+- [MEDUI-DEC-011](MEDUI-DEC-011-layout-containers.md)

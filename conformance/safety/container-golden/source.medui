@@ -1,0 +1,24 @@
+Screen ContainerGolden {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    @safety_critical(cv_check: [Bounds])
+    Column {
+        id: panel;
+        width: Fill;
+        height: 60px;
+        requirement: "REQ-CG-001";
+        background: Theme.Colors.Neutral;
+        VulkanViewport {
+            id: v;
+            width: 100px;
+            height: 40px;
+            stream_source: "V";
+        }
+    }
+    VulkanViewport {
+        id: tail;
+        width: Fill;
+        height: Fill;
+        stream_source: "TAIL";
+    }
+}

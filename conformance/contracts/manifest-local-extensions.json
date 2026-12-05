@@ -12,11 +12,11 @@
     "positions": "full",
     "local_extensions": [
       {
-        "entry": "Column",
+        "entry": "Gauge",
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       },
       {
-        "entry": "Column.align",
+        "entry": "Gauge.style",
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       },
       {
@@ -24,15 +24,15 @@
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       },
       {
-        "entry": "Column.align=Top-Left",
+        "entry": "Gauge.style=Top-Left",
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       },
       {
-        "entry": "Column.align=3-Up",
+        "entry": "Gauge.style=3-Up",
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       },
       {
-        "entry": "Column.align=Center",
+        "entry": "Gauge.style=Arc",
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       },
       {
