@@ -134,7 +134,7 @@ def theme_problems(theme: dict) -> list[str]:
     if any(value > theme["strokeCeiling"] for value in theme["stroke"].values()):
         problems.append("a stroke value exceeds the product's stroke ceiling")
     named = set(schemas_theme_colors())
-    if any(not re.fullmatch(r"[A-Z][A-Za-z0-9]*", token) for token in set(theme["colors"]) - named):
+    if any(not re.fullmatch(r"[A-Za-z0-9_-]+", token) for token in set(theme["colors"]) - named):
         problems.append("a product colour token is not a token name")
     status = [tuple(theme["colors"][token]) for token in ("Nominal", "Alert", "Fault")]
     if len(set(status)) != len(status):

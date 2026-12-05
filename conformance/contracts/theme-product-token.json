@@ -1,7 +1,7 @@
 {
   "id": "MEDUI-CONTRACT-CASE-THEME-PRODUCT-TOKEN",
   "schema": "theme",
-  "description": "a product-defined colour token is allowed beside the ten named tokens",
+  "description": "product-defined colour tokens, with any language identifier as name, are allowed beside the ten named tokens",
   "document": {
     "theme": {
       "name": "Default",
@@ -71,6 +71,12 @@
       ],
       "CriticalAction": [
         0.9,
+        0.1,
+        0.1,
+        1.0
+      ],
+      "critical_action-2": [
+        0.8,
         0.1,
         0.1,
         1.0
