@@ -1,0 +1,24 @@
+{
+  "id": "MEDUI-PROFILE-CASE-THEME-SELECT-NEGATIVE",
+  "profile": {
+    "id": "MEDUI-PROFILE-THEMES",
+    "version": 1
+  },
+  "rules": [
+    "T02"
+  ],
+  "description": "a negative index is refused and never falls back to Default",
+  "inputs": {
+    "operation": "select-theme",
+    "shipped": [
+      "Default",
+      "Dark"
+    ],
+    "current": "Dark",
+    "request": -1
+  },
+  "expected": {
+    "theme": "Dark",
+    "refused": true
+  }
+}

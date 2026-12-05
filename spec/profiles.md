@@ -21,6 +21,7 @@ are optional, independent of compiler phases, and require every case for the cla
 `profiles` is an optional, nonempty array in the consumer manifest; duplicate claims are rejected.
 An absent array claims nothing. An unknown ID/version or unknown manifest key is rejected.
 Presentation and binding claims do not imply interaction or exact-pixel equivalence.
+`MEDUI-PROFILE-THEMES/1` (candidate) covers theme loading and selection.
 `MEDUI-PROFILE-PRESENTATION/1` covers P01/P02 only. Exact-pixel support is a separate optional
 `MEDUI-PROFILE-PIXELS/1` claim covering P03; a presentation-only consumer need not claim it.
 
@@ -39,7 +40,7 @@ cases nor change their outcomes.
 ### Vector protocol
 
 `inputs.operation` selects `rendered-check`, `aggregate-evidence`, `normalize`, `hit`, `events`,
-`edit`, `boundary`, `bind`, `present`, or `pixels`. Each operates on the supplied public data and
+`edit`, `boundary`, `bind`, `present`, `pixels`, `load-theme` or `select-theme`. Each operates on the supplied public data and
 returns the members asserted in `expected`; omitted expected members impose no assertion.
 Malformed scenario inputs return `valid:false` (or the specified operation's failure outcome),
 without partial publication. The following fixture defaults are part of vector interpretation:
@@ -311,6 +312,21 @@ each such comparison.
   array representation. Once identities agree,
   bytes compare exactly. Product-specific captured corpora must carry these declarations;
   synthetic geometry and colour vectors assert no cross-backend pixel parity.
+
+## MEDUI-PROFILE-THEMES, version 1
+
+Logical observations of theme loading and selection (MEDUI-DEC-013, `spec/themes.md`). Inputs are
+the product's declaration — shipped theme names and stroke ceiling — and the logical view of a
+package (`schemas/theme.schema.json`); no package bytes or device API are involved.
+
+- **T01 — load.** `load-theme` accepts a package only if it is a valid logical view, satisfies the
+  rules of `spec/themes.md`, names a theme the product ships, records exactly the product's stroke
+  ceiling, and lists the digest of the screen being loaded. Otherwise it returns `valid:false`
+  and nothing of the package is used.
+- **T02 — selection.** `select-theme` takes the shipped names, the current theme and a requested
+  index. An index outside the closed set, or naming a theme the product does not ship, is
+  `refused:true` and the current theme stays; it never falls back to `Default`. A valid request
+  returns the requested theme with `refused:false`, including a request for the current one.
 
 ## Adoption
 

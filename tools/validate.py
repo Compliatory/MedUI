@@ -394,7 +394,7 @@ def main() -> None:
     registry = load_json(ROOT / "profiles/registry.json")
     declared = {}
     profile_text = (ROOT / "spec/profiles.md").read_text(encoding="utf-8")
-    documented_rules = set(re.findall(r"\*\*([REIBP][0-9]{2}) —", profile_text))
+    documented_rules = set(re.findall(r"\*\*([REIBPT][0-9]{2}) —", profile_text))
     if set(registry) != {"profiles"}:
         fail("profiles/registry.json has unknown top-level members")
     for profile in registry["profiles"]:

@@ -1,0 +1,24 @@
+{
+  "id": "MEDUI-PROFILE-CASE-THEME-SELECT-CURRENT",
+  "profile": {
+    "id": "MEDUI-PROFILE-THEMES",
+    "version": 1
+  },
+  "rules": [
+    "T02"
+  ],
+  "description": "selecting the current theme is not a refusal",
+  "inputs": {
+    "operation": "select-theme",
+    "shipped": [
+      "Default",
+      "Dark"
+    ],
+    "current": "Dark",
+    "request": 2
+  },
+  "expected": {
+    "theme": "Dark",
+    "refused": false
+  }
+}

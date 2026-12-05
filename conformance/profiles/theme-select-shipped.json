@@ -1,0 +1,24 @@
+{
+  "id": "MEDUI-PROFILE-CASE-THEME-SELECT-SHIPPED",
+  "profile": {
+    "id": "MEDUI-PROFILE-THEMES",
+    "version": 1
+  },
+  "rules": [
+    "T02"
+  ],
+  "description": "a shipped theme is selected",
+  "inputs": {
+    "operation": "select-theme",
+    "shipped": [
+      "Default",
+      "Dark"
+    ],
+    "current": "Default",
+    "request": 2
+  },
+  "expected": {
+    "theme": "Dark",
+    "refused": false
+  }
+}

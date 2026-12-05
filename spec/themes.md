@@ -76,20 +76,24 @@ All fail closed, with a typed error and no substitution:
 
 | Condition | When | Pinned by |
 |---|---|---|
-| name outside the closed set, or an index that does not belong to the name | bake, load, selection | `theme-unknown-name`, `theme-index-mismatch`, `theme-index-outside-set` |
-| a name in the set that the product does not ship | selection | — |
+| name outside the closed set, or an index that does not belong to the name | bake, load, selection | `theme-unknown-name`, `theme-index-mismatch`, `theme-index-outside-set`, `theme-select-outside-set`, `theme-select-negative` |
+| a name in the set that the product does not ship | load, selection | `theme-load-not-shipped`, `theme-select-not-shipped` |
 | package bytes do not match their recorded digest | load | — |
 | a token of a varying family missing, duplicated or unknown; typography or spacing in a theme | bake and load | `theme-missing-token`, `theme-unknown-token`, `theme-missing-radius-step`, `theme-unknown-stroke-step`, `theme-typography-in-theme`, `theme-spacing-in-theme` |
-| a stroke value above the product's stroke ceiling | bake and load | `theme-stroke-over-ceiling` |
+| a stroke value above the stroke ceiling, or a recorded ceiling other than the product's | bake and load | `theme-stroke-over-ceiling`, `theme-load-stroke-over-ceiling`, `theme-load-ceiling-mismatch` |
 | `Nominal`, `Alert` and `Fault` not pairwise distinct | bake | `theme-status-not-distinct` |
 | a text colour below the product's declared minimum contrast against its background | bake | — |
-| the loaded screen's digest not listed by the package | load | `theme-no-screen` (shape only) |
+| the loaded screen's digest not listed by the package | load | `theme-load-screen-not-listed`, `theme-no-screen` |
 
-Rows marked "—" depend on product bytes or device state that a portable case cannot supply.
+Names starting `theme-load-` and `theme-select-` are vectors of the optional candidate
+`MEDUI-PROFILE-THEMES/1` (`spec/profiles.md`); the others are contract cases on the logical view.
+Rows marked "—" depend on package bytes that a portable case cannot supply.
 The contrast figure is for domain review and is not fixed here (MedUI #46); a product declares the
 minimum its bake applies.
 
-Every shipped theme is validated at start-up, so selecting one is a switch between validated
+The logical view records the stroke ceiling the package was baked against; a loader compares it
+with the product's own declaration, never trusting the package alone. Every shipped theme is
+validated at start-up, so selecting one is a switch between validated
 tables, taking effect on a frame boundary: no frame mixes two themes. A refused selection leaves the
 current theme in place and is reported; it never silently becomes `Default`. Colour alone never
 carries a state: status indicators keep their per-state approved text.

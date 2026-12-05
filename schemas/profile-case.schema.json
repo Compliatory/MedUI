@@ -31,7 +31,8 @@
             "MEDUI-PROFILE-INTERACTION",
             "MEDUI-PROFILE-BINDING",
             "MEDUI-PROFILE-PRESENTATION",
-            "MEDUI-PROFILE-PIXELS"
+            "MEDUI-PROFILE-PIXELS",
+            "MEDUI-PROFILE-THEMES"
           ]
         },
         "version": {
@@ -62,7 +63,9 @@
           "B04",
           "P01",
           "P02",
-          "P03"
+          "P03",
+          "T01",
+          "T02"
         ]
       },
       "minItems": 1,
@@ -89,7 +92,9 @@
             "events",
             "bind",
             "pixels",
-            "present"
+            "present",
+            "load-theme",
+            "select-theme"
           ]
         }
       }

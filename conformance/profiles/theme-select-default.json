@@ -1,0 +1,24 @@
+{
+  "id": "MEDUI-PROFILE-CASE-THEME-SELECT-DEFAULT",
+  "profile": {
+    "id": "MEDUI-PROFILE-THEMES",
+    "version": 1
+  },
+  "rules": [
+    "T02"
+  ],
+  "description": "Default is selected by index 0",
+  "inputs": {
+    "operation": "select-theme",
+    "shipped": [
+      "Default",
+      "Dark"
+    ],
+    "current": "Dark",
+    "request": 0
+  },
+  "expected": {
+    "theme": "Default",
+    "refused": false
+  }
+}
