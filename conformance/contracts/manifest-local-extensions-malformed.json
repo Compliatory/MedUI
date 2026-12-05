@@ -1,7 +1,7 @@
 {
   "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-MALFORMED",
   "schema": "consumer-manifest",
-  "description": "a local extension outside the four entry forms is rejected",
+  "description": "a local extension outside the four entry forms (here a space) is rejected",
   "document": {
     "repository": "https://github.com/Compliatory/MedUI",
     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -12,7 +12,7 @@
     "positions": "full",
     "local_extensions": [
       {
-        "entry": "column.Align",
+        "entry": "Column align",
         "proposal": "https://github.com/Compliatory/MedUI/issues/32"
       }
     ]

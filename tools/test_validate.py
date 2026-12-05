@@ -66,6 +66,12 @@ class RepositoryValidationTests(unittest.TestCase):
                                 text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_unknown_name_case_without_reserved_prefix(self):
+        source = self.root / "conformance/semantics/unknown-component/source.medui"
+        source.write_text(source.read_text(encoding="utf-8").replace("ZzMystery", "Mystery"),
+                          encoding="utf-8")
+        self.assert_rejected("is not a reserved unknown name")
+
     def test_undocumented_rule(self):
         self.rewrite("profiles/registry.json",
                      lambda registry: registry["profiles"][0]["rules"].append("R99"))
