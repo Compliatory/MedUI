@@ -1,0 +1,16 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-EMPTY",
+  "schema": "consumer-manifest",
+  "description": "an empty local_extensions array declares nothing and is rejected",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics"
+    ],
+    "positions": "full",
+    "local_extensions": []
+  },
+  "valid": false
+}

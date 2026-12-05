@@ -1,0 +1,20 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-MISSING-PROPOSAL",
+  "schema": "consumer-manifest",
+  "description": "a local extension without a proposal is rejected",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics"
+    ],
+    "positions": "full",
+    "local_extensions": [
+      {
+        "entry": "Column"
+      }
+    ]
+  },
+  "valid": false
+}

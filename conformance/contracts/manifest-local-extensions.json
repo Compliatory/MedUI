@@ -1,0 +1,37 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS",
+  "schema": "consumer-manifest",
+  "description": "manifest with declared local extensions",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics"
+    ],
+    "positions": "full",
+    "local_extensions": [
+      {
+        "entry": "Column",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      },
+      {
+        "entry": "Column.align",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      },
+      {
+        "entry": "Column.align=Center",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      },
+      {
+        "entry": "Label.lines",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/35"
+      },
+      {
+        "entry": "MDUX-X001",
+        "proposal": "MEDUI-DEC-010"
+      }
+    ]
+  },
+  "valid": true
+}
