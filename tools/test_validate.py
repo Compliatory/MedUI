@@ -90,6 +90,17 @@ class RepositoryValidationTests(unittest.TestCase):
                          encoding="utf-8")
         self.assert_rejected("the dictionary defines reserved unknown names")
 
+    def test_layout_case_without_image_size(self):
+        self.rewrite("conformance/layout/image-size-mismatch/case.json",
+                     lambda case: case["inputs"].pop("imageSizes"))
+        self.assert_rejected("without the size of an image")
+
+    def test_refused_field_on_another_component(self):
+        source = self.root / "conformance/semantics/button-with-on-press/source.medui"
+        source.write_text(source.read_text(encoding="utf-8").replace("Button {", "Clock  {"),
+                          encoding="utf-8")
+        self.assert_rejected("is not a reserved unknown name")
+
     def test_image_size_without_identifier(self):
         self.rewrite("conformance/layout/image-size-mismatch/case.json", lambda case:
                      case["inputs"].update(imageIds=[]))

@@ -156,6 +156,15 @@ def token_at(source: Path, line: int, column: int) -> str:
     return match.group().decode("ascii")
 
 
+def component_at(source: Path, line: int) -> str:
+    """The component or container whose block holds a 1-based line of a fixture."""
+    for text in reversed(source.read_bytes().split(b"\n")[:line]):
+        match = re.match(rb"\s*([A-Z][A-Za-z]*)\s*\{", text)
+        if match:
+            return match.group(1).decode("ascii")
+    return ""
+
+
 def overlaps(a: list[int], b: list[int]) -> bool:
     """Half-open rectangles [x, y, width, height] share at least one pixel."""
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
@@ -340,6 +349,12 @@ def main() -> None:
         sized = [image["id"] for image in inputs.get("imageSizes", [])]
         if len(sized) != len(set(sized)) or not set(sized) <= set(inputs.get("imageIds", [])):
             fail(f"{case['id']} sizes an image twice or one outside its imageIds")
+        # A layout is solved with image sizes, so a case that compiles one supplies them.
+        solved = case["phase"] == "layout" or "compiled" in case.get("expected", {})
+        if solved:
+            used = re.findall(r'img\("([^"]*)"\)', source.read_text(encoding="utf-8"))
+            if set(used) & set(inputs.get("imageIds", [])) - set(sized):
+                fail(f"{case['id']} solves a layout without the size of an image it names")
         text_packages = inputs.get("textPackages", [])
         if not isinstance(text_packages, list):
             fail(f"{case['id']} has invalid text packages")
@@ -397,7 +412,8 @@ def main() -> None:
                 token = token_at(source, diagnostic["line"], diagnostic["column"])
                 reserved_kind = diagnostic["code"] == "MEDUI-E011" and token == BACKGROUND_KIND
                 misplaced = (diagnostic["code"] == "MEDUI-E013"
-                             and any(entry.endswith("." + token) for entry in REFUSED_ENTRIES))
+                             and f"{component_at(source, diagnostic['line'])}.{token}"
+                             in REFUSED_ENTRIES)
                 if not token.startswith(RESERVED_PREFIXES) and not reserved_kind and not misplaced:
                     fail(f"{case['id']} expects {diagnostic['code']} for {token!r}, which is not a "
                          "reserved unknown name (MEDUI-DEC-010)")
