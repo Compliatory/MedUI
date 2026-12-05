@@ -63,6 +63,31 @@ def is_int(value: object) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+def dictionary_entries(model_text: str) -> set[str]:
+    """The entries spec/component-model.md defines, in local_extensions spelling (MEDUI-DEC-010).
+
+    Components and their fields come from the construct table, members from the closed named
+    values table. The compiled background kind is reserved, so it counts as defined.
+    """
+    entries = {BACKGROUND_KIND}
+    construct = model_text.split("| Construct |", 1)[1].split("\n\n", 1)[0]
+    for row in construct.splitlines()[2:]:
+        cells = [cell.strip() for cell in row.strip().strip("|").split("|")]
+        component = cells[0].strip("`")
+        entries.add(component)
+        for cell in cells[1:]:
+            entries.update(f"{component}.{field}" for field in re.findall(r"`([a-z_]+)`", cell))
+    closed = model_text.split("### Closed named values", 1)[1].split("| Field |", 1)[1]
+    closed = closed.split("\n\n", 1)[0]
+    field = component = None
+    for row in closed.splitlines()[2:]:
+        cells = [cell.strip().strip("`") for cell in row.strip().strip("|").split("|")]
+        field = cells[0] or field
+        component = cells[1] or component
+        entries.add(f"{component}.{field}={cells[2]}")
+    return entries
+
+
 def overlaps(a: list[int], b: list[int]) -> bool:
     """Half-open rectangles [x, y, width, height] share at least one pixel."""
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
@@ -189,6 +214,7 @@ def main() -> None:
         fail("spec/component-model.md construct table is missing, authors the background kind, "
              "or lacks a container")
     compiled_kinds = (components - CONTAINERS) | {BACKGROUND_KIND}
+    defined_entries = dictionary_entries(model_text)
 
     aliases = load_json(ROOT / "compat/mdx-e-aliases-v0.1.json")["aliases"]
     if not set(aliases.values()) <= known_codes:
@@ -341,6 +367,11 @@ def main() -> None:
                         fail(f"{case['id']} {field}: identity check differs from the rendered operation")
         else:
             problems = validate(case["document"], schemas[case["schema"]])
+            if case["schema"] == "consumer-manifest" and not problems:
+                # Not expressible in the schema: an extension must not shadow a pinned entry.
+                problems = [f"local extension {extension['entry']!r} is defined by the contract"
+                            for extension in case["document"].get("local_extensions", [])
+                            if extension["entry"] in defined_entries]
             if (not problems) != case["valid"]:
                 detail = "; ".join(problems) if problems else "document was accepted"
                 fail(f"{case['id']} schema outcome differs: {detail}")

@@ -53,6 +53,19 @@ class RepositoryValidationTests(unittest.TestCase):
                      lambda case: case.update(valid=True))
         self.assert_rejected("schema outcome differs")
 
+    def test_local_extension_defined_by_the_pin(self):
+        self.rewrite("conformance/contracts/manifest-local-extensions-defined-field.json",
+                     lambda case: case.update(valid=True))
+        self.assert_rejected("is defined by the contract")
+
+    def test_local_extension_not_yet_defined(self):
+        self.rewrite("conformance/contracts/manifest-local-extensions.json", lambda case:
+                     case["document"]["local_extensions"].append(
+                         {"entry": "Clock.format=TimeMinutes", "proposal": "MEDUI-DEC-010"}))
+        result = subprocess.run([sys.executable, str(self.root / "tools/validate.py")],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_undocumented_rule(self):
         self.rewrite("profiles/registry.json",
                      lambda registry: registry["profiles"][0]["rules"].append("R99"))

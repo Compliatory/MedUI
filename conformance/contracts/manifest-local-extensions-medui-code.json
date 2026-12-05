@@ -1,0 +1,21 @@
+{
+  "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS-MEDUI-CODE",
+  "schema": "consumer-manifest",
+  "description": "a local diagnostic in the MEDUI namespace is rejected",
+  "document": {
+    "repository": "https://github.com/Compliatory/MedUI",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "capabilities": [
+      "syntax",
+      "semantics"
+    ],
+    "positions": "full",
+    "local_extensions": [
+      {
+        "entry": "MEDUI-E099",
+        "proposal": "https://github.com/Compliatory/MedUI/issues/32"
+      }
+    ]
+  },
+  "valid": false
+}
