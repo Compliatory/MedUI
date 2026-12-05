@@ -72,6 +72,13 @@ class RepositoryValidationTests(unittest.TestCase):
                           encoding="utf-8")
         self.assert_rejected("is not a reserved unknown name")
 
+    def test_dictionary_defines_a_reserved_name(self):
+        model = self.root / "spec/component-model.md"
+        text = model.read_text(encoding="utf-8")
+        model.write_text(text.replace("| `Clock` | `TimeSeconds` |", "| `Clock` | `ZzTime` |"),
+                         encoding="utf-8")
+        self.assert_rejected("the dictionary defines reserved unknown names")
+
     def test_undocumented_rule(self):
         self.rewrite("profiles/registry.json",
                      lambda registry: registry["profiles"][0]["rules"].append("R99"))
