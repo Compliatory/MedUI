@@ -1,4 +1,4 @@
-Screen CoveredGoldenNode {
+Screen CoveredPositionedNode {
     layout: Vertical { spacing: 0px; padding: 0px; }
     surface: 200px, 100px;
     Overlay {

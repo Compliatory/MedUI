@@ -1,0 +1,25 @@
+Screen CoveredAnnotatedNode {
+    layout: Vertical { spacing: 0px; padding: 0px; }
+    surface: 200px, 100px;
+    Overlay {
+        id: box;
+        width: Fill;
+        height: Fill;
+        @safety_critical(cv_check: [ColorHash])
+        NumericDisplay {
+            id: reading;
+            width: 120px;
+            height: 60px;
+            requirement: "REQ-CAN-001";
+            template: "TPL-READING";
+            source: "READING";
+            color: Theme.Colors.ScoreDigits;
+        }
+        VulkanViewport {
+            id: cover;
+            width: 30px;
+            height: 30px;
+            stream_source: "COVER";
+        }
+    }
+}
