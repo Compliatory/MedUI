@@ -156,9 +156,10 @@ def token_at(source: Path, line: int, column: int) -> str:
     return match.group().decode("ascii")
 
 
-def component_at(source: Path, line: int) -> str:
-    """The component or container whose block encloses a 1-based line of a fixture."""
-    before = b"\n".join(source.read_bytes().split(b"\n")[:line - 1]).decode("utf-8")
+def component_at(source: Path, line: int, column: int) -> str:
+    """The component or container whose block encloses a position (1-based, columns in bytes)."""
+    lines = source.read_bytes().split(b"\n")
+    before = b"\n".join(lines[:line - 1] + [lines[line - 1][:column - 1]]).decode("utf-8")
     code = re.sub(r'"[^"\n]*"|//[^\n]*', "", before)
     enclosing = []
     for name, close in re.findall(r"([A-Za-z][A-Za-z0-9_-]*)?\s*\{|(\})", code):
@@ -422,7 +423,7 @@ def main() -> None:
                 token = token_at(source, diagnostic["line"], diagnostic["column"])
                 reserved_kind = diagnostic["code"] == "MEDUI-E011" and token == BACKGROUND_KIND
                 misplaced = (diagnostic["code"] == "MEDUI-E013"
-                             and f"{component_at(source, diagnostic['line'])}.{token}"
+                             and f"{component_at(source, diagnostic['line'], diagnostic['column'])}.{token}"
                              in REFUSED_ENTRIES)
                 if not token.startswith(RESERVED_PREFIXES) and not reserved_kind and not misplaced:
                     fail(f"{case['id']} expects {diagnostic['code']} for {token!r}, which is not a "

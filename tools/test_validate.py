@@ -109,6 +109,21 @@ class RepositoryValidationTests(unittest.TestCase):
                           encoding="utf-8")
         self.assert_rejected("is not a reserved unknown name")
 
+    def test_refused_field_on_the_opening_line(self):
+        case = "conformance/semantics/button-with-on-press"
+        source = self.root / case / "source.medui"
+        lines = source.read_text(encoding="utf-8").split("\n")
+        start = next(i for i, row in enumerate(lines) if row.strip() == "Button {")
+        field = next(i for i, row in enumerate(lines) if "on_press" in row)
+        lines.pop(field)
+        lines[start] += " on_press: NoOp;"
+        source.write_text("\n".join(lines), encoding="utf-8")
+        self.rewrite(case + "/case.json", lambda value: value["expected"]["diagnostics"][1].update(
+            line=start + 1, column=lines[start].index("on_press") + 1))
+        result = subprocess.run([sys.executable, str(self.root / "tools/validate.py")],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_refused_field_after_a_nested_block(self):
         case = "conformance/semantics/annotated-row-requirement"
         source = self.root / case / "source.medui"
