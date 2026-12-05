@@ -1,7 +1,7 @@
 {
   "id": "MEDUI-CONTRACT-CASE-MANIFEST-LOCAL-EXTENSIONS",
   "schema": "consumer-manifest",
-  "description": "manifest with declared local extensions, including identifiers with digits, _ and -",
+  "description": "manifest with declared local extensions, including identifiers with digits, _ and -; a new member of a field the pin defines as a closed set",
   "document": {
     "repository": "https://github.com/Compliatory/MedUI",
     "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
@@ -41,6 +41,10 @@
       },
       {
         "entry": "MDUX-X001",
+        "proposal": "MEDUI-DEC-010"
+      },
+      {
+        "entry": "Clock.format=TimeMinutes",
         "proposal": "MEDUI-DEC-010"
       }
     ]

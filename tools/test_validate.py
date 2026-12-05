@@ -61,7 +61,7 @@ class RepositoryValidationTests(unittest.TestCase):
     def test_local_extension_not_yet_defined(self):
         self.rewrite("conformance/contracts/manifest-local-extensions.json", lambda case:
                      case["document"]["local_extensions"].append(
-                         {"entry": "Clock.format=TimeMinutes", "proposal": "MEDUI-DEC-010"}))
+                         {"entry": "Clock.format=TimeHours", "proposal": "MEDUI-DEC-010"}))
         result = subprocess.run([sys.executable, str(self.root / "tools/validate.py")],
                                 text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
