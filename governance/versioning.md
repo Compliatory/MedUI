@@ -12,8 +12,9 @@ claims are independently versioned and tested as specified in [profiles](../spec
 
 `VERSION` is `0.3.0`. This line extends the accepted manifest shape with optional `profiles`
 and adds observation contracts, evidence schemas and synthetic cases for MEDUI-DEC-007/008.
-Existing compiler outcomes are unchanged from 0.2.0. Use `0.3.0-candidate` for an informational
-pin label and `v0.3.0-rc.N` for candidate tags; `v0.3.0` requires consumer proof. A repository
+Existing compiler outcomes are unchanged from 0.2.0. A consumer pinning a release candidate uses
+the label of its tag (`0.3.0-rc.2`) and `0.3.0` once `v0.3.0` names that commit; `v0.3.0-rc.N`
+are candidate tags and `v0.3.0` requires consumer proof. A repository
 validator result is not such proof.
 
 `v0.3.0-rc.1` (`9a57f64`) was proven by both consumers for the compiler capabilities they claim,
@@ -28,7 +29,7 @@ proof at that commit (MedUI #36, option 3):
    implementation SHA, contract SHA, claimed capabilities, positions and profiles, case and vector
    counts executed, and a CI run link;
 3. tag `v0.3.0` at that same commit. Tags are immutable, so nothing changes between the proven
-   commit and the release tag; consumers then re-pin and drop the `0.3.0-rc.1` label.
+   commit and the release tag; consumers then label their pin `0.3.0`.
 
 Proof is recorded outside the tagged commit, on MedUI #36 and in the GitHub release, so that
 step 3 can tag the commit that was proven. A capability or profile claimed by one consumer only is
