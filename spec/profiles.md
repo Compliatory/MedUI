@@ -242,7 +242,9 @@ not a platform input API or device-runtime policy.
 Keyboard operation for devices that have one (MEDUI-DEC-017). It builds on
 `MEDUI-PROFILE-INTERACTION/1`; a manifest claiming it claims both. Nothing may depend on a
 keyboard being present, and pointer behaviour is unchanged. Vectors use the `events` operation with
-`key-down` and `key-up` events carrying a `key`, an optional `repeat` and optional `modifiers`.
+`key-down` and `key-up` events carrying a `key`, an optional `repeat` and optional `modifiers`. Such a
+vector may supply `text`, `caret` and `selection` of the focused TextInput, as `edit` does, and
+assert them in `expected`.
 
 - **K01 — traversal.** Nothing is focused at start. `focus-next` visits, in compiled node order,
   every eligible Button, CriticalButton and TextInput that the pointer can reach: at least one
@@ -260,7 +262,7 @@ keyboard being present, and pointer behaviour is unchanged. Vectors use the `eve
   activates a key arm, though it clears it as any release does (I03); a key release neither
   activates nor clears a pointer arm. I04 suppression applies.
 - **K03 — commit.** An unmodified, non-repeat `Enter` going down on a focused eligible TextInput
-  emits `{kind:"commit",node,source}` once. Text, caret and focus are unchanged; the release does
+  emits `{kind:"commit",node,source}` once. Text, caret, selection and focus are unchanged; the release does
   nothing. Under I04 suppression no commit is emitted.
 
 An output never executes an action. Whether a critical button needs a confirmation step, and how
