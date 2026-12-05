@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-SPACE-BREAK",
+  "description": "a break follows a run of spaces; the trailing space is dropped",
+  "inputs": {
+    "text": "Heart rate alarm",
+    "width": 10
+  },
+  "expected": {
+    "lines": [
+      "Heart rate",
+      "alarm"
+    ]
+  }
+}

@@ -11,3 +11,4 @@
 - [MEDUI-DEC-009](MEDUI-DEC-009-compiled-observables.md)
 - [MEDUI-DEC-010](MEDUI-DEC-010-dictionary-versioning.md)
 - [MEDUI-DEC-011](MEDUI-DEC-011-layout-containers.md)
+- [MEDUI-DEC-012](MEDUI-DEC-012-multi-line-static-text.md)

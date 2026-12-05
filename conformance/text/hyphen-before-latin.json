@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-BEFORE-LATIN",
+  "description": "a scalar at or above U+00C0 starts a word",
+  "inputs": {
+    "text": "Wert-Übersicht",
+    "width": 9
+  },
+  "expected": {
+    "lines": [
+      "Wert-",
+      "Übersicht"
+    ]
+  }
+}

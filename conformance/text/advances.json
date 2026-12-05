@@ -1,0 +1,20 @@
+{
+  "id": "MEDUI-TEXT-CASE-ADVANCES",
+  "description": "advances are summed per scalar; unlisted scalars advance 1",
+  "inputs": {
+    "text": "WWW iii",
+    "width": 9,
+    "advances": [
+      {
+        "scalar": "W",
+        "advance": 3
+      }
+    ]
+  },
+  "expected": {
+    "lines": [
+      "WWW",
+      "iii"
+    ]
+  }
+}

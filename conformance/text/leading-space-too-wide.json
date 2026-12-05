@@ -1,0 +1,11 @@
+{
+  "id": "MEDUI-TEXT-CASE-LEADING-SPACE-TOO-WIDE",
+  "description": "leading spaces belong to the first piece, so they cannot be broken away from it",
+  "inputs": {
+    "text": "  ab",
+    "width": 2
+  },
+  "expected": {
+    "error": "word-too-wide"
+  }
+}

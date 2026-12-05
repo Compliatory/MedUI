@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-BEFORE-CYRILLIC",
+  "description": "Cyrillic scalars start a word",
+  "inputs": {
+    "text": "Пульс-оксиметр",
+    "width": 8
+  },
+  "expected": {
+    "lines": [
+      "Пульс-",
+      "оксиметр"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "MEDUI-CASE-LAYOUT-TEXT-BUDGET-LINE-ADVANCE",
+  "phase": "layout",
+  "source": "source.medui",
+  "inputs": {
+    "themeTokens": ["Theme.Colors.Title"],
+    "textPackages": [{ "locale": "en-US", "keys": ["STR-NOTICE"] }],
+    "lineMetrics": { "advance": 20, "height": 16 },
+    "textMeasurements": [{ "locale": "en-US", "key": "STR-NOTICE", "width": 100, "lines": 2 }]
+  },
+  "expected": {
+    "valid": false,
+    "diagnostics": [{ "code": "MEDUI-E050", "line": 8, "column": 15 }]
+  }
+}

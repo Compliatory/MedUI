@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-AFTER-SPACE-MID-TEXT",
+  "description": "a hyphen after a space inside the text is no opportunity",
+  "inputs": {
+    "text": "10 -5dB",
+    "width": 4
+  },
+  "expected": {
+    "lines": [
+      "10",
+      "-5dB"
+    ]
+  }
+}

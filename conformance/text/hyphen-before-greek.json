@@ -1,0 +1,14 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-BEFORE-GREEK",
+  "description": "Greek scalars start a word",
+  "inputs": {
+    "text": "α-βγ",
+    "width": 2
+  },
+  "expected": {
+    "lines": [
+      "α-",
+      "βγ"
+    ]
+  }
+}

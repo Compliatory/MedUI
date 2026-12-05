@@ -69,7 +69,7 @@ a member reports `MEDUI-E034`; a value of the wrong *kind* still reports `MEDUI-
 
 Every member above is pinned by a positive conformance case as well as a negative one: a closed set
 whose members are all rejected would otherwise satisfy the rejection cases while implementing an
-empty vocabulary. The compiler corpus has no text-budget case or font model, so
+empty vocabulary. The compiler corpus has no clock text-budget case and no shared font, so
 `clock-format-members` carries the renderings as an `observations` entry. The optional candidate
 [binding profile](profiles.md) separately asserts formatted text from injected civil time; those
 string observations do not establish font measurement or pixel output.
@@ -161,6 +161,30 @@ pair is ordered as follows:
   node that has a golden reference or a `CriticalButton`, annotated or not. The descendants of an
   annotated container are exempt over its background. Such a cover is `MEDUI-E072` at the
   covering node's component name; the rule is geometric, so a transparent cover is refused too.
+
+## Text budgets
+
+A text node's measurement is a width and a number of lines, each the worst case over the
+approved locales (MEDUI-DEC-012). Its box must contain the width and
+`(lines − 1) × lineAdvance + lineHeight`; horizontal or vertical overflow is `MEDUI-E050` at the text value; a
+larger box is accepted. An empty text is one empty line.
+Nothing is truncated or ellipsised, and lines are never reflowed on the device.
+
+Static text that a product's text recipe declares as wrapping is broken at build time by one rule:
+
+- a break opportunity follows a run of U+0020 that follows another scalar (spaces starting the
+  text are part of the first piece);
+- a break opportunity follows `-` when both the scalar before it and the scalar after it are word
+  scalars (an ASCII letter or digit, or a scalar at or above U+00C0 other than U+00D7 and U+00F7);
+- lines are filled greedily; spaces ending a line are dropped and not measured; spaces starting
+  the text are kept unless they also end the line (a text of spaces only is one empty line);
+- a piece between opportunities wider than the line is a build error, never broken inside. It
+  fails baking the text package, before any screen compiles, so it has no `.medui` position and no
+  `MEDUI-E` code; the vectors pin it as `word-too-wide`.
+
+U+00A0, U+00AD and control characters have no break meaning. `conformance/text/` pins the rule
+with per-scalar advances; layout cases supply `lineMetrics` and `textMeasurements` as logical
+inputs in place of a font.
 
 ## Resource identifiers
 

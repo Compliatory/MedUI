@@ -1,0 +1,13 @@
+{
+  "id": "MEDUI-TEXT-CASE-EMPTY",
+  "description": "an empty text is one empty line",
+  "inputs": {
+    "text": "",
+    "width": 1
+  },
+  "expected": {
+    "lines": [
+      ""
+    ]
+  }
+}

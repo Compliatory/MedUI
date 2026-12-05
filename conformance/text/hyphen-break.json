@@ -1,0 +1,15 @@
+{
+  "id": "MEDUI-TEXT-CASE-HYPHEN-BREAK",
+  "description": "a break follows a hyphen inside a word before a word start",
+  "inputs": {
+    "text": "pre-alarm state",
+    "width": 6
+  },
+  "expected": {
+    "lines": [
+      "pre-",
+      "alarm",
+      "state"
+    ]
+  }
+}

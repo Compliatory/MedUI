@@ -21,3 +21,6 @@ display-template identifiers, and each `textPackages` entry is the complete key 
 approved locale. An omitted collection is empty. Tokens, identifiers, locale names, and keys are
 non-empty and unique; locale order has no semantic meaning. These logical views deliberately do not
 prescribe an implementation's package, file, or runtime representation.
+
+Amended by [MEDUI-DEC-012](MEDUI-DEC-012-multi-line-static-text.md): layout cases may also supply
+`lineMetrics` and `textMeasurements` as logical views of font measurement.
