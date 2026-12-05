@@ -270,11 +270,13 @@ A `Row` takes no `requirement`, so it cannot be annotated: an annotated `Row` is
 the annotation, and a `requirement` written on a `Row` is the unknown field `MEDUI-E013`, which is
 then the only finding.
 
-`MEDUI-E070` is only ever the promotion failure. A component whose own row already requires
+On every component that can be annotated, `MEDUI-E070` is only ever the promotion failure; its one
+other use is the annotated `Row` above. A component whose own row already requires
 `requirement` — `CriticalButton`, `NumericDisplay`, `StatusIndicator` — that omits it reports the
 ordinary `MEDUI-E012` (missing required field), annotated or not; the annotation adds no obligation
 it did not already have. So the two codes never both apply to the same node: `MEDUI-E070` is reachable
-only where the schema made `requirement` optional and the annotation made it required.
+only where the schema made `requirement` optional and the annotation made it required, or on a `Row`,
+which cannot take one.
 
 Compiled output is a flat, locale-free sequence of nodes with absolute rectangles and a finite
 draw budget. Implementation-specific output fields beyond these shared semantics are permitted.
