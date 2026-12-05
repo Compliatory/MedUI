@@ -38,7 +38,12 @@ extension from drift.
      must exist at the pinned commit; an issue or pull request is checked for shape only, because
      resolving it needs the network, and it is not required to be open: a rejected proposal stays
      a valid reference for an entry a consumer has not yet removed.
-   - An entry the pinned commit defines, including the reserved `Panel`, is an error.
+   - An entry the pinned commit defines, including the reserved `Panel`, is an error. So is a
+     grammar name (`Screen`, its `layout` and `surface`, the layout kinds `Vertical` and
+     `Horizontal` and their entries) or any field of `Panel` or of a grammar name: these are not
+     dictionary entries and cannot be extended.
+   - `Component.field=Member` adds a member only to a field the pin defines as a closed set, or to
+     a field (or component) the same manifest declares.
 4. **Reserved unknown names.** Identifiers beginning with `Zz` or `zz` are never defined by any
    release and never declared as extensions. Every case expecting an unknown-name code
    (`MEDUI-E011`, `MEDUI-E013`, `MEDUI-E034`) names a reserved identifier, or the reserved compiled

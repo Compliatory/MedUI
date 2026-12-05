@@ -48,7 +48,21 @@ def check_schema(schema, root=None):
 
 
 def ecma_pattern(pattern):
-    return re.sub(r"(?<!\\)\$", r"\\Z", pattern)
+    """Rewrite each top-level unescaped `$` as `\\Z`, leaving escapes and classes intact."""
+    result, index, in_class = [], 0, False
+    while index < len(pattern):
+        char = pattern[index]
+        if char == "\\":
+            result.append(pattern[index:index + 2])
+            index += 2
+            continue
+        if char == "[" and not in_class:
+            in_class = True
+        elif char == "]" and in_class:
+            in_class = False
+        result.append("\\Z" if char == "$" and not in_class else char)
+        index += 1
+    return "".join(result)
 
 
 def equal(left, right):
