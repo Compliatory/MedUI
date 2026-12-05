@@ -40,7 +40,12 @@ extension from drift.
 4. **No claim.** A declared extension is implementation-local and no part of any capability or
    profile claim. A harness runs every pinned case unchanged and reports the declared set beside
    its result; a screen that uses an extension is outside the guarantee that two consumers at one
-   pin agree.
+   pin agree. The one exception: a rejection case whose expected diagnostic is the unknown-name
+   code for a name the consumer declares (for example `semantics/undeclared-clock-format` when
+   `Clock.format=TimeMinutes` is declared) is **not applicable** to that consumer. The harness
+   reports it as not applicable, naming the declaration, and counts it neither as passed nor as
+   failed. Every other case, including other diagnostics in the same source, still applies, and
+   the reserved `Panel` cannot be declared, so `semantics/authored-panel` always applies.
 5. **Promotion.** The re-pin to a commit that defines an extension removes its manifest row in
    the same change; leaving it is the error of item 3.
 6. **Dictionary comparison** is recommended, not required: a consumer claiming `semantics` should

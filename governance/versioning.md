@@ -123,7 +123,9 @@ An entry is `Component`, `Component.field`, `Component.field=Member`, or a local
 in a consumer-owned namespace — never `MEDUI-`. An entry the pinned commit defines, or the
 reserved compiled kind `Panel`, is an error, so the re-pin that defines an extension removes its
 row. Declared extensions are no part of any capability or profile claim: a harness runs every
-pinned case unchanged and reports the declared set beside the result.
+pinned case unchanged and reports the declared set beside the result. A rejection case expecting
+the unknown-name code for a name the consumer declares is reported as not applicable, naming the
+declaration, and counts neither as passed nor as failed.
 
 `positions` declares the diagnostic position precision defined by `spec/diagnostics.md`. A phase
 claimed at reduced precision is still claimed, and counts for the rule above: a candidate commit
