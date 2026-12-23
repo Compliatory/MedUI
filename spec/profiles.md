@@ -56,9 +56,11 @@ without partial publication. The following fixture defaults are part of vector i
   255. `events` is one batch; `batches` explicitly separates batches and preserves visible state.
   `remove` and `eligibility` are logical scene changes, not platform event types. An absent
   `repeat` is false. `focus-next` follows `focusOrder`, beginning at its first node if unfocused.
-  `focusOrder` lists every eligible TextInput in `nodes` order; in a vector that supplies it no
-  two nodes overlap, every listed node has a pixel within surface and clip, and no Button or
-  CriticalButton is eligible, so I06 and K01 give the same order (MEDUI-DEC-019). `texts` and `carets` give, by node, the text and the caret a TextInput
+  `focusOrder` lists every eligible TextInput in `nodes` order. A vector that supplies it has
+  only `focus-next` events, no two of its nodes overlap, every eligible control has a pixel
+  within surface and clip, and its events reach the same focus under I06 and K01
+  (MEDUI-DEC-019). An initial `armed` names an eligible Button or CriticalButton of the vector,
+  and an initial `focused` an eligible control. `texts` and `carets` give, by node, the text and the caret a TextInput
   holds while it is not focused; an omitted text is empty and an omitted caret is 0.
 - `edit` starts with the explicit text, scalar caret and selection; selection is a half-open
   `[start,end]` scalar range. A successful edit collapses selection at the resulting caret.

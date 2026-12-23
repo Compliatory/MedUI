@@ -57,8 +57,8 @@ vectors. This repository provides no runtime, renderer or native artifact oracle
 
 INTERACTION and KEYBOARD vectors start from a state an implementation can be in (MEDUI-DEC-019).
 The validator checks that a vector whose caret or selection lies outside its text expects exactly
-`valid:false`, that a vector supplying `focusOrder` reads the same under I06 and K01, and that no
-KEYBOARD vector supplies it.
+`valid:false`, that an initial arm or focus names an eligible control, that a vector supplying
+`focusOrder` reaches the same focus under I06 and K01, and that no KEYBOARD vector supplies it.
 
 `contracts/*.json` supplies valid and invalid parsed manifest, evidence, presentation, binding and
 theme documents. The repository

@@ -83,6 +83,26 @@ class RepositoryValidationTests(unittest.TestCase):
                      lambda case: case["inputs"]["focusOrder"].reverse())
         self.assert_rejected("focusOrder must list every eligible TextInput in nodes order")
 
+    def test_focus_order_agrees_with_keyboard_traversal(self):
+        self.rewrite("conformance/profiles/focus-initial.json",
+                     lambda case: case["inputs"]["nodes"].reverse())
+        self.assert_rejected("focusOrder and K01 reach a different focus")
+
+    def test_focus_order_vector_only_traverses(self):
+        self.rewrite("conformance/profiles/focus-initial.json", lambda case:
+                     case["inputs"]["events"].append({"type": "cancel"}))
+        self.assert_rejected("has only focus-next events")
+
+    def test_initial_arm_names_a_button(self):
+        self.rewrite("conformance/profiles/focus-traversal.json",
+                     lambda case: case["inputs"].update(armed="button"))
+        self.assert_rejected("initial armed must name an eligible control")
+
+    def test_initial_focus_names_a_control(self):
+        self.rewrite("conformance/profiles/focus-outside.json",
+                     lambda case: case["inputs"].update(focused="absent"))
+        self.assert_rejected("initial focused must name an eligible control")
+
     def test_keyboard_vector_has_no_focus_order(self):
         self.rewrite("conformance/profiles/keyboard-first.json",
                      lambda case: case["inputs"].update(focusOrder=[]))
