@@ -55,6 +55,43 @@ BASELINE_CODES = {
 }
 
 
+INTERACTION_PROFILES = {"MEDUI-PROFILE-INTERACTION", "MEDUI-PROFILE-KEYBOARD"}
+FOCUSABLE = {"Button", "CriticalButton", "TextInput"}
+
+
+def interaction_problems(case: dict) -> list[str]:
+    """MEDUI-DEC-019: an interaction vector starts from a state an implementation can be in."""
+    inputs = case["inputs"]
+    if case["profile"]["id"] not in INTERACTION_PROFILES or inputs["operation"] not in ("events", "edit"):
+        return []
+    problems = []
+    # JSON strings decode to Unicode scalars, the unit carets and selections count in.
+    length = len(inputs.get("text", ""))
+    texts = inputs.get("texts", {})
+    selection = inputs.get("selection", [0, 0])
+    reachable = (0 <= inputs.get("caret", 0) <= length
+                 and 0 <= selection[0] <= selection[1] <= length
+                 and all(0 <= caret <= len(texts.get(node, ""))
+                         for node, caret in inputs.get("carets", {}).items()))
+    if not reachable and case["expected"] != {"valid": False}:
+        problems.append("a caret or selection outside its text must expect exactly valid:false")
+    if "focusOrder" in inputs:
+        nodes = inputs.get("nodes", [])
+        focusable = [node for node in nodes
+                     if node.get("eligible") and node["component"] in FOCUSABLE]
+        if case["profile"]["id"] == "MEDUI-PROFILE-KEYBOARD":
+            problems.append("focusOrder is not a KEYBOARD input")
+        elif (inputs["focusOrder"] != [node["id"] for node in focusable]
+              or any(node["component"] != "TextInput" for node in focusable)):
+            problems.append("focusOrder must list every eligible TextInput in nodes order, "
+                            "with no eligible button")
+        rects = [node["rect"] for node in nodes]
+        if any(a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+               for index, a in enumerate(rects) for b in rects[index + 1:]):
+            problems.append("nodes of a vector supplying focusOrder must not overlap")
+    return problems
+
+
 def fail(message: str) -> None:
     print(f"MedUI validation: {message}", file=sys.stderr)
     raise SystemExit(1)
@@ -489,6 +526,9 @@ def main() -> None:
                 fail(f"{case['id']} references unknown profile rules")
             coverage[key].update(case["rules"])
             inputs = case["inputs"]
+            problems = interaction_problems(case)
+            if problems:
+                fail(f"{case['id']}: {'; '.join(problems)}")
             if inputs["operation"] == "rendered-check":
                 for field in ("captureIdentity", "baselineIdentity"):
                     if field in inputs and inputs[field].get("check") != {
