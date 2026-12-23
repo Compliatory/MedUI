@@ -56,10 +56,20 @@ without partial publication. The following fixture defaults are part of vector i
   255. `events` is one batch; `batches` explicitly separates batches and preserves visible state.
   `remove` and `eligibility` are logical scene changes, not platform event types. An absent
   `repeat` is false. `focus-next` follows `focusOrder`, beginning at its first node if unfocused.
+  `focusOrder` lists every eligible TextInput in `nodes` order. A vector that supplies it has
+  only `focus-next` events, no two of its nodes overlap, every eligible control has a pixel
+  within surface and clip, and its events reach the same focus under I06 and K01
+  (MEDUI-DEC-019). An initial `armed` names an eligible Button or CriticalButton of the vector,
+  and an initial `focused` an eligible control. `texts` and `carets` give, by node, the text and the caret a TextInput
+  holds while it is not focused; an omitted text is empty and an omitted caret is 0.
 - `edit` starts with the explicit text, scalar caret and selection; selection is a half-open
   `[start,end]` scalar range. A successful edit collapses selection at the resulting caret.
   Left/right with a nonempty selection collapse to its start/end without an additional move;
   backspace/delete delete the selected range. Rejected event indices are zero-based.
+- `events` and `edit` start from a state an editor can hold (MEDUI-DEC-019): with `length` the
+  scalar length of the text, a caret satisfies `0 ≤ caret ≤ length` and a selection
+  `0 ≤ start ≤ end ≤ length`. Any other supplied caret or selection is a malformed scenario: the
+  result is `valid:false`, no event is consumed and nothing else is asserted.
 - `bind` describes one dynamic node. Unless `entries` is explicit, a non-null `value` is shorthand
   for exactly one entry with the supplied screen/node/declaredSource/snapshot and that value;
   `null` supplies no entry. Static components with no entries are valid. Formatting parameters,
@@ -232,10 +242,12 @@ not a platform input API or device-runtime policy.
   last boundary; backspace/delete remove one adjacent scalar if present. Insert and paste replace
   the selection atomically. All inserted values must be valid Unicode scalar strings in the
   declared finite glyph set; resulting scalar length must not exceed `maxLength`. Reject invalid
-  UTF-8 (vectors use byte arrays), disallowed glyphs, invalid selection boundaries or oversize
-  replacements without changing text/caret/selection. No normalization or grapheme shaping is
-  implied. Navigation and deletion at an edge do nothing. Repeats apply only to navigation and
-  deletion; repeated insert/paste is rejected. Editing without focus has no effect.
+  UTF-8 (vectors use byte arrays), disallowed glyphs or oversize replacements without changing
+  text/caret/selection. A caret or selection outside the text is refused where it is supplied,
+  before any event; an editor never holds one, so no event meets one. No normalization or
+  grapheme shaping is implied. Navigation and deletion at an edge do nothing. Repeats apply only
+  to navigation and deletion; repeated insert/paste is rejected. Editing without focus has no
+  effect.
 
 ## MEDUI-PROFILE-KEYBOARD, version 1
 
@@ -252,8 +264,9 @@ assert them in `expected`.
   one compiled node order of `spec/component-model.md`, which is also paint order, whatever the
   nodes' positions. Traversal starts at the first, wraps and clears the arm. With no such node it
   leaves nothing focused, and still clears the arm. This order replaces the TextInput-only order of I06, and
-  `focusOrder` is not an input. A primary press moves focus as I06 says. Removal or loss of
-  eligibility of the focused node, like losing focus, clears focus.
+  `focusOrder` is not an input: a KEYBOARD vector never supplies it, and a consumer claiming
+  KEYBOARD still runs every INTERACTION vector, ignoring theirs. A primary press moves focus as
+  I06 says. Removal or loss of eligibility of the focused node, like losing focus, clears focus.
 - **K02 — activation.** An unmodified, non-repeat `Enter` going down on a focused eligible Button
   or CriticalButton arms it, replacing any arm. `Enter` going up activates it, with the I03
   output, only if that key press armed it and it is still the focused eligible node; it clears the

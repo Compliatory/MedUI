@@ -37,7 +37,7 @@
         "id": "second",
         "component": "TextInput",
         "rect": [
-          0,
+          10,
           0,
           10,
           10
@@ -57,7 +57,6 @@
       "second"
     ],
     "focused": "second",
-    "armed": "button",
     "events": [
       {
         "type": "focus-next"

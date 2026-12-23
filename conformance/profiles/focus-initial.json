@@ -37,7 +37,7 @@
         "id": "second",
         "component": "TextInput",
         "rect": [
-          0,
+          10,
           0,
           10,
           10
@@ -50,6 +50,24 @@
         ],
         "eligible": true,
         "source": "name"
+      },
+      {
+        "id": "button",
+        "component": "Button",
+        "rect": [
+          0,
+          10,
+          10,
+          10
+        ],
+        "clip": [
+          0,
+          0,
+          20,
+          20
+        ],
+        "eligible": true,
+        "source": "button"
       }
     ],
     "focusOrder": [

@@ -55,6 +55,68 @@ BASELINE_CODES = {
 }
 
 
+INTERACTION_PROFILES = {"MEDUI-PROFILE-INTERACTION", "MEDUI-PROFILE-KEYBOARD"}
+FOCUSABLE = {"Button", "CriticalButton", "TextInput"}
+
+
+def interaction_problems(case: dict) -> list[str]:
+    """MEDUI-DEC-019: an interaction vector starts from a state an implementation can be in."""
+    inputs = case["inputs"]
+    if case["profile"]["id"] not in INTERACTION_PROFILES or inputs["operation"] not in ("events", "edit"):
+        return []
+    problems = []
+    # JSON strings decode to Unicode scalars, the unit carets and selections count in.
+    length = len(inputs.get("text", ""))
+    texts = inputs.get("texts", {})
+    selection = inputs.get("selection", [0, 0])
+    reachable = (0 <= inputs.get("caret", 0) <= length
+                 and 0 <= selection[0] <= selection[1] <= length
+                 and all(0 <= caret <= len(texts.get(node, ""))
+                         for node, caret in inputs.get("carets", {}).items()))
+    if not reachable and case["expected"] != {"valid": False}:
+        problems.append("a caret or selection outside its text must expect exactly valid:false")
+    nodes = inputs.get("nodes", [])
+    focusable = [node for node in nodes if node.get("eligible") and node["component"] in FOCUSABLE]
+    if inputs["operation"] == "events":
+        for member, kinds in (("armed", FOCUSABLE - {"TextInput"}), ("focused", FOCUSABLE)):
+            if inputs.get(member) is not None and not any(
+                    node["id"] == inputs[member] and node["component"] in kinds for node in focusable):
+                problems.append(f"initial {member} must name an eligible control of the vector")
+    if "focusOrder" in inputs:
+        if case["profile"]["id"] == "MEDUI-PROFILE-KEYBOARD":
+            problems.append("focusOrder is not a KEYBOARD input")
+        if inputs["focusOrder"] != [node["id"] for node in focusable
+                                    if node["component"] == "TextInput"]:
+            problems.append("focusOrder must list every eligible TextInput in nodes order")
+        events = inputs.get("events", [])
+        if any(event["type"] != "focus-next" for event in events):
+            problems.append("a vector supplying focusOrder has only focus-next events")
+        surface = [0, 0, *inputs["surface"]]
+        for node in focusable:
+            # Visible area: the rectangle cut by the surface and the clip, which defaults to it.
+            left, top, right, bottom = surface
+            for x, y, width, height in (node["rect"], node.get("clip", surface)):
+                left, top = max(left, x), max(top, y)
+                right, bottom = min(right, x + width), min(bottom, y + height)
+            if left >= right or top >= bottom:
+                problems.append(f"{node['id']} is eligible but no pointer can reach it")
+        rects = [node["rect"] for node in nodes]
+        if any(a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
+               for index, a in enumerate(rects) for b in rects[index + 1:]):
+            problems.append("nodes of a vector supplying focusOrder must not overlap")
+
+        def traverse(order: list[str]) -> str | None:
+            focus = inputs.get("focused")
+            for _ in events:
+                focus = (order[(order.index(focus) + 1) % len(order)] if focus in order
+                         else order[0] if order else None)
+            return focus
+        # With disjoint, visible nodes K01 visits every eligible control in nodes order.
+        if traverse(inputs["focusOrder"]) != traverse([node["id"] for node in focusable]):
+            problems.append("focusOrder and K01 reach a different focus")
+    return problems
+
+
 def fail(message: str) -> None:
     print(f"MedUI validation: {message}", file=sys.stderr)
     raise SystemExit(1)
@@ -489,6 +551,9 @@ def main() -> None:
                 fail(f"{case['id']} references unknown profile rules")
             coverage[key].update(case["rules"])
             inputs = case["inputs"]
+            problems = interaction_problems(case)
+            if problems:
+                fail(f"{case['id']}: {'; '.join(problems)}")
             if inputs["operation"] == "rendered-check":
                 for field in ("captureIdentity", "baselineIdentity"):
                     if field in inputs and inputs[field].get("check") != {

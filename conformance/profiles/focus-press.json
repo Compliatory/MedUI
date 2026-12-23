@@ -35,6 +35,9 @@
       }
     ],
     "focused": null,
+    "texts": {
+      "text": "ab"
+    },
     "carets": {
       "text": 1
     },

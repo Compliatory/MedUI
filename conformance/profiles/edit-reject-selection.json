@@ -7,7 +7,7 @@
   "rules": [
     "I06"
   ],
-  "description": "edit reject selection",
+  "description": "a selection outside the text is refused on entry",
   "inputs": {
     "operation": "edit",
     "surface": [
@@ -56,14 +56,6 @@
     ]
   },
   "expected": {
-    "text": "ab",
-    "caret": 1,
-    "selection": [
-      0,
-      5
-    ],
-    "rejectedEvents": [
-      0
-    ]
+    "valid": false
   }
 }
