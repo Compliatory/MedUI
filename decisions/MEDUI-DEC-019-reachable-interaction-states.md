@@ -1,8 +1,9 @@
 # MEDUI-DEC-019: Interaction vectors start from a reachable state
 
-Status: Proposed
+Status: Accepted
 
-Raised by [MedUI #59](https://github.com/Compliatory/MedUI/issues/59) and
+Accepted on 2026-12-23 by Ambroise Leclerc, maintainer, by explicit instruction. Raised by
+[MedUI #59](https://github.com/Compliatory/MedUI/issues/59) and
 [MedUI #60](https://github.com/Compliatory/MedUI/issues/60), from MduX running the
 `MEDUI-PROFILE-INTERACTION` vectors at `0872dfa` (MduX #437). Delivered in the 0.4.0 candidate.
 Neither implementation has run the changed vectors yet.
