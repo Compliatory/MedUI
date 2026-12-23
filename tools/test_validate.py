@@ -68,6 +68,16 @@ class RepositoryValidationTests(unittest.TestCase):
                      case["inputs"]["nodes"][1].update(rect=[0, 0, 10, 10]))
         self.assert_rejected("must not overlap")
 
+    def test_focus_order_node_is_inside_its_clip(self):
+        self.rewrite("conformance/profiles/focus-initial.json", lambda case:
+                     case["inputs"]["nodes"][1].update(clip=[0, 0, 10, 10]))
+        self.assert_rejected("no pointer can reach it")
+
+    def test_focus_order_node_is_on_the_surface(self):
+        self.rewrite("conformance/profiles/focus-traversal.json", lambda case:
+                     case["inputs"]["nodes"][1].update(rect=[20, 0, 10, 10]))
+        self.assert_rejected("no pointer can reach it")
+
     def test_focus_order_follows_node_order(self):
         self.rewrite("conformance/profiles/focus-traversal.json",
                      lambda case: case["inputs"]["focusOrder"].reverse())

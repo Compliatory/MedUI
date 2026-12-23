@@ -22,8 +22,8 @@ expected it to be kept. The contract did not say whether holding such state is r
 2. A caret satisfies `0 ≤ caret ≤ length` and a selection `0 ≤ start ≤ end ≤ length`, in Unicode
    scalars. A scenario supplying anything else is malformed: `valid:false`, with no event consumed.
    This is where I06 refuses invalid selection boundaries; it is not a rejected event.
-3. A vector that supplies `focusOrder` lists every eligible TextInput in `nodes` order, with no
-   overlapping nodes and no eligible button. I06 and K01 then give the same order, so every
+3. A vector that supplies `focusOrder` lists every eligible TextInput in `nodes` order, each with
+   a pixel inside surface and clip, with no overlapping nodes and no eligible button. I06 and K01 then give the same order, so every
    INTERACTION vector applies unchanged to a consumer that also claims KEYBOARD. Whether I06
    traversal may visit a covered TextInput is left undefined in INTERACTION/1; no vector asks.
 4. `texts` gives the text an unfocused TextInput holds, beside `carets`.

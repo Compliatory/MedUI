@@ -85,6 +85,15 @@ def interaction_problems(case: dict) -> list[str]:
               or any(node["component"] != "TextInput" for node in focusable)):
             problems.append("focusOrder must list every eligible TextInput in nodes order, "
                             "with no eligible button")
+        surface = [0, 0, *inputs["surface"]]
+        for node in focusable:
+            # Visible area: the rectangle cut by the surface and the clip, which defaults to it.
+            left, top, right, bottom = 0, 0, *inputs["surface"]
+            for x, y, width, height in (node["rect"], node.get("clip", surface)):
+                left, top = max(left, x), max(top, y)
+                right, bottom = min(right, x + width), min(bottom, y + height)
+            if left >= right or top >= bottom:
+                problems.append(f"{node['id']} is in focusOrder but no pointer can reach it")
         rects = [node["rect"] for node in nodes]
         if any(a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
                for index, a in enumerate(rects) for b in rects[index + 1:]):

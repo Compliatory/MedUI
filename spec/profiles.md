@@ -57,8 +57,8 @@ without partial publication. The following fixture defaults are part of vector i
   `remove` and `eligibility` are logical scene changes, not platform event types. An absent
   `repeat` is false. `focus-next` follows `focusOrder`, beginning at its first node if unfocused.
   `focusOrder` lists every eligible TextInput in `nodes` order; in a vector that supplies it no
-  two nodes overlap and no Button or CriticalButton is eligible, so I06 and K01 give the same
-  order (MEDUI-DEC-019). `texts` and `carets` give, by node, the text and the caret a TextInput
+  two nodes overlap, every listed node has a pixel within surface and clip, and no Button or
+  CriticalButton is eligible, so I06 and K01 give the same order (MEDUI-DEC-019). `texts` and `carets` give, by node, the text and the caret a TextInput
   holds while it is not focused; an omitted text is empty and an omitted caret is 0.
 - `edit` starts with the explicit text, scalar caret and selection; selection is a half-open
   `[start,end]` scalar range. A successful edit collapses selection at the resulting caret.
@@ -243,8 +243,9 @@ not a platform input API or device-runtime policy.
   UTF-8 (vectors use byte arrays), disallowed glyphs or oversize replacements without changing
   text/caret/selection. A caret or selection outside the text is refused where it is supplied,
   before any event; an editor never holds one, so no event meets one. No normalization or
-  grapheme shaping is implied. Navigation and deletion at an edge do nothing. Repeats apply only to navigation and
-  deletion; repeated insert/paste is rejected. Editing without focus has no effect.
+  grapheme shaping is implied. Navigation and deletion at an edge do nothing. Repeats apply only
+  to navigation and deletion; repeated insert/paste is rejected. Editing without focus has no
+  effect.
 
 ## MEDUI-PROFILE-KEYBOARD, version 1
 
